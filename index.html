@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Borkal — ODTÜ KKK için güvenli paylaşımlı ulaşım</title>
+<meta name="description" content="Borkal: ODTÜ Kuzey Kıbrıs Kampüsü öğrencileri için doğrulanmış, takip edilen ve şeffaf paylaşımlı ulaşım platformu.">
+<meta name="theme-color" content="#0b1b33">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 2 4 7v8c0 7.5 5.1 13.4 12 15 6.9-1.6 12-7.5 12-15V7z' fill='%2314b8a6'/%3E%3Cpath d='M11 22 16 9l5 13' stroke='%23fff' stroke-width='2.4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0b1b33;--navy2:#12284a;--ink:#0f172a;--muted:#5b6b82;--line:#e3e9f1;
+  --bg:#f6f8fb;--card:#fff;--teal:#14b8a6;--teal2:#0d9488;--tealSoft:#e6faf7;
+  --amber:#f59e0b;--red:#ef4444;--redSoft:#fef2f2;--violet:#8b5cf6;--violetSoft:#f3efff;
+  --r:18px;--shadow:0 10px 30px -12px rgba(11,27,51,.18);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+input,select{font:inherit}
+.wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+section{padding:88px 0}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--teal2)}
+.eyebrow::before{content:"";width:18px;height:2px;background:currentColor;border-radius:2px}
+h1,h2,h3{line-height:1.15;letter-spacing:-.02em}
+h2{font-size:clamp(28px,4vw,40px);margin:10px 0 14px}
+.lead{color:var(--muted);font-size:17px;max-width:680px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 22px;border-radius:12px;font-weight:700;font-size:15px;transition:.2s}
+.btn-primary{background:var(--teal);color:#04241f}
+.btn-primary:hover{background:#2dd4bf;transform:translateY(-1px)}
+.btn-ghost{border:1.5px solid rgba(255,255,255,.25);color:#fff}
+.btn-ghost:hover{background:rgba(255,255,255,.08)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:24px;box-shadow:0 1px 2px rgba(15,23,42,.04)}
+.grid{display:grid;gap:20px}
+.g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+.ico{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--tealSoft);color:var(--teal2);margin-bottom:14px}
+.ico svg{width:22px;height:22px}
+.card h3{font-size:18px;margin-bottom:6px}
+.card p{color:var(--muted);font-size:15px}
+.tag{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--tealSoft);color:var(--teal2)}
+.tag.v{background:var(--violetSoft);color:#6d28d9}.tag.a{background:#fff7e6;color:#b45309}.tag.r{background:var(--redSoft);color:#b91c1c}.tag.n{background:#eef2f7;color:#334155}
+
+/* NAV */
+nav{position:sticky;top:0;z-index:50;background:rgba(11,27,51,.92);backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,.06)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{display:flex;align-items:center;gap:10px;color:#fff;font-weight:800;font-size:20px;letter-spacing:-.02em}
+.logo svg{width:30px;height:30px}
+.links{display:flex;gap:26px;font-size:14px;font-weight:600;color:#c3cfe0}
+.links a:hover{color:#fff}
+nav .btn{padding:9px 16px;font-size:14px}
+.burger{display:none;color:#fff}
+
+/* HERO */
+.hero{background:radial-gradient(1200px 500px at 85% -10%,rgba(20,184,166,.28),transparent 60%),radial-gradient(800px 400px at -10% 110%,rgba(139,92,246,.18),transparent 60%),var(--navy);color:#fff;padding:72px 0 96px;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+.hero h1{font-size:clamp(36px,5.4vw,58px);font-weight:800;margin:16px 0 18px}
+.hero h1 em{font-style:normal;background:linear-gradient(90deg,#5eead4,#a78bfa);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:#c3cfe0;font-size:18px;max-width:560px}
+.pill{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);padding:6px 14px 6px 8px;border-radius:999px;font-size:13px;font-weight:600;color:#dbe6f3}
+.pill b{white-space:nowrap;background:var(--teal);color:#04241f;padding:2px 8px;border-radius:999px;font-size:12px}
+.cta{display:flex;gap:12px;margin:30px 0 34px;flex-wrap:wrap}
+.trust{display:flex;gap:26px;flex-wrap:wrap;font-size:14px;color:#c3cfe0}
+.trust div{display:flex;align-items:center;gap:8px}
+.trust svg{width:18px;height:18px;color:#5eead4}
+
+/* PHONE */
+.phone{width:320px;max-width:100%;margin:0 auto;background:#0a1528;border-radius:40px;padding:12px;box-shadow:0 40px 80px -20px rgba(0,0,0,.6),inset 0 0 0 1px rgba(255,255,255,.08)}
+.screen{background:#f4f7fb;border-radius:30px;overflow:hidden;color:var(--ink);height:600px;display:flex;flex-direction:column;position:relative}
+.sbar{display:flex;justify-content:space-between;padding:10px 20px 4px;font-size:12px;font-weight:700}
+.map{height:190px;position:relative;background:#dfe9f3;overflow:hidden}
+.map svg{position:absolute;inset:0;width:100%;height:100%}
+.sheet{flex:1;padding:14px 16px;display:flex;flex-direction:column;gap:10px;overflow:auto}
+.sheet h4{font-size:15px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.seg{display:flex;gap:6px}
+.seg button{flex:1;padding:8px 4px;border-radius:10px;background:#fff;border:1.5px solid var(--line);font-size:12px;font-weight:700;text-align:center;line-height:1.25}
+.seg button small{display:block;font-weight:600;color:var(--muted);font-size:11px}
+.seg button.on{border-color:var(--teal);background:var(--tealSoft)}
+.tg{display:flex;align-items:center;justify-content:space-between;background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:12.5px;font-weight:600}
+.sw{width:36px;height:21px;border-radius:999px;background:#cbd5e1;position:relative;transition:.2s;flex:none}
+.sw::after{content:"";position:absolute;top:2px;left:2px;width:17px;height:17px;border-radius:50%;background:#fff;transition:.2s;box-shadow:0 1px 2px rgba(0,0,0,.2)}
+.sw.on{background:var(--teal)}.sw.on::after{left:17px}
+.sw.v.on{background:var(--violet)}
+.go{background:var(--navy);color:#fff;border-radius:12px;padding:12px;font-weight:800;text-align:center;font-size:14px}
+.drv{display:flex;gap:10px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px}
+.av{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#fff;flex:none}
+
+/* HOW */
+.steps{counter-reset:s}
+.step{position:relative;padding-top:56px}
+.step::before{counter-increment:s;content:counter(s);position:absolute;top:22px;left:24px;width:30px;height:30px;border-radius:50%;background:var(--navy);color:#fff;font-weight:800;display:grid;place-items:center;font-size:14px}
+
+/* PHASES */
+.phases{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:36px}
+.phase{border-radius:var(--r);padding:28px;border:1px solid var(--line);background:#fff;position:relative;overflow:hidden}
+.phase.now{background:linear-gradient(160deg,var(--navy),var(--navy2));color:#fff;border:0}
+.phase.now p,.phase.now li{color:#c3cfe0}
+.phase ul{margin-top:12px;list-style:none;display:grid;gap:8px;font-size:15px;color:var(--muted)}
+.phase li::before{content:"✓";color:var(--teal);font-weight:800;margin-right:8px}
+
+/* SECURITY */
+.secwrap{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start;margin-top:36px}
+.tabs{display:inline-flex;background:#eaf0f6;border-radius:12px;padding:4px;margin-top:24px}
+.tabs button{padding:9px 18px;border-radius:9px;font-weight:700;font-size:14px;color:var(--muted)}
+.tabs button.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.feat{display:flex;gap:14px;padding:16px;border-radius:14px;border:1px solid var(--line);background:#fff;cursor:pointer;transition:.15s;text-align:left;width:100%}
+.feat:hover{border-color:#b7e7e0}
+.feat.on{border-color:var(--teal);box-shadow:0 0 0 3px rgba(20,184,166,.12)}
+.feat .ico{margin:0;flex:none}
+.feat h4{font-size:15.5px}
+.feat p{font-size:14px;color:var(--muted)}
+.flist{display:grid;gap:10px}
+.sim{position:sticky;top:84px;background:var(--navy);border-radius:22px;padding:22px;color:#fff;box-shadow:var(--shadow)}
+.sim h3{font-size:18px}
+.sim .sub{color:#9fb1c9;font-size:14px;margin:4px 0 16px}
+.simmap{height:220px;border-radius:14px;background:#13294a;position:relative;overflow:hidden}
+.simmap svg{width:100%;height:100%}
+.log{margin-top:14px;background:#0a1528;border-radius:12px;padding:12px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;height:150px;overflow:auto;color:#a7f3d0}
+.log div{padding:2px 0;border-bottom:1px dashed rgba(255,255,255,.05)}
+.log .w{color:#fcd34d}.log .e{color:#fca5a5}.log .i{color:#93c5fd}
+.simbtns{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.simbtns button{padding:8px 12px;border-radius:10px;background:rgba(255,255,255,.08);font-size:13px;font-weight:700;border:1px solid rgba(255,255,255,.1)}
+.simbtns button:hover{background:rgba(255,255,255,.14)}
+.simbtns .panic{background:var(--red);border-color:var(--red)}
+.status{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.status span{font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.08)}
+.status .ok{color:#5eead4}.status .bad{color:#fca5a5}.status .warn{color:#fcd34d}
+
+/* EXPERIENCE */
+.exp{display:grid;grid-template-columns:.9fr 1.1fr;gap:28px;margin-top:36px;align-items:start}
+.filters{display:grid;gap:14px}
+.fgroup label.t{font-weight:700;font-size:14px;display:block;margin-bottom:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{padding:8px 14px;border-radius:999px;border:1.5px solid var(--line);background:#fff;font-size:14px;font-weight:600}
+.chip.on{border-color:var(--teal);background:var(--tealSoft);color:var(--teal2)}
+.chip.v.on{border-color:var(--violet);background:var(--violetSoft);color:#6d28d9}
+.dlist{display:grid;gap:14px}
+.dcard{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:start;transition:.2s}
+.dcard .av{width:52px;height:52px;font-size:18px}
+.dcard h4{font-size:16px}
+.dcard .meta{font-size:13px;color:var(--muted);margin:2px 0 8px}
+.badges{display:flex;flex-wrap:wrap;gap:6px}
+.price{text-align:right}
+.price b{font-size:20px;display:block}
+.price small{color:var(--muted);font-size:12px}
+.stars{color:var(--amber);font-weight:800}
+.review{grid-column:1/-1;font-size:13.5px;color:#475569;background:#f8fafc;border-radius:10px;padding:10px 12px;border-left:3px solid var(--teal)}
+.bars{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;grid-column:1/-1}
+.bar{font-size:11.5px;color:var(--muted);font-weight:600}
+.bar i{display:block;height:6px;border-radius:6px;background:#e9eef5;margin-top:4px;overflow:hidden}
+.bar i b{display:block;height:100%;background:var(--teal);border-radius:6px}
+.empty{padding:30px;text-align:center;color:var(--muted);background:#fff;border:1px dashed var(--line);border-radius:16px}
+
+/* CALC */
+.calc{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:36px}
+.calc .card{padding:28px}
+.field{margin-bottom:22px}
+.field label{font-weight:700;font-size:14px;display:flex;justify-content:space-between;margin-bottom:8px}
+.money{display:flex;align-items:center;border:1.5px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
+.money input{border:0;outline:0;padding:12px 14px;font-size:20px;font-weight:800;width:100%;color:var(--ink)}
+.money span{padding:0 14px;font-weight:800;color:var(--muted)}
+.money:focus-within{border-color:var(--teal)}
+input[type=range]{width:100%;accent-color:var(--teal);margin-top:12px}
+.quick{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.quick button{padding:6px 12px;border-radius:8px;background:#eef2f7;font-size:13px;font-weight:700}
+.quick button.on{background:var(--navy);color:#fff}
+.opt{display:flex;align-items:flex-start;gap:12px;padding:14px;border:1.5px solid var(--line);border-radius:14px;cursor:pointer;margin-bottom:10px;background:#fff}
+.opt.on{border-color:var(--teal);background:var(--tealSoft)}
+.opt .sw{margin-top:2px}
+.opt b{display:block;font-size:14.5px}
+.opt small{color:var(--muted);font-size:13px}
+.result{background:linear-gradient(160deg,var(--navy),var(--navy2));color:#fff;border:0}
+.result .big{font-size:44px;font-weight:800;letter-spacing:-.03em;margin:6px 0 2px}
+.result .lbl{color:#9fb1c9;font-size:14px;font-weight:600}
+.split{height:14px;border-radius:999px;background:rgba(255,255,255,.1);overflow:hidden;display:flex;margin:20px 0 8px}
+.split .a{background:var(--teal);transition:.3s}.split .b{background:var(--amber);transition:.3s}
+.legend{display:flex;gap:16px;font-size:12.5px;color:#c3cfe0}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:middle}
+.lines{margin-top:20px;display:grid;gap:10px}
+.lines div{display:flex;justify-content:space-between;font-size:15px;padding-bottom:10px;border-bottom:1px solid rgba(255,255,255,.08)}
+.lines div span{color:#c3cfe0}
+.lines .save b{color:#5eead4}
+.note{font-size:12.5px;color:#9fb1c9;margin-top:14px}
+.monthly{margin-top:18px;background:rgba(255,255,255,.06);border-radius:14px;padding:14px}
+.monthly .row span{font-size:13px;color:#c3cfe0}
+
+/* CAMERA */
+.cam{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:36px;align-items:center}
+.flow{display:grid;gap:12px}
+.flow .item{display:flex;gap:14px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px}
+.flow .n{width:28px;height:28px;border-radius:8px;background:var(--navy);color:#fff;font-weight:800;display:grid;place-items:center;flex:none;font-size:13px}
+.flow h4{font-size:15px}.flow p{font-size:14px;color:var(--muted)}
+.camvis{background:var(--navy);border-radius:22px;padding:28px;color:#fff;text-align:center}
+.camvis svg{width:100%;max-width:360px}
+
+/* FAQ */
+.faq{max-width:820px;margin:36px auto 0;display:grid;gap:10px}
+details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:0 20px}
+summary{cursor:pointer;list-style:none;padding:18px 0;font-weight:700;display:flex;justify-content:space-between;gap:12px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:22px;line-height:1;color:var(--teal2);transition:.2s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{padding:0 0 18px;color:var(--muted);font-size:15px}
+.rules{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:28px}
+.rule{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;font-size:14px;color:var(--muted)}
+.rule b{display:block;color:var(--ink);margin-bottom:4px;font-size:15px}
+
+/* WAITLIST / FOOTER */
+.wl{background:linear-gradient(135deg,var(--navy),#17325c);color:#fff;border-radius:26px;padding:48px;display:grid;grid-template-columns:1.1fr .9fr;gap:32px;align-items:center}
+.wl p{color:#c3cfe0}
+.wlform{display:grid;gap:10px}
+.wlform input,.wlform select{padding:13px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.06);color:#fff;outline:0}
+.wlform input::placeholder{color:#8ea3bf}
+.wlform select option{color:#000}
+.wlmsg{font-size:14px;font-weight:600;min-height:20px}
+footer{padding:40px 0;color:var(--muted);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(120px);background:var(--ink);color:#fff;padding:12px 18px;border-radius:12px;font-weight:600;font-size:14px;box-shadow:var(--shadow);transition:.3s;z-index:100;max-width:90vw}
+.toast.show{transform:translateX(-50%) translateY(0)}
+
+@keyframes pulse{0%{r:6;opacity:1}100%{r:20;opacity:0}}
+.pulse{animation:pulse 1.6s infinite}
+
+@media (max-width:960px){
+  .hero .wrap,.secwrap,.exp,.calc,.cam,.wl,.phases{grid-template-columns:1fr}
+  .g3,.g4,.rules{grid-template-columns:1fr 1fr}
+  .sim{position:static}
+  .links{display:none}
+  .links.open{display:flex;position:absolute;top:64px;left:0;right:0;flex-direction:column;background:var(--navy);padding:16px 20px;gap:14px}
+  .burger{display:block}
+  nav .btn{display:none}
+  .hero{padding-top:48px}
+}
+@media (max-width:600px){
+  section{padding:64px 0}
+  .g2,.g3,.g4,.rules{grid-template-columns:1fr}
+  .dcard{grid-template-columns:auto 1fr}
+  .price{grid-column:1/-1;text-align:left;display:flex;align-items:baseline;gap:8px}
+  .wl{padding:28px}
+  .result .big{font-size:36px}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a href="#" class="logo" aria-label="Borkal">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2 4 7v8c0 7.5 5.1 13.4 12 15 6.9-1.6 12-7.5 12-15V7z" fill="#14b8a6"/><path d="M11 22 16 9l5 13" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M16 17v1.5" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg>
+      Borkal
+    </a>
+    <div class="links" id="links">
+      <a href="#nasil">Nasıl Çalışır?</a>
+      <a href="#guvenlik">Güvenlik</a>
+      <a href="#deneyim">Deneyim</a>
+      <a href="#ucret">Ücretlendirme</a>
+      <a href="#kamera">Kamera</a>
+      <a href="#sss">SSS</a>
+    </div>
+    <a href="#katil" class="btn btn-primary">Erken erişim</a>
+    <button class="burger" aria-label="Menü" onclick="document.getElementById('links').classList.toggle('open')">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <span class="pill"><b>Faz 1</b> Yalnızca ODTÜ Kuzey Kıbrıs Kampüsü · Kalkanlı</span>
+      <h1>Kampüsten şehre,<br><em>her yolculuk takipte.</em></h1>
+      <p>Borkal, doğrulanmış ODTÜ KKK öğrencilerini aynı yöne giden doğrulanmış sürücülerle buluşturur. Canlı konum, rota sapma uyarısı, internet kesilse bile SMS ile takip ve şeffaf sürücü profilleri — hepsi standart.</p>
+      <div class="cta">
+        <a href="#deneyim" class="btn btn-primary">Prototipi dene →</a>
+        <a href="#ucret" class="btn btn-ghost">Sürücü kazancını hesapla</a>
+      </div>
+      <div class="trust">
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5z"/><path d="m9 12 2 2 4-4"/></svg>Kimlik + telefon doğrulama</div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="10" r="3"/><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/></svg>Kesintisiz konum takibi</div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7h13v10H3zM16 10l5-3v10l-5-3"/></svg>Onaylı çift lensli kamera</div>
+      </div>
+    </div>
+
+    <!-- mini app -->
+    <div class="phone" aria-label="Borkal uygulama önizlemesi">
+      <div class="screen">
+        <div class="sbar"><span>09:41</span><span>●●● 5G 🔋78%</span></div>
+        <div class="map">
+          <svg viewBox="0 0 300 190" preserveAspectRatio="xMidYMid slice">
+            <rect width="300" height="190" fill="#dbe7f2"/>
+            <path d="M0 140 Q80 120 140 135 T300 110" stroke="#fff" stroke-width="14" fill="none"/>
+            <path d="M60 0 Q70 80 120 120 T160 190" stroke="#fff" stroke-width="10" fill="none"/>
+            <path d="M200 0 L230 190" stroke="#fff" stroke-width="8" fill="none"/>
+            <path d="M0 40 Q150 60 300 30" stroke="#fff" stroke-width="6" fill="none"/>
+            <rect x="20" y="60" width="50" height="34" rx="6" fill="#c7ddc9"/>
+            <rect x="240" y="130" width="46" height="40" rx="6" fill="#c7ddc9"/>
+            <path id="hr" d="M48 150 C 90 130, 120 95, 160 90 S 230 60, 260 40" stroke="#14b8a6" stroke-width="4" fill="none" stroke-dasharray="2 0" stroke-linecap="round"/>
+            <circle cx="48" cy="150" r="7" fill="#0b1b33"/>
+            <circle cx="260" cy="40" r="7" fill="#8b5cf6"/>
+            <circle cx="160" cy="90" r="6" fill="#14b8a6" class="pulse"/>
+            <circle cx="160" cy="90" r="6" fill="#14b8a6" stroke="#fff" stroke-width="2"/>
+          </svg>
+        </div>
+        <div class="sheet">
+          <div class="row"><h4>ODTÜ KKK → Lefkoşa</h4><span class="tag">~55 km</span></div>
+          <div class="seg" id="heroSeg">
+            <button class="on" data-m="1">Ekonomi<small>₺1.110</small></button>
+            <button data-m="1.25">Konfor<small>₺1.390</small></button>
+            <button data-m="1.5">XL<small>₺1.670</small></button>
+          </div>
+          <div class="tg">Kadın sürücü tercih et <span class="sw v" data-sw></span></div>
+          <div class="tg">Sessiz yolculuk 🤫 <span class="sw" data-sw></span></div>
+          <div class="drv">
+            <div class="av" style="background:#8b5cf6">EK</div>
+            <div style="flex:1;font-size:12.5px"><b>Elif K.</b> · <span class="stars">★ 4.9</span><br><span style="color:var(--muted)">312 yolculuk · Kadın Sürücü · Onaylı Kamera</span></div>
+          </div>
+          <div class="go" onclick="location.href='#deneyim'">Eşleş ve yola çık</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- HOW -->
+<section id="nasil">
+  <div class="wrap">
+    <span class="eyebrow">Nasıl çalışır?</span>
+    <h2>Dört adımda güvenli yolculuk</h2>
+    <p class="lead">Borkal'a yalnızca doğrulanmış kişiler girebilir. Eşleşmeden varışa kadar her adım kayıt altında ve paylaşılabilir.</p>
+    <div class="grid g4 steps" style="margin-top:36px">
+      <div class="card step"><h3>Doğrulan</h3><p>ODTÜ KKK öğrenci e-postası, kimlik ve telefon (SMS kodu) doğrulaması. Sürücüler ek olarak ehliyet ve ruhsat yükler.</p></div>
+      <div class="card step"><h3>Tercihini seç</h3><p>Araç sınıfı, kadın sürücü / kadın yolcu eşleşmesi, sohbetli ya da sessiz yolculuk.</p></div>
+      <div class="card step"><h3>Profili incele</h3><p>Puanlar, yorumlar, tamamlanan yolculuk sayısı ve güven rozetleri — ödemeden önce görürsün.</p></div>
+      <div class="card step"><h3>Takipte yolculuk et</h3><p>Canlı konum tek tıkla paylaşılır; rota sapması, internet kesintisi ve düşük şarj otomatik izlenir.</p></div>
+    </div>
+
+    <div class="phases">
+      <div class="phase now">
+        <span class="tag" style="background:rgba(20,184,166,.2);color:#5eead4">Şu an · Faz 1</span>
+        <h3 style="font-size:22px;margin-top:12px">Kapalı kampüs topluluğu</h3>
+        <p style="margin-top:6px">Yalnızca ODTÜ Kuzey Kıbrıs Kampüsü öğrencileri ve doğrulanmış kampüs topluluğu.</p>
+        <ul>
+          <li>Kampüs e-postası ile kayıt zorunlu</li>
+          <li>Kalkanlı – Güzelyurt – Lefkoşa – Girne – Ercan hatları</li>
+          <li>Sürücüler için ilk 2 hafta %0 komisyon</li>
+        </ul>
+      </div>
+      <div class="phase">
+        <span class="tag n">Sonraki · Faz 2</span>
+        <h3 style="font-size:22px;margin-top:12px">Kademeli genel açılış</h3>
+        <p style="margin-top:6px;color:var(--muted)">Kalkanlı ve çevresinden başlayarak, aynı doğrulama ve güvenlik standartlarıyla genel halka açılış.</p>
+        <ul>
+          <li>Kalkanlı ve çevre köyler → Güzelyurt bölgesi</li>
+          <li>Kimlik + telefon doğrulaması herkes için zorunlu</li>
+          <li>Kampüs üyelerine öncelikli eşleşme</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECURITY -->
+<section id="guvenlik" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="wrap">
+    <span class="eyebrow">Güvenlik mimarisi</span>
+    <h2>İki taraf için de güvenlik katmanları</h2>
+    <p class="lead">Bir özelliğe tıkla, sağdaki canlı simülasyonda nasıl çalıştığını gör. Senaryoları kendin tetikleyebilirsin.</p>
+    <div class="tabs" role="tablist">
+      <button class="on" data-side="y">Yolcu güvenliği</button>
+      <button data-side="s">Sürücü güvenliği</button>
+    </div>
+
+    <div class="secwrap">
+      <div class="flist" id="flist"></div>
+      <div class="sim">
+        <h3>Canlı güvenlik simülasyonu</h3>
+        <div class="sub">Yolculuk: ODTÜ KKK → Lefkoşa · Sürücü: Elif K. · Plaka: ABC 123</div>
+        <div class="simmap">
+          <svg viewBox="0 0 400 220" id="simsvg">
+            <defs><pattern id="gp" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="rgba(255,255,255,.04)"/></pattern></defs>
+            <rect width="400" height="220" fill="url(#gp)"/>
+            <path id="route" d="M30 180 C 100 170, 120 110, 190 105 S 300 60, 370 40" stroke="#14b8a6" stroke-width="4" fill="none" stroke-linecap="round" stroke-dasharray="6 6" opacity=".7"/>
+            <path id="detour" d="M190 105 C 220 140, 260 170, 330 190" stroke="#ef4444" stroke-width="4" fill="none" stroke-linecap="round" stroke-dasharray="6 6" opacity="0"/>
+            <text x="22" y="205" fill="#9fb1c9" font-size="11" font-family="sans-serif">ODTÜ KKK</text>
+            <text x="340" y="30" fill="#9fb1c9" font-size="11" font-family="sans-serif">Lefkoşa</text>
+            <circle cx="370" cy="40" r="6" fill="#8b5cf6"/>
+            <circle cx="30" cy="180" r="6" fill="#fff"/>
+            <g id="car"><circle r="14" fill="#14b8a6" opacity=".25" class="pulse"/><circle r="8" fill="#14b8a6" stroke="#fff" stroke-width="2.5"/></g>
+          </svg>
+        </div>
+        <div class="status" id="status"></div>
+        <div class="simbtns">
+          <button data-act="share">📍 WhatsApp'ta paylaş</button>
+          <button data-act="net">📶 İnterneti kes</button>
+          <button data-act="detour">↪ Rotadan sap</button>
+          <button data-act="batt">🔋 Şarjı düşür</button>
+          <button data-act="panic" class="panic">🚨 Panik</button>
+          <button data-act="reset">↺ Sıfırla</button>
+        </div>
+        <div class="log" id="log" aria-live="polite"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="deneyim">
+  <div class="wrap">
+    <span class="eyebrow">Sürücü & yolcu deneyimi</span>
+    <h2>Kiminle yolculuk ettiğini önceden bil</h2>
+    <p class="lead">Rota ve tercihlerini seç; eşleşen sürücüler şeffaf profilleriyle anında listelenir. Fiyat araç sınıfına göre otomatik hesaplanır.</p>
+
+    <div class="exp">
+      <div class="card filters">
+        <div class="fgroup">
+          <label class="t" for="dest">Rota</label>
+          <select id="dest" style="width:100%;padding:12px;border-radius:12px;border:1.5px solid var(--line);font-weight:600;background:#fff">
+            <option value="8">ODTÜ KKK → Güzelyurt (~8 km)</option>
+            <option value="55" selected>ODTÜ KKK → Lefkoşa (~55 km)</option>
+            <option value="50">ODTÜ KKK → Girne (~50 km)</option>
+            <option value="75">ODTÜ KKK → Ercan Havalimanı (~75 km)</option>
+          </select>
+        </div>
+        <div class="fgroup">
+          <label class="t">Araç sınıfı</label>
+          <div class="chips" id="cls">
+            <button class="chip on" data-c="eko">Ekonomi</button>
+            <button class="chip" data-c="kon">Konfor ×1,25</button>
+            <button class="chip" data-c="xl">XL (6 kişi) ×1,5</button>
+          </div>
+        </div>
+        <div class="fgroup">
+          <label class="t">Eşleşme tercihi</label>
+          <div class="chips" id="gender">
+            <button class="chip on" data-g="all">Fark etmez</button>
+            <button class="chip v" data-g="f">Yalnızca kadın sürücü</button>
+          </div>
+          <p style="font-size:12.5px;color:var(--muted);margin-top:8px">Kadın sürücüler de isterse yalnızca kadın yolcu kabul edebilir.</p>
+        </div>
+        <div class="fgroup">
+          <label class="t">Yolculuk içi iletişim</label>
+          <div class="chips" id="talk">
+            <button class="chip on" data-t="any">Fark etmez</button>
+            <button class="chip" data-t="chat">💬 Sohbet olabilir</button>
+            <button class="chip" data-t="quiet">🤫 Sessiz yolculuk</button>
+          </div>
+        </div>
+        <div class="fgroup">
+          <label class="t">Güven filtresi</label>
+          <div class="chips" id="trustf">
+            <button class="chip" data-x="cam">Onaylı Kamera</button>
+            <button class="chip" data-x="top">4.8★ ve üzeri</button>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="row" style="margin-bottom:12px"><b id="count">—</b><span style="font-size:13px;color:var(--muted)">Tahmini prototip fiyatları · açılış ₺120 + ₺18/km</span></div>
+        <div class="dlist" id="dlist"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CALC -->
+<section id="ucret" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="wrap">
+    <span class="eyebrow">Ücretlendirme & komisyon</span>
+    <h2>Şeffaf komisyon: %5. Lansmanda %0.</h2>
+    <p class="lead">Standart komisyon %5'tir (1.000 TL'lik sürüşte 50 TL). İlk 2 hafta sürücüler komisyonsuz sürer. Onaylı kamera kullanan sürücüler daha düşük komisyon öder.</p>
+
+    <div class="calc">
+      <div class="card">
+        <div class="field">
+          <label for="fare">Sürüş tutarı <span style="color:var(--muted);font-weight:600">yolcunun ödediği</span></label>
+          <div class="money"><input id="fare" type="number" min="0" step="10" value="1000" inputmode="numeric"><span>TL</span></div>
+          <input type="range" id="fareR" min="100" max="3000" step="10" value="1000" aria-label="Sürüş tutarı">
+          <div class="quick" id="quick">
+            <button data-v="500">500</button><button data-v="1000" class="on">1.000</button><button data-v="1500">1.500</button><button data-v="2000">2.000</button>
+          </div>
+        </div>
+        <div class="opt" id="optLaunch" role="switch" aria-checked="false" tabindex="0">
+          <span class="sw"></span>
+          <div><b>İlk 2 Hafta Lansman (Komisyonsuz)</b><small>Yeni sürücüler için %0 komisyon</small></div>
+        </div>
+        <div class="opt" id="optCam" role="switch" aria-checked="false" tabindex="0">
+          <span class="sw"></span>
+          <div><b>Onaylı kamera kullanıyorum</b><small>Komisyon %5 → %3 + "Onaylı Kamera" rozeti</small></div>
+        </div>
+        <div class="field" style="margin:18px 0 0">
+          <label for="rides">Haftalık sürüş sayısı <span id="ridesV">10</span></label>
+          <input type="range" id="rides" min="1" max="40" value="10">
+        </div>
+      </div>
+
+      <div class="card result">
+        <div class="lbl">Sürücü net kazancı (bu sürüş)</div>
+        <div class="big" id="net">950 TL</div>
+        <div class="lbl" id="rateLbl">Uygulanan komisyon: %5</div>
+        <div class="split"><div class="a" id="sa" style="width:95%"></div><div class="b" id="sb" style="width:5%"></div></div>
+        <div class="legend"><span><i style="background:var(--teal)"></i>Sürücü</span><span><i style="background:var(--amber)"></i>Borkal</span></div>
+        <div class="lines">
+          <div><span>Sürüş tutarı</span><b id="lFare">1.000 TL</b></div>
+          <div><span>Platform komisyonu</span><b id="lCom">50 TL</b></div>
+          <div class="save"><span>Kamera indirimi avantajı</span><b id="lCam">0 TL</b></div>
+          <div class="save"><span>Lansman tasarrufu</span><b id="lLaunch">0 TL</b></div>
+        </div>
+        <div class="monthly">
+          <div class="row"><span>Aylık tahmini net kazanç (4 hafta)</span><b id="mNet">38.000 TL</b></div>
+          <div class="row" style="margin-top:6px"><span>Aylık kamera avantajı</span><b id="mCam" style="color:#5eead4">0 TL</b></div>
+        </div>
+        <p class="note">Kamera komisyon oranı (%3) prototip içindir; kesin oran lansmanda açıklanacaktır. Lansman döneminde komisyon zaten %0 olduğundan kamera indirimi 2 hafta sonra devreye girer.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CAMERA -->
+<section id="kamera">
+  <div class="wrap">
+    <span class="eyebrow">Sürücü güvenliği & kamera politikası</span>
+    <h2>Caydırıcılık ve kanıt, sürücünün yanında</h2>
+    <p class="lead">Sürücüler de risk altında. Kimlik doğrulaması sayesinde her yolculuğun kiminle yapıldığı kayıt altındadır; onaylı kamera ise saldırı ve tehdit durumlarında hem caydırıcı hem kanıttır.</p>
+    <div class="cam">
+      <div class="flow">
+        <div class="item"><span class="n">1</span><div><h4>Zorunlu kimlik + telefon doğrulama</h4><p>Yolcu ve sürücü kimliği doğrulanmadan eşleşme olmaz. Her yolculuk iki tarafın doğrulanmış kimliğiyle kayıtlıdır.</p></div></div>
+        <div class="item"><span class="n">2</span><div><h4>Ön + kabin içi çift lensli kamera, ses kaydı</h4><p>Yol ve kabin aynı anda kaydedilir. Yolcular araçta kamera olduğunu yolculuk öncesinde görür ve kabul eder.</p></div></div>
+        <div class="item"><span class="n">3</span><div><h4>Sürücü panik butonu</h4><p>Tek dokunuşla konum, araç ve yolcu bilgisi acil durum kişilerine ve Borkal güvenlik ekibine gider.</p></div></div>
+        <div class="item"><span class="n">4</span><div><h4>Tedarikçi anlaşmalı indirimli kamera</h4><p>Borkal kamera satmaz ve satın almaz; anlaşmalı tedarikçilerden sürücülere indirimli temin imkânı sağlar. Onaylı kamera = düşük komisyon + "Onaylı Kamera / Güvenli Sürüş" rozeti.</p></div></div>
+      </div>
+      <div class="camvis">
+        <svg viewBox="0 0 360 230" aria-label="Çift lensli kamera şeması">
+          <rect x="20" y="40" width="320" height="150" rx="40" fill="#13294a" stroke="#1f3a63"/>
+          <path d="M70 40 Q180 0 290 40" fill="none" stroke="#1f3a63" stroke-width="3"/>
+          <rect x="150" y="34" width="60" height="26" rx="8" fill="#0a1528" stroke="#14b8a6"/>
+          <circle cx="168" cy="47" r="7" fill="#14b8a6"/><circle cx="192" cy="47" r="7" fill="#8b5cf6"/>
+          <path d="M168 47 L120 -10 L216 -10 Z" fill="#14b8a6" opacity=".12" transform="translate(0,0)"/>
+          <path d="M192 47 L130 180 L254 180 Z" fill="#8b5cf6" opacity=".14"/>
+          <text x="40" y="24" fill="#5eead4" font-size="12" font-family="sans-serif" font-weight="700">Ön lens · yol</text>
+          <text x="232" y="212" fill="#c4b5fd" font-size="12" font-family="sans-serif" font-weight="700">Kabin lensi + ses</text>
+          <circle cx="300" cy="70" r="6" fill="#ef4444" class="pulse"/><circle cx="300" cy="70" r="5" fill="#ef4444"/>
+          <text x="262" y="74" fill="#fca5a5" font-size="11" font-family="sans-serif" font-weight="700">REC</text>
+        </svg>
+        <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px">
+          <span class="tag">Onaylı Kamera</span><span class="tag v">Güvenli Sürüş</span><span class="tag a">Düşük komisyon</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="sss" style="background:#fff;border-top:1px solid var(--line)">
+  <div class="wrap">
+    <div style="text-align:center">
+      <span class="eyebrow">SSS & kurallar</span>
+      <h2>Merak edilenler</h2>
+    </div>
+    <div class="faq">
+      <details open><summary>Borkal'ı şu an kimler kullanabilir?</summary><p>Faz 1'de yalnızca ODTÜ Kuzey Kıbrıs Kampüsü öğrencileri ve doğrulanmış kampüs topluluğu. Faz 2'de Kalkanlı ve çevresinden başlayarak kademeli olarak genel halka açılacak.</p></details>
+      <details><summary>Komisyon ne kadar?</summary><p>Standart komisyon %5'tir; 1.000 TL'lik sürüşte 50 TL. Yeni sürücüler ilk 2 hafta %0 komisyonla sürer. Onaylı kamera kullanan sürücüler daha düşük komisyon öder.</p></details>
+      <details><summary>İnternetim kesilirse konumum takip edilmeye devam eder mi?</summary><p>Evet. Bağlantı koptuğunda uygulama konumu SMS ve arka plan sinyalleri üzerinden göndermeye devam eder; bağlantı geri geldiğinde rota kesintisiz birleştirilir.</p></details>
+      <details><summary>Telefonumun şarjı biterse ne olur?</summary><p>Kritik şarj seviyesinde son konum, araç plakası ve sürücü bilgisi otomatik olarak acil durum kişilerine SMS ile gönderilir. Araçlarda şarj desteği teşvik edilir ve profilde gösterilir.</p></details>
+      <details><summary>Kadın sürücü / kadın yolcu eşleşmesi nasıl çalışır?</summary><p>Yolcular yalnızca kadın sürücülerle eşleşmeyi seçebilir; kadın sürücüler de isterse yalnızca kadın yolcu kabul edebilir. "Kadın Sürücü" rozeti kimlik doğrulamasıyla verilir.</p></details>
+      <details><summary>Kamera kayıtlarını kim görebilir?</summary><p>Kayıtlar yalnızca bir şikâyet, güvenlik olayı ya da resmi talep olduğunda incelenir. Yolcular araçta kamera ve ses kaydı olduğunu yolculuk öncesinde görür ve kabul eder. Saklama süresi ve erişim kuralları KVKK ve KKTC mevzuatına uygun şekilde lansmanda yayımlanacaktır.</p></details>
+      <details><summary>Borkal kamera satıyor mu?</summary><p>Hayır. Borkal kamera satın almaz ve satmaz; tedarikçilerle anlaşarak sürücülerin indirimli temin edebilmesini sağlar.</p></details>
+    </div>
+    <div class="rules">
+      <div class="rule"><b>Doğrulamasız yolculuk yok</b>Kimlik ve telefon doğrulaması olmadan hesap aktif olmaz.</div>
+      <div class="rule"><b>Uygulama dışı yolculuk yok</b>Takip ve sigorta yalnızca Borkal üzerinden başlatılan yolculuklarda geçerlidir.</div>
+      <div class="rule"><b>Sıfır tolerans</b>Taciz, tehdit veya güvensiz sürüş bildirimi hesabın askıya alınmasıyla sonuçlanır.</div>
+      <div class="rule"><b>Tercihlere saygı</b>Sessiz yolculuk seçildiyse sohbet zorlanmaz.</div>
+      <div class="rule"><b>Çift yönlü puanlama</b>Yolcu da sürücü de her yolculuktan sonra puanlanır.</div>
+      <div class="rule"><b>Kayıt bilgilendirmesi</b>Kameralı araçlar yolculuk öncesi açıkça belirtilir.</div>
+    </div>
+  </div>
+</section>
+
+<!-- WAITLIST -->
+<section id="katil" style="padding-top:40px">
+  <div class="wrap">
+    <div class="wl">
+      <div>
+        <span class="eyebrow" style="color:#5eead4">Erken erişim</span>
+        <h2 style="color:#fff">ODTÜ KKK'da ilk yolculuklar yakında</h2>
+        <p>Kampüs e-postanla listeye katıl; lansmanda ilk sen haber al. Sürücüysen ilk 2 hafta komisyonsuz sür.</p>
+      </div>
+      <form class="wlform" id="wl">
+        <input type="text" id="wlName" placeholder="Ad Soyad" required autocomplete="name">
+        <input type="email" id="wlMail" placeholder="ornek@metu.edu.tr" required autocomplete="email">
+        <select id="wlRole"><option>Yolcu olarak katılmak istiyorum</option><option>Sürücü olarak katılmak istiyorum</option><option>İkisi de</option></select>
+        <button class="btn btn-primary" type="submit">Listeye katıl</button>
+        <div class="wlmsg" id="wlMsg"></div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div><b style="color:var(--ink)">Borkal</b> · ODTÜ Kuzey Kıbrıs Kampüsü, Kalkanlı · © 2026</div>
+    <div>Bu site bir ürün prototipidir; fiyatlar ve oranlar örnek amaçlıdır.</div>
+  </div>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const tl=n=>Math.round(n).toLocaleString('tr-TR')+' TL';
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),2600)}
+
+/* hero mini toggles */
+$$('[data-sw]').forEach(s=>s.parentElement.addEventListener('click',()=>s.classList.toggle('on')));
+$$('#heroSeg button').forEach(b=>b.onclick=()=>{$$('#heroSeg button').forEach(x=>x.classList.remove('on'));b.classList.add('on')});
+
+/* ---------- SECURITY ---------- */
+const ICON={
+ pin:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="10" r="3"/><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/></svg>',
+ sms:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/></svg>',
+ route:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><path d="M8 19h8a3 3 0 0 0 0-6H8a3 3 0 0 1 0-6h8"/></svg>',
+ batt:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="17" height="10" rx="2"/><path d="M22 11v2M6 10v4"/></svg>',
+ star:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m12 2 3 6.5 7 .8-5.2 4.8 1.4 7L12 17.8 5.8 21.1l1.4-7L2 9.3l7-.8z"/></svg>',
+ id:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="12" r="2.5"/><path d="M14 10h4M14 14h3"/></svg>',
+ cam:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7h13v10H3zM16 10l5-3v10l-5-3"/></svg>',
+ alert:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3 2 21h20z"/><path d="M12 10v4M12 17h.01"/></svg>',
+ tag:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 12 12 20 4 12V4h8z"/><circle cx="8.5" cy="8.5" r="1.5"/></svg>'
+};
+const FEATS={
+ y:[
+  {i:'pin',t:'Tek tıkla canlı konum paylaşımı',d:'WhatsApp, SMS ve diğer uygulamalarla canlı yolculuk bağlantısı: rota, plaka, sürücü ve tahmini varış.',a:'share'},
+  {i:'sms',t:'İnternet kesilse de kesintisiz takip',d:'Bağlantı koptuğunda konum SMS ve arka plan sinyalleriyle gönderilmeye devam eder.',a:'net'},
+  {i:'route',t:'Rota sapması tespiti',d:'Planlanan rotadan sapmada otomatik uyarı; acil durum kişilerine konum ve araç bilgisi aktarılır.',a:'detour'},
+  {i:'alert',t:'Panik / acil durum butonu',d:'Tek dokunuşla 112, acil durum kişileri ve Borkal güvenlik ekibi bilgilendirilir.',a:'panic'},
+  {i:'batt',t:'Düşük şarj önlemi',d:'Araç içi şarj desteği profilde gösterilir; kritik şarjda son konum otomatik SMS ile gider.',a:'batt'},
+  {i:'star',t:'Şeffaf sürücü profilleri',d:'Yorumlar, detaylı puanlar, tamamlanan yolculuk sayısı ve "Kadın Sürücü", "Onaylı Kamera" rozetleri.',a:'profile'}
+ ],
+ s:[
+  {i:'id',t:'Zorunlu kimlik + telefon doğrulama',d:'Her yolcu doğrulanmış kimlikle kayıtlı; sürücü kiminle yolculuk yaptığını her zaman bilir.',a:'verify'},
+  {i:'cam',t:'Ön + kabin içi çift lensli kamera',d:'Ses kaydı desteğiyle fiziksel tehdit ve saldırıya karşı caydırıcılık ve kanıt.',a:'camrec'},
+  {i:'alert',t:'Sürücü panik butonu',d:'Kayıt işaretlenir, konum ve yolcu bilgisi güvenlik ekibine ve acil durum kişilerine iletilir.',a:'panic'},
+  {i:'tag',t:'İndirimli onaylı kamera',d:'Tedarikçi anlaşmasıyla indirimli kamera; daha düşük komisyon ve özel güven rozeti.',a:'camdeal'}
+ ]
+};
+let side='y';
+function renderFeats(){
+ $('#flist').innerHTML=FEATS[side].map((f,k)=>`<button class="feat" data-a="${f.a}" data-k="${k}"><span class="ico">${ICON[f.i]}</span><span><h4>${f.t}</h4><p>${f.d}</p></span></button>`).join('');
+ $$('#flist .feat').forEach(b=>b.onclick=()=>{$$('#flist .feat').forEach(x=>x.classList.remove('on'));b.classList.add('on');act(b.dataset.a)});
+}
+$$('.tabs button').forEach(b=>b.onclick=()=>{$$('.tabs button').forEach(x=>x.classList.remove('on'));b.classList.add('on');side=b.dataset.side;renderFeats()});
+
+const S={net:true,batt:78,off:false,shared:false,panic:false,t:0};
+const route=$('#route'),detour=$('#detour'),car=$('#car');
+let path=route,plen=route.getTotalLength(),detourStart=null;
+function log(m,c=''){const l=$('#log'),d=document.createElement('div');const now=new Date();d.className=c;d.textContent=`[${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}:${String(now.getSeconds()).padStart(2,'0')}] ${m}`;l.prepend(d)}
+function status(){
+ $('#status').innerHTML=`
+ <span class="${S.net?'ok':'warn'}">${S.net?'● İnternet: bağlı':'● İnternet: yok → SMS modu'}</span>
+ <span class="${S.off?'bad':'ok'}">${S.off?'● Rota: SAPMA':'● Rota: planlı'}</span>
+ <span class="${S.batt<=10?'bad':S.batt<=20?'warn':'ok'}">● Şarj: %${S.batt}</span>
+ <span class="${S.shared?'ok':''}">${S.shared?'● Konum paylaşılıyor':'○ Paylaşım kapalı'}</span>
+ ${S.panic?'<span class="bad">● ACİL DURUM AKTİF</span>':''}`;
+}
+let last=0;
+function tick(ts){
+ if(!last)last=ts;const dt=(ts-last)/1000;last=ts;
+ S.t+=dt*0.06;if(S.t>1){S.t=0;if(S.off)resetRoute()}
+ let p;
+ if(S.off){const L=detour.getTotalLength();p=detour.getPointAtLength(Math.min(S.t,1)*L)}
+ else p=route.getPointAtLength(S.t*plen);
+ car.setAttribute('transform',`translate(${p.x},${p.y})`);
+ requestAnimationFrame(tick);
+}
+requestAnimationFrame(tick);
+function resetRoute(){S.off=false;detour.setAttribute('opacity','0');S.t=0.45;status()}
+let pingTimer=setInterval(()=>{if(!S.panic&&S.shared){log(S.net?'Konum güncellendi (veri bağlantısı)':'Konum SMS ile gönderildi (çevrimdışı mod)',S.net?'':'i')}},4000);
+function act(a){
+ switch(a){
+  case 'share':S.shared=true;log('Canlı yolculuk linki WhatsApp\'ta paylaşıldı: borkal.app/y/7F3K');log('Paylaşılan: rota, plaka ABC 123, sürücü Elif K., tahmini varış 10:32','i');toast('📍 Canlı konum WhatsApp\'ta paylaşıldı');break;
+  case 'net':S.net=!S.net;if(!S.net){log('Veri bağlantısı koptu → SMS + arka plan sinyal moduna geçildi','w');log('Son konum SMS ile acil durum kişisine gönderildi','i')}else{log('Bağlantı geri geldi; çevrimdışı rota parçası sunucuyla birleştirildi')}break;
+  case 'detour':if(S.off)break;S.off=true;S.t=0;detour.setAttribute('opacity','1');
+log('Rotadan 1,8 km sapma tespit edildi','e');
+   setTimeout(()=>log('Yolcuya "Her şey yolunda mı?" bildirimi gönderildi (60 sn içinde yanıt bekleniyor)','w'),600);
+   setTimeout(()=>log('Yanıt yok → acil durum kişilerine konum + araç bilgisi gönderildi','e'),1600);
+   toast('↪ Rota sapması tespit edildi');break;
+  case 'batt':S.batt=S.batt>20?18:S.batt>10?7:S.batt;
+   if(S.batt<=10){log('Kritik şarj %'+S.batt+' → son konum, plaka ve sürücü bilgisi otomatik SMS ile gönderildi','e');toast('🔋 Kritik şarj: otomatik SMS gönderildi')}
+   else{log('Şarj %'+S.batt+' → araçtaki şarj kablosunu kullanma hatırlatması','w')}break;
+  case 'panic':S.panic=true;log('🚨 PANİK BUTONU: 112 arama ekranı açıldı','e');log('Acil durum kişileri + Borkal güvenlik ekibi bilgilendirildi','e');log('Kamera kaydı işaretlendi, konum her 5 sn\'de gönderiliyor','e');toast('🚨 Acil durum bildirimi gönderildi (simülasyon)');break;
+  case 'profile':location.hash='#deneyim';break;
+  case 'verify':log('Yolcu doğrulandı: kimlik ✓ telefon ✓ ODTÜ e-posta ✓');log('Yolculuk kaydı: Yolcu #A21 ↔ Sürücü #D07, 09:58','i');break;
+  case 'camrec':log('Onaylı çift lensli kamera bağlı: ön lens ✓ kabin lensi ✓ ses ✓');log('Yolcu yolculuk öncesi kamera bilgilendirmesini onayladı','i');break;
+  case 'camdeal':location.hash='#ucret';toast('Kamera avantajını hesaplayıcıda dene');break;
+  case 'reset':Object.assign(S,{net:true,batt:78,shared:false,panic:false});resetRoute();S.t=0;$('#log').innerHTML='';log('Simülasyon sıfırlandı, yolculuk başladı');break;
+ }
+ status();
+}
+$$('.simbtns button').forEach(b=>b.onclick=()=>act(b.dataset.act));
+renderFeats();status();log('Yolculuk başladı: ODTÜ KKK → Lefkoşa');
+
+/* ---------- EXPERIENCE ---------- */
+const DRIVERS=[
+ {n:'Elif K.',c:'#8b5cf6',g:'f',cls:['eko','kon'],car:'Toyota Corolla · Beyaz',r:4.9,trips:312,cam:true,talk:'quiet',charge:true,sc:[98,96,99],rv:'"Çok dikkatli sürüyor, gece dönüşünde kendimi güvende hissettim."'},
+ {n:'Mert A.',c:'#0ea5e9',g:'m',cls:['eko'],car:'Honda Civic · Gri',r:4.7,trips:188,cam:false,talk:'chat',charge:true,sc:[92,90,95],rv:'"Tam zamanında geldi, yol boyunca sohbet keyifliydi."'},
+ {n:'Zeynep T.',c:'#ec4899',g:'f',cls:['kon','xl'],car:'VW Touran · Lacivert',r:4.95,trips:421,cam:true,talk:'any',charge:true,sc:[99,98,97],rv:'"Valizlerle havalimanına sorunsuz götürdü, araç tertemizdi."'},
+ {n:'Can Ö.',c:'#f59e0b',g:'m',cls:['kon','xl'],car:'Hyundai Staria · Siyah',r:4.8,trips:97,cam:true,talk:'quiet',charge:false,sc:[95,94,96],rv:'"Sessiz yolculuk tercihime saygı gösterdi."'},
+ {n:'Ayşe D.',c:'#10b981',g:'f',cls:['eko'],car:'Renault Clio · Kırmızı',r:4.6,trips:54,cam:false,talk:'chat',charge:true,sc:[90,93,91],rv:'"Güler yüzlü, rotayı sürekli paylaştı."'}
+];
+const F={dest:55,cls:'eko',g:'all',talk:'any',cam:false,top:false};
+const MULT={eko:1,kon:1.25,xl:1.5},CLN={eko:'Ekonomi',kon:'Konfor',xl:'XL'};
+function chipGroup(id,key,attr){$$('#'+id+' .chip').forEach(b=>b.onclick=()=>{$$('#'+id+' .chip').forEach(x=>x.classList.remove('on'));b.classList.add('on');F[key]=b.dataset[attr];renderD()})}
+chipGroup('cls','cls','c');chipGroup('gender','g','g');chipGroup('talk','talk','t');
+$$('#trustf .chip').forEach(b=>b.onclick=()=>{b.classList.toggle('on');F[b.dataset.x]=b.classList.contains('on');renderD()});
+$('#dest').onchange=e=>{F.dest=+e.target.value;renderD()};
+function renderD(){
+ const price=Math.round((120+18*F.dest)*MULT[F.cls]/10)*10;
+ const list=DRIVERS.filter(d=>d.cls.includes(F.cls)&&(F.g==='all'||d.g==='f')&&(F.talk==='any'||d.talk==='any'||d.talk===F.talk)&&(!F.cam||d.cam)&&(!F.top||d.r>=4.8));
+ $('#count').textContent=list.length?`${list.length} uygun sürücü`:'Uygun sürücü yok';
+ $('#dlist').innerHTML=list.length?list.map(d=>`
+ <div class="dcard">
+  <div class="av" style="background:${d.c}">${d.n.split(' ').map(s=>s[0]).join('')}</div>
+  <div>
+   <h4>${d.n} <span class="stars">★ ${d.r.toString().replace('.',',')}</span></h4>
+   <div class="meta">${d.car} · ${d.trips} tamamlanan yolculuk</div>
+   <div class="badges">
+    <span class="tag n">✓ Kimlik doğrulandı</span>
+    ${d.g==='f'?'<span class="tag v">Kadın Sürücü</span>':''}
+    ${d.cam?'<span class="tag">Onaylı Kamera / Güvenli Sürüş</span>':''}
+    ${d.charge?'<span class="tag a">🔌 Araçta şarj</span>':''}
+    ${d.talk==='quiet'?'<span class="tag n">🤫 Sessiz tercih</span>':d.talk==='chat'?'<span class="tag n">💬 Sohbet sever</span>':''}
+   </div>
+  </div>
+  <div class="price"><b>${tl(price)}</b><small>${CLN[F.cls]}</small></div>
+  <div class="bars">
+   <div class="bar">Güvenli sürüş %${d.sc[0]}<i><b style="width:${d.sc[0]}%"></b></i></div>
+   <div class="bar">Dakiklik %${d.sc[1]}<i><b style="width:${d.sc[1]}%"></b></i></div>
+   <div class="bar">Araç temizliği %${d.sc[2]}<i><b style="width:${d.sc[2]}%"></b></i></div>
+  </div>
+  <div class="review">${d.rv}</div>
+ </div>`).join(''):'<div class="empty">Bu filtrelerle şu an uygun sürücü yok. Filtreleri gevşetmeyi dene — gerçek uygulamada talebin sıraya alınır ve sürücü bulununca bildirim alırsın.</div>';
+}
+renderD();
+
+/* ---------- CALCULATOR ---------- */
+const C={fare:1000,launch:false,cam:false,rides:10};
+const BASE=.05,CAMR=.03;
+function setOpt(el,key){el.onclick=()=>{C[key]=!C[key];el.classList.toggle('on',C[key]);el.querySelector('.sw').classList.toggle('on',C[key]);el.setAttribute('aria-checked',C[key]);calc()};el.onkeydown=e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();el.onclick()}}}
+setOpt($('#optLaunch'),'launch');setOpt($('#optCam'),'cam');
+function setFare(v,src){C.fare=Math.max(0,+v||0);if(src!=='in')$('#fare').value=C.fare;if(src!=='r')$('#fareR').value=Math.min(3000,Math.max(100,C.fare));$$('#quick button').forEach(b=>b.classList.toggle('on',+b.dataset.v===C.fare));calc()}
+$('#fare').oninput=e=>setFare(e.target.value,'in');
+$('#fareR').oninput=e=>setFare(e.target.value,'r');
+$$('#quick button').forEach(b=>b.onclick=()=>setFare(b.dataset.v));
+$('#rides').oninput=e=>{C.rides=+e.target.value;$('#ridesV').textContent=C.rides;calc()};
+function calc(){
+ const f=C.fare;
+ const rate=C.launch?0:(C.cam?CAMR:BASE);
+ const com=f*rate,net=f-com;
+ const camSave=(!C.launch&&C.cam)?f*(BASE-CAMR):0;
+ const launchSave=C.launch?f*(C.cam?CAMR:BASE):0;
+ $('#net').textContent=tl(net);
+ $('#rateLbl').textContent='Uygulanan komisyon: %'+(rate*100).toString().replace('.',',')+(C.launch?' (lansman)':C.cam?' (onaylı kamera)':' (standart)');
+ $('#lFare').textContent=tl(f);$('#lCom').textContent=tl(com);
+ $('#lCam').textContent=(camSave?'+':'')+tl(camSave);$('#lLaunch').textContent=(launchSave?'+':'')+tl(launchSave);
+ const pa=f?net/f*100:100;$('#sa').style.width=pa+'%';$('#sb').style.width=(100-pa)+'%';
+ // monthly: 4 weeks; if launch, first 2 weeks 0%, next 2 weeks normal/cam rate
+ const r2=C.cam?CAMR:BASE;const perWeek=f*C.rides;
+ const mNet=C.launch?perWeek*2+perWeek*2*(1-r2):perWeek*4*(1-r2);
+ const mCam=C.cam?perWeek*(C.launch?2:4)*(BASE-CAMR):0;
+ $('#mNet').textContent=tl(mNet);$('#mCam').textContent=(mCam?'+':'')+tl(mCam);
+}
+calc();
+
+/* ---------- WAITLIST ---------- */
+$('#wl').onsubmit=e=>{e.preventDefault();const n=$('#wlName').value.trim().split(' ')[0];
+ $('#wlMsg').textContent=`Teşekkürler ${n}! Lansmanda ${$('#wlMail').value} adresine haber vereceğiz. (Prototip: veri kaydedilmez.)`;e.target.reset()};
+$$('#links a').forEach(a=>a.onclick=()=>$('#links').classList.remove('open'));
+</script>
+</body>
+</html>
