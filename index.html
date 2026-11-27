@@ -6,6 +6,12 @@
 <title>Borkal — ODTÜ KKK için güvenli paylaşımlı ulaşım</title>
 <meta name="description" content="Borkal: ODTÜ Kuzey Kıbrıs Kampüsü öğrencileri için doğrulanmış, takip edilen ve şeffaf paylaşımlı ulaşım platformu.">
 <meta name="theme-color" content="#0b1b33">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Borkal — ODTÜ KKK için güvenli paylaşımlı ulaşım">
+<meta property="og:description" content="Doğrulanmış öğrenciler, kesintisiz konum takibi, rota sapma uyarısı ve onaylı kameralı sürücüler. Faz 1: yalnızca ODTÜ Kuzey Kıbrıs Kampüsü.">
+<meta property="og:image" content="https://borakalkan00.github.io/borkal/og.png">
+<meta property="og:url" content="https://borakalkan00.github.io/borkal/">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 2 4 7v8c0 7.5 5.1 13.4 12 15 6.9-1.6 12-7.5 12-15V7z' fill='%2314b8a6'/%3E%3Cpath d='M11 22 16 9l5 13' stroke='%23fff' stroke-width='2.4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -192,7 +198,7 @@ input[type=range]{width:100%;accent-color:var(--teal);margin-top:12px}
 /* CAMERA */
 .cam{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:36px;align-items:center}
 .flow{display:grid;gap:12px}
-.flow .item{display:flex;gap:14px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px}
+.flow .item{display:flex;gap:14px;align-items:flex-start;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:16px}
 .flow .n{width:28px;height:28px;border-radius:8px;background:var(--navy);color:#fff;font-weight:800;display:grid;place-items:center;flex:none;font-size:13px}
 .flow h4{font-size:15px}.flow p{font-size:14px;color:var(--muted)}
 .camvis{background:var(--navy);border-radius:22px;padding:28px;color:#fff;text-align:center}
@@ -224,11 +230,52 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(120px);background:var(--ink);color:#fff;padding:12px 18px;border-radius:12px;font-weight:600;font-size:14px;box-shadow:var(--shadow);transition:.3s;z-index:100;max-width:90vw}
 .toast.show{transform:translateX(-50%) translateY(0)}
 
+.navr{display:flex;align-items:center;gap:10px}
+.langbtn{color:#fff;border:1.5px solid rgba(255,255,255,.25);border-radius:10px;padding:7px 12px;font-weight:800;font-size:13px}
+.langbtn:hover{background:rgba(255,255,255,.08)}
+.phonenote{text-align:center;color:#9fb1c9;font-size:12.5px;margin-top:12px}
+.subh{font-size:21px;margin:56px 0 16px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.classes ul{list-style:none;margin-top:10px;display:grid;gap:6px;font-size:14.5px;color:var(--muted)}
+.classes li::before{content:"•";color:var(--teal);font-weight:800;margin-right:8px}
+.muted{color:var(--muted);font-size:14px;margin-top:14px}
+.contacts{margin-top:14px}
+.contacts h3{font-size:17px}.contacts p{font-size:14px;color:var(--muted);margin:4px 0 12px}
+.citem{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;margin-bottom:8px;font-size:14px}
+.citem span{color:var(--muted)}
+.citem button{color:var(--red);font-weight:700;font-size:13px;padding:6px}
+.cform{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;margin-top:6px}
+.cform input{padding:11px 12px;border:1.5px solid var(--line);border-radius:10px;font-size:16px;min-width:0;outline:0}
+.cform input:focus{border-color:var(--teal)}
+.cform .btn{padding:10px 16px}
+.contacts small{display:block;color:var(--muted);font-size:12.5px;margin-top:8px}
+.dp{display:grid;grid-template-columns:.85fr 1.15fr;gap:28px;margin-top:36px;align-items:start}
+.opt.dis{opacity:.45;cursor:not-allowed}
+.earn{margin-top:14px;background:var(--bg);border-radius:12px;padding:12px 14px;font-size:14px;color:var(--muted)}
+.earn b{color:var(--ink);font-size:18px}
+.mini{padding:7px 12px;border-radius:9px;background:#eef2f7;font-weight:700;font-size:13px}
+.acts{grid-column:1/-1;display:flex;gap:8px}
+.acts button{flex:1;padding:11px;border-radius:10px;font-weight:800;font-size:14px}
+.acts .ok{background:var(--teal);color:#04241f}.acts .no{background:#eef2f7}
+.activecard{background:linear-gradient(160deg,var(--navy),var(--navy2));color:#fff;border-radius:16px;padding:20px;margin-bottom:14px}
+.activecard h4{font-size:17px}
+.activecard .ln{font-size:14px;color:#c3cfe0;margin-top:6px}
+.activecard .acts{margin-top:14px}
+.activecard .acts .no{background:rgba(255,255,255,.1);color:#fff}
+.activecard .pan{background:var(--red);color:#fff}
+.stars5{display:flex;gap:4px;margin-top:8px}
+.stars5 button{font-size:30px;color:#fcd34d;line-height:1;padding:4px}
+.g5{grid-template-columns:repeat(5,1fr)}
+.camsteps .card{padding:18px}
+.camsteps h4{font-size:15px;margin:8px 0 4px}
+.camsteps p{font-size:13.5px}
+.sn{width:28px;height:28px;border-radius:8px;background:var(--teal);color:#04241f;font-weight:800;display:grid;place-items:center;font-size:13px}
+.formnote{font-size:12.5px;color:#8ea3bf}
 @keyframes pulse{0%{r:6;opacity:1}100%{r:20;opacity:0}}
 .pulse{animation:pulse 1.6s infinite}
 
 @media (max-width:960px){
-  .hero .wrap,.secwrap,.exp,.calc,.cam,.wl,.phases{grid-template-columns:1fr}
+  .hero .wrap,.secwrap,.exp,.calc,.cam,.wl,.phases,.dp{grid-template-columns:1fr}
+  .g5{grid-template-columns:1fr 1fr}
   .g3,.g4,.rules{grid-template-columns:1fr 1fr}
   .sim{position:static}
   .links{display:none}
@@ -239,7 +286,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 }
 @media (max-width:600px){
   section{padding:64px 0}
-  .g2,.g3,.g4,.rules{grid-template-columns:1fr}
+  .g2,.g3,.g4,.g5,.rules{grid-template-columns:1fr}
+  .cform{grid-template-columns:1fr}
   .dcard{grid-template-columns:auto 1fr}
   .price{grid-column:1/-1;text-align:left;display:flex;align-items:baseline;gap:8px}
   .wl{padding:28px}
@@ -259,14 +307,18 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
       <a href="#nasil">Nasıl Çalışır?</a>
       <a href="#guvenlik">Güvenlik</a>
       <a href="#deneyim">Deneyim</a>
+      <a href="#surucu">Sürücü paneli</a>
       <a href="#ucret">Ücretlendirme</a>
       <a href="#kamera">Kamera</a>
       <a href="#sss">SSS</a>
     </div>
+    <div class="navr">
+    <button class="langbtn" id="langBtn" aria-label="Dil / Language">EN</button>
     <a href="#katil" class="btn btn-primary">Erken erişim</a>
     <button class="burger" aria-label="Menü" onclick="document.getElementById('links').classList.toggle('open')">
       <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
     </button>
+    </div>
   </div>
 </nav>
 
@@ -289,6 +341,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
     </div>
 
     <!-- mini app -->
+    <div>
     <div class="phone" aria-label="Borkal uygulama önizlemesi">
       <div class="screen">
         <div class="sbar"><span>09:41</span><span>●●● 5G 🔋78%</span></div>
@@ -324,6 +377,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
           <div class="go" onclick="location.href='#deneyim'">Eşleş ve yola çık</div>
         </div>
       </div>
+    </div>
+    <p class="phonenote">Örnek uygulama görünümü</p>
     </div>
   </div>
 </header>
@@ -378,7 +433,20 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
     </div>
 
     <div class="secwrap">
-      <div class="flist" id="flist"></div>
+      <div>
+        <div class="flist" id="flist"></div>
+        <div class="card contacts">
+          <h3>Acil durum kişilerin</h3>
+          <p>En fazla 3 kişi. Panik, rota sapması ve kritik şarj durumunda bu kişilere konum ve araç bilgisi gider. Sağdaki simülasyon bu listeyi kullanır.</p>
+          <div id="clist"></div>
+          <form id="cform" class="cform">
+            <input id="cName" placeholder="Ad (ör. Annem)" required maxlength="24" autocomplete="off">
+            <input id="cPhone" placeholder="Telefon" required inputmode="tel" maxlength="20" autocomplete="off">
+            <button class="btn btn-primary" type="submit">Ekle</button>
+          </form>
+          <small>Prototip: kişiler yalnızca bu tarayıcıda tutulur.</small>
+        </div>
+      </div>
       <div class="sim">
         <h3>Canlı güvenlik simülasyonu</h3>
         <div class="sub">Yolculuk: ODTÜ KKK → Lefkoşa · Sürücü: Elif K. · Plaka: ABC 123</div>
@@ -461,15 +529,50 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
         </div>
       </div>
       <div>
-        <div class="row" style="margin-bottom:12px"><b id="count">—</b><span style="font-size:13px;color:var(--muted)">Tahmini prototip fiyatları · açılış ₺120 + ₺18/km</span></div>
+        <div class="row" style="margin-bottom:12px"><b id="count">—</b><span style="font-size:13px;color:var(--muted)">Örnek profiller, gerçek kişi değildir · tahmini fiyat: açılış ₺120 + ₺18/km</span></div>
         <div class="dlist" id="dlist"></div>
+      </div>
+    </div>
+
+    <h3 class="subh">Araç sınıfı kriterleri <span class="tag n">Taslak</span></h3>
+    <div class="grid g3 classes">
+      <div class="card"><div class="row"><h3>Ekonomi</h3><span class="tag">×1,0</span></div><ul><li>4 yolcu koltuğu</li><li>2012 ve sonrası model</li><li>Klima zorunlu</li><li>Günlük kampüs–şehir yolculukları</li></ul></div>
+      <div class="card"><div class="row"><h3>Konfor</h3><span class="tag">×1,25</span></div><ul><li>4 yolcu, geniş iç hacim</li><li>2018 ve sonrası model</li><li>Sürücü puanı 4.7 ve üzeri</li><li>Geniş bagaj alanı</li></ul></div>
+      <div class="card"><div class="row"><h3>XL</h3><span class="tag">×1,5</span></div><ul><li>6–7 yolcu koltuğu</li><li>2015 ve sonrası model</li><li>Büyük bagaj, valizli yolculuklar</li><li>Havalimanı ve grup yolculukları</li></ul></div>
+    </div>
+    <p class="muted">Tüm araçlarda: geçerli muayene, zorunlu trafik sigortası, ruhsat ve fotoğraflı araç kontrolü. Kriterler lansmandan önce kesinleşecektir.</p>
+  </div>
+</section>
+
+<!-- DRIVER PANEL -->
+<section id="surucu" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="wrap">
+    <span class="eyebrow">Sürücü paneli</span>
+    <h2>Sürücü de kiminle yolculuk yaptığını bilir</h2>
+    <p class="lead">Gelen her talepte yolcunun doğrulama durumu, yolcu puanı ve iletişim tercihi görünür. Ayarlarını değiştir, talep kabul et, yolculuğu tamamla ve yolcuyu puanla.</p>
+    <div class="dp">
+      <div class="card">
+        <h3 style="margin-bottom:14px">Sürücü ayarların</h3>
+        <div class="opt" data-p="online" role="switch" tabindex="0"><span class="sw"></span><div><b>Çevrimiçi</b><small>Yeni talep almaya açık</small></div></div>
+        <div class="opt" data-p="female" role="switch" tabindex="0"><span class="sw"></span><div><b>Kadın sürücüyüm (kimlikle doğrulandı)</b><small>Prototipte deneme için değiştirilebilir</small></div></div>
+        <div class="opt" data-p="womenOnly" role="switch" tabindex="0"><span class="sw"></span><div><b>Yalnızca kadın yolcu kabul et</b><small>Yalnızca doğrulanmış kadın sürücülere açık</small></div></div>
+        <div class="opt" data-p="quiet" role="switch" tabindex="0"><span class="sw"></span><div><b>Sessiz yolculuk tercih ederim</b><small>Sohbet isteyen yolcuya önceden bildirilir</small></div></div>
+        <div class="opt" data-p="cam" role="switch" tabindex="0"><span class="sw"></span><div><b>Onaylı kamera bağlı</b><small>Daha düşük komisyon + Onaylı Kamera ve Güvenli Sürücü rozeti</small></div></div>
+        <div class="opt" data-p="launch" role="switch" tabindex="0"><span class="sw"></span><div><b>Lansman dönemi (ilk 2 hafta)</b><small>%0 komisyon</small></div></div>
+        <div class="earn" id="pEarn"></div>
+      </div>
+      <div>
+        <div class="row" style="margin-bottom:12px"><b id="reqCount"></b><button class="mini" id="reqReset">↺ Talepleri yenile</button></div>
+        <div id="active"></div>
+        <div class="dlist" id="reqs"></div>
+        <p class="muted">Örnek yolcular, gerçek kişi değildir.</p>
       </div>
     </div>
   </div>
 </section>
 
 <!-- CALC -->
-<section id="ucret" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+<section id="ucret">
   <div class="wrap">
     <span class="eyebrow">Ücretlendirme & komisyon</span>
     <h2>Şeffaf komisyon: %5. Lansmanda %0.</h2>
@@ -522,7 +625,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 </section>
 
 <!-- CAMERA -->
-<section id="kamera">
+<section id="kamera" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
   <div class="wrap">
     <span class="eyebrow">Sürücü güvenliği & kamera politikası</span>
     <h2>Caydırıcılık ve kanıt, sürücünün yanında</h2>
@@ -531,7 +634,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
       <div class="flow">
         <div class="item"><span class="n">1</span><div><h4>Zorunlu kimlik + telefon doğrulama</h4><p>Yolcu ve sürücü kimliği doğrulanmadan eşleşme olmaz. Her yolculuk iki tarafın doğrulanmış kimliğiyle kayıtlıdır.</p></div></div>
         <div class="item"><span class="n">2</span><div><h4>Ön + kabin içi çift lensli kamera, ses kaydı</h4><p>Yol ve kabin aynı anda, <b>şifreli SD karta</b> kaydedilir; kayıt yalnızca şikâyet, güvenlik olayı veya resmi talepte açılır. Yolcular araçta kamera olduğunu yolculuk öncesinde görür ve kabul eder.</p></div></div>
-        <div class="item"><span class="n">3</span><div><h4>Sürücü panik butonu</h4><p>Tek dokunuşla konum, araç ve yolcu bilgisi acil durum kişilerine ve Borkal güvenlik ekibine gider.</p></div></div>
+        <div class="item"><span class="n">3</span><div><h4>Sürücü panik butonu</h4><p>Tek dokunuşla Polis (155) araması açılır; konum, araç ve yolcu bilgisi acil durum kişilerine ve Borkal güvenlik ekibine gider.</p></div></div>
         <div class="item"><span class="n">4</span><div><h4>Tedarikçi anlaşmalı indirimli kamera</h4><p>Borkal kamera satmaz ve satın almaz; anlaşmalı tedarikçilerden sürücülere indirimli temin imkânı sağlar. Onaylı kamera = düşük komisyon + "Onaylı Kamera / Güvenli Sürücü" rozeti.</p></div></div>
       </div>
       <div class="camvis">
@@ -552,11 +655,21 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
         </div>
       </div>
     </div>
+
+    <h3 class="subh">Onaylı kamera süreci</h3>
+    <div class="grid g5 camsteps">
+      <div class="card"><span class="sn">1</span><h4>Tedarikçiyi seç</h4><p>Uygulamadan anlaşmalı tedarikçiyi seç, indirim kodunu al.</p></div>
+      <div class="card"><span class="sn">2</span><h4>Kamerayı tak</h4><p>Ön + kabin lensi, ses kaydı açık, şifreli SD kart takılı.</p></div>
+      <div class="card"><span class="sn">3</span><h4>Bilgileri yükle</h4><p>Seri numarası ve montaj fotoğrafını uygulamaya yükle.</p></div>
+      <div class="card"><span class="sn">4</span><h4>Test kaydı</h4><p>Kısa bir test kaydıyla iki lensin ve sesin çalıştığı doğrulanır.</p></div>
+      <div class="card"><span class="sn">5</span><h4>Rozet + düşük komisyon</h4><p>Onaylı Kamera ve Güvenli Sürücü rozeti, düşük komisyonla birlikte açılır.</p></div>
+    </div>
+    <p class="muted">Kamera bağlantısı her yolculuk başında kontrol edilir; kamera kapalıysa rozet o yolculukta gösterilmez. İndirim oranı ve anlaşmalı tedarikçiler lansmanda açıklanacaktır.</p>
   </div>
 </section>
 
 <!-- FAQ -->
-<section id="sss" style="background:#fff;border-top:1px solid var(--line)">
+<section id="sss">
   <div class="wrap">
     <div style="text-align:center">
       <span class="eyebrow">SSS & kurallar</span>
@@ -568,12 +681,13 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
       <details><summary>İnternetim kesilirse konumum takip edilmeye devam eder mi?</summary><p>Evet. Bağlantı koptuğunda uygulama konumu SMS ve arka plan sinyalleri üzerinden göndermeye devam eder; bağlantı geri geldiğinde rota kesintisiz birleştirilir.</p></details>
       <details><summary>Telefonumun şarjı biterse ne olur?</summary><p>Kritik şarj seviyesinde son konum, araç plakası ve sürücü bilgisi otomatik olarak acil durum kişilerine SMS ile gönderilir. Araçlarda şarj desteği teşvik edilir ve profilde gösterilir.</p></details>
       <details><summary>Kadın sürücü / kadın yolcu eşleşmesi nasıl çalışır?</summary><p>Yolcular yalnızca kadın sürücülerle eşleşmeyi seçebilir; kadın sürücüler de isterse yalnızca kadın yolcu kabul edebilir. "Kadın Sürücü" rozeti kimlik doğrulamasıyla verilir.</p></details>
-      <details><summary>Kamera kayıtlarını kim görebilir?</summary><p>Kayıtlar araçtaki şifreli SD kartta tutulur ve yalnızca bir şikâyet, güvenlik olayı ya da resmi talep olduğunda incelenir. Yolcular araçta kamera ve ses kaydı olduğunu yolculuk öncesinde görür ve kabul eder. Saklama süresi ve erişim kuralları KVKK ve KKTC mevzuatına uygun şekilde lansmanda yayımlanacaktır.</p></details>
+      <details><summary>Kamera kayıtlarını kim görebilir?</summary><p>Kayıtlar araçtaki şifreli SD kartta tutulur ve yalnızca bir şikâyet, güvenlik olayı ya da resmi talep olduğunda incelenir. Yolcular araçta kamera ve ses kaydı olduğunu yolculuk öncesinde görür ve kabul eder. Saklama süresi ve erişim kuralları KKTC kişisel verilerin korunması mevzuatına uygun şekilde lansmanda yayımlanacaktır.</p></details>
+      <details><summary>Acil durumda hangi numaralar aranır?</summary><p>KKTC'de Polis 155, Ambulans 112, İtfaiye 199. Panik butonu polis ve ambulans aramasını tek ekranda sunar; aynı anda acil durum kişilerin ve Borkal güvenlik ekibi bilgilendirilir.</p></details>
       <details><summary>Borkal kamera satıyor mu?</summary><p>Hayır. Borkal kamera satın almaz ve satmaz; tedarikçilerle anlaşarak sürücülerin indirimli temin edebilmesini sağlar.</p></details>
     </div>
     <div class="rules">
       <div class="rule"><b>Doğrulamasız yolculuk yok</b>Kimlik ve telefon doğrulaması olmadan hesap aktif olmaz.</div>
-      <div class="rule"><b>Uygulama dışı yolculuk yok</b>Takip ve sigorta yalnızca Borkal üzerinden başlatılan yolculuklarda geçerlidir.</div>
+      <div class="rule"><b>Uygulama dışı yolculuk yok</b>Takip ve güvenlik özellikleri yalnızca Borkal üzerinden başlatılan yolculuklarda çalışır.</div>
       <div class="rule"><b>Sıfır tolerans</b>Taciz, tehdit veya güvensiz sürüş bildirimi hesabın askıya alınmasıyla sonuçlanır.</div>
       <div class="rule"><b>Tercihlere saygı</b>Sessiz yolculuk seçildiyse sohbet zorlanmaz.</div>
       <div class="rule"><b>Çift yönlü puanlama</b>Yolcu da sürücü de her yolculuktan sonra puanlanır.</div>
@@ -596,6 +710,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
         <input type="email" id="wlMail" placeholder="ornek@metu.edu.tr" required autocomplete="email">
         <select id="wlRole"><option>Yolcu olarak katılmak istiyorum</option><option>Sürücü olarak katılmak istiyorum</option><option>İkisi de</option></select>
         <button class="btn btn-primary" type="submit">Listeye katıl</button>
+        <div class="formnote">Prototip: form henüz kayıt tutmuyor.</div>
         <div class="wlmsg" id="wlMsg"></div>
       </form>
     </div>
@@ -612,13 +727,38 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 <div class="toast" id="toast"></div>
 
 <script>
+{
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const tl=n=>Math.round(n).toLocaleString('tr-TR')+' TL';
+const EN={"Nasıl Çalışır?": "How it works", "Güvenlik": "Safety", "Deneyim": "Experience", "Sürücü paneli": "Driver panel", "Ücretlendirme": "Pricing", "Kamera": "Camera", "SSS": "FAQ", "Erken erişim": "Early access", "Menü": "Menu", "Faz 1": "Phase 1", "Yalnızca ODTÜ Kuzey Kıbrıs Kampüsü · Kalkanlı": "METU Northern Cyprus Campus only · Kalkanlı", "Kampüsten şehre,": "From campus to the city,", "her yolculuk takipte.": "every ride is tracked.", "Borkal, doğrulanmış ODTÜ KKK öğrencilerini aynı yöne giden doğrulanmış sürücülerle buluşturur. Canlı konum, rota sapma uyarısı, internet kesilse bile SMS ile takip ve şeffaf sürücü profilleri — hepsi standart.": "Borkal matches verified METU NCC students with verified drivers heading the same way. Live location, route-deviation alerts, SMS tracking even without internet, and transparent driver profiles — all standard.", "Prototipi dene →": "Try the prototype →", "Sürücü kazancını hesapla": "Calculate driver earnings", "Kimlik + telefon doğrulama": "ID + phone verification", "Kesintisiz konum takibi": "Uninterrupted location tracking", "Onaylı çift lensli kamera": "Approved dual-lens camera", "Borkal uygulama önizlemesi": "Borkal app preview", "ODTÜ KKK → Lefkoşa": "METU NCC → Nicosia", "Ekonomi": "Economy", "Konfor": "Comfort", "Kadın sürücü tercih et": "Prefer a woman driver", "Sessiz yolculuk 🤫": "Quiet ride 🤫", "312 yolculuk · Kadın Sürücü · Onaylı Kamera": "312 trips · Woman Driver · Approved Camera", "Eşleş ve yola çık": "Match and go", "Örnek uygulama görünümü": "Sample app screen", "Nasıl çalışır?": "How it works", "Dört adımda güvenli yolculuk": "A safe ride in four steps", "Borkal'a yalnızca doğrulanmış kişiler girebilir. Eşleşmeden varışa kadar her adım kayıt altında ve paylaşılabilir.": "Only verified people can join Borkal. Every step from match to arrival is recorded and shareable.", "Doğrulan": "Get verified", "ODTÜ KKK öğrenci e-postası, kimlik ve telefon (SMS kodu) doğrulaması. Sürücüler ek olarak ehliyet ve ruhsat yükler.": "METU NCC student e-mail, ID and phone (SMS code) verification. Drivers also upload their licence and vehicle registration.", "Tercihini seç": "Set your preferences", "Araç sınıfı, kadın sürücü / kadın yolcu eşleşmesi, sohbetli ya da sessiz yolculuk.": "Vehicle class, woman driver / woman rider matching, chatty or quiet ride.", "Profili incele": "Check the profile", "Puanlar, yorumlar, tamamlanan yolculuk sayısı ve güven rozetleri — ödemeden önce görürsün.": "Ratings, reviews, completed trips and trust badges — you see them before you pay.", "Takipte yolculuk et": "Ride tracked", "Canlı konum tek tıkla paylaşılır; rota sapması, internet kesintisi ve düşük şarj otomatik izlenir.": "Share live location in one tap; route deviation, lost internet and low battery are monitored automatically.", "Şu an · Faz 1": "Now · Phase 1", "Kapalı kampüs topluluğu": "Closed campus community", "Yalnızca ODTÜ Kuzey Kıbrıs Kampüsü öğrencileri ve doğrulanmış kampüs topluluğu.": "Only METU Northern Cyprus Campus students and the verified campus community.", "Kampüs e-postası ile kayıt zorunlu": "Sign-up with campus e-mail required", "Kalkanlı – Güzelyurt – Lefkoşa – Girne – Ercan hatları": "Kalkanlı – Güzelyurt – Nicosia – Kyrenia – Ercan routes", "Sürücüler için ilk 2 hafta %0 komisyon": "0% commission for drivers in the first 2 weeks", "Sonraki · Faz 2": "Next · Phase 2", "Kademeli genel açılış": "Gradual public opening", "Kalkanlı ve çevresinden başlayarak, aynı doğrulama ve güvenlik standartlarıyla genel halka açılış.": "Opening to the public, starting with Kalkanlı and nearby areas, with the same verification and safety standards.", "Kalkanlı ve çevre köyler → Güzelyurt bölgesi": "Kalkanlı and nearby villages → Güzelyurt area", "Kimlik + telefon doğrulaması herkes için zorunlu": "ID + phone verification required for everyone", "Kampüs üyelerine öncelikli eşleşme": "Priority matching for campus members", "Güvenlik mimarisi": "Safety architecture", "İki taraf için de güvenlik katmanları": "Safety layers for both sides", "Bir özelliğe tıkla, sağdaki canlı simülasyonda nasıl çalıştığını gör. Senaryoları kendin tetikleyebilirsin.": "Click a feature to see it work in the live simulation. You can trigger the scenarios yourself.", "Yolcu güvenliği": "Rider safety", "Sürücü güvenliği": "Driver safety", "Acil durum kişilerin": "Your emergency contacts", "En fazla 3 kişi. Panik, rota sapması ve kritik şarj durumunda bu kişilere konum ve araç bilgisi gider. Sağdaki simülasyon bu listeyi kullanır.": "Up to 3 people. On panic, route deviation or critical battery they receive your location and vehicle details. The simulation uses this list.", "Ad (ör. Annem)": "Name (e.g. Mom)", "Telefon": "Phone", "Ekle": "Add", "Prototip: kişiler yalnızca bu tarayıcıda tutulur.": "Prototype: contacts are only stored in this browser.", "Canlı güvenlik simülasyonu": "Live safety simulation", "Yolculuk: ODTÜ KKK → Lefkoşa · Sürücü: Elif K. · Plaka: ABC 123": "Trip: METU NCC → Nicosia · Driver: Elif K. · Plate: ABC 123", "ODTÜ KKK": "METU NCC", "Lefkoşa": "Nicosia", "📍 WhatsApp'ta paylaş": "📍 Share on WhatsApp", "📶 İnterneti kes": "📶 Cut internet", "↪ Rotadan sap": "↪ Leave route", "🔋 Şarjı düşür": "🔋 Drain battery", "🚨 Panik": "🚨 Panic", "↺ Sıfırla": "↺ Reset", "Sürücü & yolcu deneyimi": "Driver & rider experience", "Kiminle yolculuk ettiğini önceden bil": "Know who you ride with, before you ride", "Rota ve tercihlerini seç; eşleşen sürücüler şeffaf profilleriyle anında listelenir. Fiyat araç sınıfına göre otomatik hesaplanır.": "Pick a route and preferences; matching drivers appear instantly with transparent profiles. The fare is calculated from the vehicle class.", "Rota": "Route", "ODTÜ KKK → Güzelyurt (~8 km)": "METU NCC → Güzelyurt (~8 km)", "ODTÜ KKK → Lefkoşa (~55 km)": "METU NCC → Nicosia (~55 km)", "ODTÜ KKK → Girne (~50 km)": "METU NCC → Kyrenia (~50 km)", "ODTÜ KKK → Ercan Havalimanı (~75 km)": "METU NCC → Ercan Airport (~75 km)", "Araç sınıfı": "Vehicle class", "Konfor ×1,25": "Comfort ×1.25", "XL (6 kişi) ×1,5": "XL (6 seats) ×1.5", "Eşleşme tercihi": "Matching preference", "Fark etmez": "No preference", "Yalnızca kadın sürücü": "Women drivers only", "Kadın sürücüler de isterse yalnızca kadın yolcu kabul edebilir.": "Women drivers can also choose to accept women riders only.", "Yolculuk içi iletişim": "In-ride conversation", "💬 Sohbet olabilir": "💬 Happy to chat", "🤫 Sessiz yolculuk": "🤫 Quiet ride", "Güven filtresi": "Trust filter", "Onaylı Kamera": "Approved Camera", "4.8★ ve üzeri": "4.8★ and above", "Örnek profiller, gerçek kişi değildir · tahmini fiyat: açılış ₺120 + ₺18/km": "Sample profiles, not real people · estimated fare: ₺120 base + ₺18/km", "Araç sınıfı kriterleri": "Vehicle class criteria", "Taslak": "Draft", "×1,0": "×1.0", "4 yolcu koltuğu": "4 passenger seats", "2012 ve sonrası model": "Model year 2012 or newer", "Klima zorunlu": "Air conditioning required", "Günlük kampüs–şehir yolculukları": "Everyday campus–city trips", "×1,25": "×1.25", "4 yolcu, geniş iç hacim": "4 passengers, roomy interior", "2018 ve sonrası model": "Model year 2018 or newer", "Sürücü puanı 4.7 ve üzeri": "Driver rating 4.7 or above", "Geniş bagaj alanı": "Large boot", "×1,5": "×1.5", "6–7 yolcu koltuğu": "6–7 passenger seats", "2015 ve sonrası model": "Model year 2015 or newer", "Büyük bagaj, valizli yolculuklar": "Large luggage space, trips with suitcases", "Havalimanı ve grup yolculukları": "Airport and group trips", "Tüm araçlarda: geçerli muayene, zorunlu trafik sigortası, ruhsat ve fotoğraflı araç kontrolü. Kriterler lansmandan önce kesinleşecektir.": "All vehicles: valid inspection, mandatory traffic insurance, registration and a photo vehicle check. Criteria will be finalised before launch.", "Sürücü de kiminle yolculuk yaptığını bilir": "Drivers know who they drive, too", "Gelen her talepte yolcunun doğrulama durumu, yolcu puanı ve iletişim tercihi görünür. Ayarlarını değiştir, talep kabul et, yolculuğu tamamla ve yolcuyu puanla.": "Every request shows the rider's verification status, rider rating and conversation preference. Change your settings, accept a request, complete the trip and rate the rider.", "Sürücü ayarların": "Your driver settings", "Çevrimiçi": "Online", "Yeni talep almaya açık": "Open to new requests", "Kadın sürücüyüm (kimlikle doğrulandı)": "I'm a woman driver (ID-verified)", "Prototipte deneme için değiştirilebilir": "Can be toggled for testing in the prototype", "Yalnızca kadın yolcu kabul et": "Accept women riders only", "Yalnızca doğrulanmış kadın sürücülere açık": "Available to verified women drivers only", "Sessiz yolculuk tercih ederim": "I prefer quiet rides", "Sohbet isteyen yolcuya önceden bildirilir": "Riders who want to chat are told in advance", "Onaylı kamera bağlı": "Approved camera connected", "Daha düşük komisyon + Onaylı Kamera ve Güvenli Sürücü rozeti": "Lower commission + Approved Camera and Safe Driver badges", "Lansman dönemi (ilk 2 hafta)": "Launch period (first 2 weeks)", "%0 komisyon": "0% commission", "↺ Talepleri yenile": "↺ Refresh requests", "Örnek yolcular, gerçek kişi değildir.": "Sample riders, not real people.", "Ücretlendirme & komisyon": "Pricing & commission", "Şeffaf komisyon: %5. Lansmanda %0.": "Transparent commission: 5%. 0% at launch.", "Standart komisyon %5'tir (1.000 TL'lik sürüşte 50 TL). İlk 2 hafta sürücüler komisyonsuz sürer. Onaylı kamera kullanan sürücüler daha düşük komisyon öder.": "The standard commission is 5% (50 TL on a 1,000 TL ride). Drivers pay no commission for the first 2 weeks. Drivers with an approved camera pay a lower commission.", "Sürüş tutarı": "Ride fare", "yolcunun ödediği": "paid by the rider", "1.000": "1,000", "1.500": "1,500", "2.000": "2,000", "İlk 2 Hafta Lansman (Komisyonsuz)": "First 2 weeks launch (commission-free)", "Yeni sürücüler için %0 komisyon": "0% commission for new drivers", "Onaylı kamera kullanıyorum": "I use an approved camera", "Komisyon %5 → %3 + \"Onaylı Kamera\" rozeti": "Commission 5% → 3% + \"Approved Camera\" badge", "Haftalık sürüş sayısı": "Rides per week", "Sürücü net kazancı (bu sürüş)": "Driver net earnings (this ride)", "Sürücü": "Driver", "Platform komisyonu": "Platform commission", "Kamera indirimi avantajı": "Camera discount benefit", "Lansman tasarrufu": "Launch savings", "Aylık tahmini net kazanç (4 hafta)": "Estimated monthly net (4 weeks)", "Aylık kamera avantajı": "Monthly camera benefit", "Kamera komisyon oranı (%3) prototip içindir; kesin oran lansmanda açıklanacaktır. Lansman döneminde komisyon zaten %0 olduğundan kamera indirimi 2 hafta sonra devreye girer.": "The camera commission rate (3%) is for the prototype; the final rate will be announced at launch. Commission is already 0% during launch, so the camera discount applies after 2 weeks.", "Sürücü güvenliği & kamera politikası": "Driver safety & camera policy", "Caydırıcılık ve kanıt, sürücünün yanında": "Deterrence and evidence, on the driver's side", "Sürücüler de risk altında. Kimlik doğrulaması sayesinde her yolculuğun kiminle yapıldığı kayıt altındadır; onaylı kamera ise saldırı ve tehdit durumlarında hem caydırıcı hem kanıttır.": "Drivers face risks too. ID verification records who every trip is with; an approved camera both deters and provides evidence in case of threats or assault.", "Zorunlu kimlik + telefon doğrulama": "Mandatory ID + phone verification", "Yolcu ve sürücü kimliği doğrulanmadan eşleşme olmaz. Her yolculuk iki tarafın doğrulanmış kimliğiyle kayıtlıdır.": "No match without verified rider and driver IDs. Every trip is recorded with both verified identities.", "Ön + kabin içi çift lensli kamera, ses kaydı": "Dual-lens front + cabin camera with audio", "Yol ve kabin aynı anda,": "Road and cabin are recorded together", "şifreli SD karta": "to an encrypted SD card", "kaydedilir; kayıt yalnızca şikâyet, güvenlik olayı veya resmi talepte açılır. Yolcular araçta kamera olduğunu yolculuk öncesinde görür ve kabul eder.": "— recordings are opened only for a complaint, a safety incident or an official request. Riders see and accept the camera notice before the trip.", "Sürücü panik butonu": "Driver panic button", "Tek dokunuşla Polis (155) araması açılır; konum, araç ve yolcu bilgisi acil durum kişilerine ve Borkal güvenlik ekibine gider.": "One tap opens a Police (155) call; location, vehicle and rider details go to emergency contacts and the Borkal safety team.", "Tedarikçi anlaşmalı indirimli kamera": "Discounted cameras via supplier deals", "Borkal kamera satmaz ve satın almaz; anlaşmalı tedarikçilerden sürücülere indirimli temin imkânı sağlar. Onaylı kamera = düşük komisyon + \"Onaylı Kamera / Güvenli Sürücü\" rozeti.": "Borkal neither buys nor sells cameras; it arranges discounts with partner suppliers. Approved camera = lower commission + \"Approved Camera / Safe Driver\" badge.", "Çift lensli kamera şeması": "Dual-lens camera diagram", "Ön lens · yol": "Front lens · road", "Kabin lensi + ses": "Cabin lens + audio", "🔒 Şifreli SD": "🔒 Encrypted SD", "Güvenli Sürücü": "Safe Driver", "Düşük komisyon": "Lower commission", "Onaylı kamera süreci": "Approved camera process", "Tedarikçiyi seç": "Pick a supplier", "Uygulamadan anlaşmalı tedarikçiyi seç, indirim kodunu al.": "Choose a partner supplier in the app and get your discount code.", "Kamerayı tak": "Install the camera", "Ön + kabin lensi, ses kaydı açık, şifreli SD kart takılı.": "Front + cabin lens, audio on, encrypted SD card inserted.", "Bilgileri yükle": "Upload details", "Seri numarası ve montaj fotoğrafını uygulamaya yükle.": "Upload the serial number and an installation photo.", "Test kaydı": "Test recording", "Kısa bir test kaydıyla iki lensin ve sesin çalıştığı doğrulanır.": "A short test recording confirms both lenses and audio work.", "Rozet + düşük komisyon": "Badge + lower commission", "Onaylı Kamera ve Güvenli Sürücü rozeti, düşük komisyonla birlikte açılır.": "Approved Camera and Safe Driver badges unlock together with the lower commission.", "Kamera bağlantısı her yolculuk başında kontrol edilir; kamera kapalıysa rozet o yolculukta gösterilmez. İndirim oranı ve anlaşmalı tedarikçiler lansmanda açıklanacaktır.": "The camera connection is checked at the start of every trip; if it is off, the badge is hidden for that trip. The discount rate and partner suppliers will be announced at launch.", "SSS & kurallar": "FAQ & rules", "Merak edilenler": "Frequently asked questions", "Borkal'ı şu an kimler kullanabilir?": "Who can use Borkal right now?", "Faz 1'de yalnızca ODTÜ Kuzey Kıbrıs Kampüsü öğrencileri ve doğrulanmış kampüs topluluğu. Faz 2'de Kalkanlı ve çevresinden başlayarak kademeli olarak genel halka açılacak.": "In Phase 1, only METU Northern Cyprus Campus students and the verified campus community. In Phase 2 it opens gradually to the public, starting with Kalkanlı and nearby areas.", "Komisyon ne kadar?": "How much is the commission?", "Standart komisyon %5'tir; 1.000 TL'lik sürüşte 50 TL. Yeni sürücüler ilk 2 hafta %0 komisyonla sürer. Onaylı kamera kullanan sürücüler daha düşük komisyon öder.": "The standard commission is 5%; 50 TL on a 1,000 TL ride. New drivers pay 0% for the first 2 weeks. Drivers with an approved camera pay a lower commission.", "İnternetim kesilirse konumum takip edilmeye devam eder mi?": "If my internet drops, am I still tracked?", "Evet. Bağlantı koptuğunda uygulama konumu SMS ve arka plan sinyalleri üzerinden göndermeye devam eder; bağlantı geri geldiğinde rota kesintisiz birleştirilir.": "Yes. When the connection drops, the app keeps sending location via SMS and background signals; once you are back online the route is merged seamlessly.", "Telefonumun şarjı biterse ne olur?": "What if my phone battery dies?", "Kritik şarj seviyesinde son konum, araç plakası ve sürücü bilgisi otomatik olarak acil durum kişilerine SMS ile gönderilir. Araçlarda şarj desteği teşvik edilir ve profilde gösterilir.": "At critical battery, your last location, the plate and driver details are sent to your emergency contacts by SMS automatically. In-car charging is encouraged and shown on profiles.", "Kadın sürücü / kadın yolcu eşleşmesi nasıl çalışır?": "How does woman driver / woman rider matching work?", "Yolcular yalnızca kadın sürücülerle eşleşmeyi seçebilir; kadın sürücüler de isterse yalnızca kadın yolcu kabul edebilir. \"Kadın Sürücü\" rozeti kimlik doğrulamasıyla verilir.": "Riders can choose to match with women drivers only; women drivers can choose to accept women riders only. The \"Woman Driver\" badge is granted through ID verification.", "Kamera kayıtlarını kim görebilir?": "Who can see camera recordings?", "Kayıtlar araçtaki şifreli SD kartta tutulur ve yalnızca bir şikâyet, güvenlik olayı ya da resmi talep olduğunda incelenir. Yolcular araçta kamera ve ses kaydı olduğunu yolculuk öncesinde görür ve kabul eder. Saklama süresi ve erişim kuralları KKTC kişisel verilerin korunması mevzuatına uygun şekilde lansmanda yayımlanacaktır.": "Recordings stay on the in-car encrypted SD card and are reviewed only for a complaint, safety incident or official request. Riders see and accept the camera and audio notice before the trip. Retention and access rules will be published at launch in line with TRNC personal data protection law.", "Acil durumda hangi numaralar aranır?": "Which numbers are called in an emergency?", "KKTC'de Polis 155, Ambulans 112, İtfaiye 199. Panik butonu polis ve ambulans aramasını tek ekranda sunar; aynı anda acil durum kişilerin ve Borkal güvenlik ekibi bilgilendirilir.": "In the TRNC: Police 155, Ambulance 112, Fire 199. The panic button offers police and ambulance calls on one screen while alerting your emergency contacts and the Borkal safety team.", "Borkal kamera satıyor mu?": "Does Borkal sell cameras?", "Hayır. Borkal kamera satın almaz ve satmaz; tedarikçilerle anlaşarak sürücülerin indirimli temin edebilmesini sağlar.": "No. Borkal neither buys nor sells cameras; it arranges supplier deals so drivers can buy them at a discount.", "Doğrulamasız yolculuk yok": "No ride without verification", "Kimlik ve telefon doğrulaması olmadan hesap aktif olmaz.": "Accounts are not activated without ID and phone verification.", "Uygulama dışı yolculuk yok": "No off-app rides", "Takip ve güvenlik özellikleri yalnızca Borkal üzerinden başlatılan yolculuklarda çalışır.": "Tracking and safety features only work on rides started in Borkal.", "Sıfır tolerans": "Zero tolerance", "Taciz, tehdit veya güvensiz sürüş bildirimi hesabın askıya alınmasıyla sonuçlanır.": "Harassment, threats or unsafe driving reports lead to account suspension.", "Tercihlere saygı": "Respect preferences", "Sessiz yolculuk seçildiyse sohbet zorlanmaz.": "If a quiet ride is chosen, nobody is pushed to chat.", "Çift yönlü puanlama": "Two-way ratings", "Yolcu da sürücü de her yolculuktan sonra puanlanır.": "Both rider and driver are rated after every trip.", "Kayıt bilgilendirmesi": "Recording notice", "Kameralı araçlar yolculuk öncesi açıkça belirtilir.": "Camera-equipped cars are clearly flagged before the trip.", "ODTÜ KKK'da ilk yolculuklar yakında": "First rides at METU NCC soon", "Kampüs e-postanla listeye katıl; lansmanda ilk sen haber al. Sürücüysen ilk 2 hafta komisyonsuz sür.": "Join the list with your campus e-mail and be first to hear at launch. Drivers ride commission-free for the first 2 weeks.", "Ad Soyad": "Full name", "Yolcu olarak katılmak istiyorum": "I want to join as a rider", "Sürücü olarak katılmak istiyorum": "I want to join as a driver", "İkisi de": "Both", "Listeye katıl": "Join the list", "Prototip: form henüz kayıt tutmuyor.": "Prototype: the form does not store sign-ups yet.", "· ODTÜ Kuzey Kıbrıs Kampüsü, Kalkanlı · © 2026": "· METU Northern Cyprus Campus, Kalkanlı · © 2026", "ornek@metu.edu.tr":"name@metu.edu.tr","Bu site bir ürün prototipidir; fiyatlar ve oranlar örnek amaçlıdır.": "This site is a product prototype; prices and rates are examples."};
+let LANG='tr';
+try{const q=new URLSearchParams(location.search).get('lang');LANG=q||localStorage.getItem('borkal-lang')||'tr'}catch(e){}
+if(LANG!=='en')LANG='tr';
+const L=(tr,en)=>LANG==='en'?en:tr;
+const fmt=n=>Math.round(n).toLocaleString(LANG==='en'?'en-US':'tr-TR');
+const tl=n=>fmt(n)+' TL';
+const pn=n=>LANG==='en'?n+'%':'%'+n;
+const pct=r=>pn(String(+(r*100).toFixed(1)).replace('.',LANG==='en'?'.':','));
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),2600)}
+
+/* ---------- static i18n ---------- */
+const texts=[];
+{const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement.closest('script,style')||!n.nodeValue.trim()?2:1});
+ while(w.nextNode())texts.push([w.currentNode,w.currentNode.nodeValue])}
+const attrs=$$('[placeholder],[aria-label]').map(e=>[e,e.getAttribute('placeholder'),e.getAttribute('aria-label')]);
+const key=s=>s.trim().replace(/\s+/g,' ');
+function applyStatic(){
+ for(const [n,o] of texts){const k=key(o),tr=EN[k];n.nodeValue=(LANG==='en'&&tr)?o.replace(o.trim(),tr):o}
+ for(const [e,p,a] of attrs){if(p!=null)e.setAttribute('placeholder',LANG==='en'&&EN[p]||p);if(a!=null)e.setAttribute('aria-label',LANG==='en'&&EN[a]||a)}
+ document.documentElement.lang=LANG;
+ document.title=L('Borkal — ODTÜ KKK için güvenli paylaşımlı ulaşım','Borkal — Safe ride-sharing for METU NCC');
+ $('#langBtn').textContent=LANG==='en'?'TR':'EN';
+}
 
 /* hero mini toggles */
 $$('[data-sw]').forEach(s=>s.parentElement.addEventListener('click',()=>s.classList.toggle('on')));
 $$('#heroSeg button').forEach(b=>b.onclick=()=>{$$('#heroSeg button').forEach(x=>x.classList.remove('on'));b.classList.add('on')});
+$$('#links a').forEach(a=>a.onclick=()=>$('#links').classList.remove('open'));
 
 /* ---------- SECURITY ---------- */
 const ICON={
@@ -634,123 +774,189 @@ const ICON={
 };
 const FEATS={
  y:[
-  {i:'pin',t:'Tek tıkla canlı konum paylaşımı',d:'WhatsApp, SMS ve diğer uygulamalarla canlı yolculuk bağlantısı: rota, plaka, sürücü ve tahmini varış.',a:'share'},
-  {i:'sms',t:'İnternet kesilse de kesintisiz takip',d:'Bağlantı koptuğunda konum SMS ve arka plan sinyalleriyle gönderilmeye devam eder.',a:'net'},
-  {i:'route',t:'Rota sapması tespiti',d:'Planlanan rotadan sapmada otomatik uyarı; acil durum kişilerine konum ve araç bilgisi aktarılır.',a:'detour'},
-  {i:'alert',t:'Panik / acil durum butonu',d:'Tek dokunuşla 112, acil durum kişileri ve Borkal güvenlik ekibi bilgilendirilir.',a:'panic'},
-  {i:'batt',t:'Düşük şarj önlemi',d:'Araç içi şarj desteği profilde gösterilir; kritik şarjda son konum otomatik SMS ile gider.',a:'batt'},
-  {i:'star',t:'Şeffaf sürücü profilleri',d:'Yorumlar, detaylı puanlar, tamamlanan yolculuk sayısı ve "Kadın Sürücü", "Onaylı Kamera" rozetleri.',a:'profile'}
+  {i:'pin',a:'share',t:['Tek tıkla canlı konum paylaşımı','One-tap live location sharing'],d:['WhatsApp, SMS ve diğer uygulamalarla canlı yolculuk bağlantısı: rota, plaka, sürücü ve tahmini varış.','A live trip link via WhatsApp, SMS and other apps: route, plate, driver and ETA.']},
+  {i:'sms',a:'net',t:['İnternet kesilse de kesintisiz takip','Tracking that survives lost internet'],d:['Bağlantı koptuğunda konum SMS ve arka plan sinyalleriyle gönderilmeye devam eder.','When data drops, location keeps flowing via SMS and background signals.']},
+  {i:'route',a:'detour',t:['Rota sapması tespiti','Route deviation detection'],d:['Planlanan rotadan sapmada otomatik uyarı; acil durum kişilerine konum ve araç bilgisi aktarılır.','Automatic alert on deviation; location and vehicle details go to your emergency contacts.']},
+  {i:'alert',a:'panic',t:['Panik / acil durum butonu','Panic / emergency button'],d:['Tek dokunuşla Polis 155 / Ambulans 112 aranabilir; acil durum kişilerin ve Borkal güvenlik ekibi bilgilendirilir.','One tap to call Police 155 / Ambulance 112; your emergency contacts and the Borkal safety team are alerted.']},
+  {i:'batt',a:'batt',t:['Düşük şarj önlemi','Low-battery safeguard'],d:['Araç içi şarj desteği profilde gösterilir; kritik şarjda son konum otomatik SMS ile gider.','In-car charging is shown on profiles; at critical battery your last location is sent by SMS automatically.']},
+  {i:'star',a:'profile',t:['Şeffaf sürücü profilleri','Transparent driver profiles'],d:['Yorumlar, detaylı puanlar, tamamlanan yolculuk sayısı ve "Kadın Sürücü", "Onaylı Kamera", "Güvenli Sürücü" rozetleri.','Reviews, detailed ratings, completed trips and "Woman Driver", "Approved Camera", "Safe Driver" badges.']}
  ],
  s:[
-  {i:'id',t:'Zorunlu kimlik + telefon doğrulama',d:'Her yolcu doğrulanmış kimlikle kayıtlı; sürücü kiminle yolculuk yaptığını her zaman bilir.',a:'verify'},
-  {i:'cam',t:'Ön + kabin içi çift lensli kamera',d:'Ses kaydı ve şifreli SD kart kaydıyla fiziksel tehdit ve saldırıya karşı caydırıcılık ve kanıt.',a:'camrec'},
-  {i:'alert',t:'Sürücü panik butonu',d:'Kayıt işaretlenir, konum ve yolcu bilgisi güvenlik ekibine ve acil durum kişilerine iletilir.',a:'panic'},
-  {i:'tag',t:'İndirimli onaylı kamera',d:'Tedarikçi anlaşmasıyla indirimli kamera; daha düşük komisyon ve özel güven rozeti.',a:'camdeal'}
+  {i:'id',a:'verify',t:['Zorunlu kimlik + telefon doğrulama','Mandatory ID + phone verification'],d:['Her yolcu doğrulanmış kimlikle kayıtlı; sürücü kiminle yolculuk yaptığını her zaman bilir.','Every rider is registered with a verified ID; drivers always know who they are driving.']},
+  {i:'cam',a:'camrec',t:['Ön + kabin içi çift lensli kamera','Dual-lens front + cabin camera'],d:['Ses kaydı ve şifreli SD kart kaydıyla fiziksel tehdit ve saldırıya karşı caydırıcılık ve kanıt.','Audio recording and encrypted SD-card storage: deterrence and evidence against threats and assault.']},
+  {i:'alert',a:'dpanic',t:['Sürücü panik butonu','Driver panic button'],d:['Kayıt işaretlenir, Polis 155 araması açılır; konum ve yolcu bilgisi güvenlik ekibine ve acil durum kişilerine iletilir.','The recording is flagged, Police 155 opens; location and rider details go to the safety team and emergency contacts.']},
+  {i:'tag',a:'camdeal',t:['İndirimli onaylı kamera','Discounted approved camera'],d:['Tedarikçi anlaşmasıyla indirimli kamera; daha düşük komisyon ve özel güven rozeti.','Discounted cameras through supplier deals; a lower commission and a special trust badge.']}
  ]
 };
 let side='y';
 function renderFeats(){
- $('#flist').innerHTML=FEATS[side].map((f,k)=>`<button class="feat" data-a="${f.a}" data-k="${k}"><span class="ico">${ICON[f.i]}</span><span><h4>${f.t}</h4><p>${f.d}</p></span></button>`).join('');
+ $('#flist').innerHTML=FEATS[side].map(f=>`<button class="feat" data-a="${f.a}"><span class="ico">${ICON[f.i]}</span><span><h4>${L(...f.t)}</h4><p>${L(...f.d)}</p></span></button>`).join('');
  $$('#flist .feat').forEach(b=>b.onclick=()=>{$$('#flist .feat').forEach(x=>x.classList.remove('on'));b.classList.add('on');act(b.dataset.a)});
 }
 $$('.tabs button').forEach(b=>b.onclick=()=>{$$('.tabs button').forEach(x=>x.classList.remove('on'));b.classList.add('on');side=b.dataset.side;renderFeats()});
 
+/* emergency contacts */
+let CT=[{n:L('Annem','Mom'),p:'+90 548 000 00 00'}];
+try{const v=JSON.parse(localStorage.getItem('borkal-contacts'));if(Array.isArray(v))CT=v}catch(e){}
+const saveCT=()=>{try{localStorage.setItem('borkal-contacts',JSON.stringify(CT))}catch(e){}};
+const cn=()=>CT.map(c=>c.n).join(', ');
+function renderContacts(){
+ $('#clist').innerHTML=CT.length?CT.map((c,i)=>`<div class="citem"><div><b>${esc(c.n)}</b> <span>${esc(c.p)}</span></div><button data-i="${i}">${L('Kaldır','Remove')}</button></div>`).join(''):`<div class="citem" style="border-color:#fecaca;background:var(--redSoft)">${L('Henüz acil durum kişisi yok — en az bir kişi ekle.','No emergency contacts yet — add at least one.')}</div>`;
+ $$('#clist button').forEach(b=>b.onclick=()=>{CT.splice(+b.dataset.i,1);saveCT();renderContacts()});
+ $('#cform button').disabled=CT.length>=3;$('#cform button').style.opacity=CT.length>=3?.5:1;
+}
+$('#cform').onsubmit=e=>{e.preventDefault();if(CT.length>=3)return toast(L('En fazla 3 kişi eklenebilir','Up to 3 contacts'));
+ const n=$('#cName').value.trim(),p=$('#cPhone').value.trim();if(!n||!p)return;
+ if(!/^[+\d][\d\s()-]{6,}$/.test(p))return toast(L('Geçerli bir telefon numarası gir','Enter a valid phone number'));
+ CT.push({n,p});saveCT();e.target.reset();renderContacts();toast(L('Acil durum kişisi eklendi','Emergency contact added'))};
+
+/* simulation */
 const S={net:true,batt:78,off:false,shared:false,panic:false,t:0};
-const route=$('#route'),detour=$('#detour'),car=$('#car');
-let path=route,plen=route.getTotalLength(),detourStart=null;
-function log(m,c=''){const l=$('#log'),d=document.createElement('div');const now=new Date();d.className=c;d.textContent=`[${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}:${String(now.getSeconds()).padStart(2,'0')}] ${m}`;l.prepend(d)}
+const route=$('#route'),detour=$('#detour'),car=$('#car'),plen=route.getTotalLength();
+function log(m,c=''){const l=$('#log'),d=document.createElement('div'),now=new Date();d.className=c;d.textContent=`[${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}:${String(now.getSeconds()).padStart(2,'0')}] ${m}`;l.prepend(d)}
 function status(){
  $('#status').innerHTML=`
- <span class="${S.net?'ok':'warn'}">${S.net?'● İnternet: bağlı':'● İnternet: yok → SMS modu'}</span>
- <span class="${S.off?'bad':'ok'}">${S.off?'● Rota: SAPMA':'● Rota: planlı'}</span>
- <span class="${S.batt<=10?'bad':S.batt<=20?'warn':'ok'}">● Şarj: %${S.batt}</span>
- <span class="${S.shared?'ok':''}">${S.shared?'● Konum paylaşılıyor':'○ Paylaşım kapalı'}</span>
- ${S.panic?'<span class="bad">● ACİL DURUM AKTİF</span>':''}`;
+ <span class="${S.net?'ok':'warn'}">${S.net?L('● İnternet: bağlı','● Internet: online'):L('● İnternet: yok → SMS modu','● Internet: offline → SMS mode')}</span>
+ <span class="${S.off?'bad':'ok'}">${S.off?L('● Rota: SAPMA','● Route: DEVIATION'):L('● Rota: planlı','● Route: on plan')}</span>
+ <span class="${S.batt<=10?'bad':S.batt<=20?'warn':'ok'}">● ${L('Şarj','Battery')}: ${pn(S.batt)}</span>
+ <span class="${S.shared?'ok':''}">${S.shared?L('● Konum paylaşılıyor','● Location shared'):L('○ Paylaşım kapalı','○ Sharing off')}</span>
+ <span class="${CT.length?'ok':'bad'}">● ${L('Acil kişi','Contacts')}: ${CT.length}</span>
+ ${S.panic?`<span class="bad">${L('● ACİL DURUM AKTİF','● EMERGENCY ACTIVE')}</span>`:''}`;
 }
 let last=0;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function tick(ts){
- if(!last)last=ts;const dt=(ts-last)/1000;last=ts;
- S.t+=dt*0.06;if(S.t>1){S.t=0;if(S.off)resetRoute()}
- let p;
- if(S.off){const L=detour.getTotalLength();p=detour.getPointAtLength(Math.min(S.t,1)*L)}
- else p=route.getPointAtLength(S.t*plen);
+ if(!last)last=ts;const dt=Math.min((ts-last)/1000,.1);last=ts;
+ if(!reduce)S.t+=dt*0.06;if(S.t>1){S.t=0;if(S.off)resetRoute()}
+ const p=S.off?detour.getPointAtLength(Math.min(S.t,1)*detour.getTotalLength()):route.getPointAtLength(S.t*plen);
  car.setAttribute('transform',`translate(${p.x},${p.y})`);
  requestAnimationFrame(tick);
 }
 requestAnimationFrame(tick);
 function resetRoute(){S.off=false;detour.setAttribute('opacity','0');S.t=0.45;status()}
-let pingTimer=setInterval(()=>{if(!S.panic&&S.shared){log(S.net?'Konum güncellendi (veri bağlantısı)':'Konum SMS ile gönderildi (çevrimdışı mod)',S.net?'':'i')}},4000);
+setInterval(()=>{if(!S.panic&&S.shared)log(S.net?L('Konum güncellendi (veri bağlantısı)','Location updated (data)'):L('Konum SMS ile gönderildi (çevrimdışı mod)','Location sent via SMS (offline mode)'),S.net?'':'i')},4000);
+const toContacts=()=>CT.length>0;
 function act(a){
  switch(a){
-  case 'share':S.shared=true;log('Canlı yolculuk linki WhatsApp\'ta paylaşıldı: borkal.app/y/7F3K');log('Paylaşılan: rota, plaka ABC 123, sürücü Elif K., tahmini varış 10:32','i');toast('📍 Canlı konum WhatsApp\'ta paylaşıldı');break;
-  case 'net':S.net=!S.net;if(!S.net){log('Veri bağlantısı koptu → SMS + arka plan sinyal moduna geçildi','w');log('Son konum SMS ile acil durum kişisine gönderildi','i')}else{log('Bağlantı geri geldi; çevrimdışı rota parçası sunucuyla birleştirildi')}break;
+  case 'share':S.shared=true;log(L("Canlı yolculuk linki WhatsApp'ta paylaşıldı: borkal.app/y/7F3K","Live trip link shared on WhatsApp: borkal.app/y/7F3K"));log(L('Paylaşılan: rota, plaka ABC 123, sürücü Elif K., tahmini varış 10:32','Shared: route, plate ABC 123, driver Elif K., ETA 10:32'),'i');toast(L("📍 Canlı konum WhatsApp'ta paylaşıldı",'📍 Live location shared on WhatsApp'));break;
+  case 'net':S.net=!S.net;if(!S.net){log(L('Veri bağlantısı koptu → SMS + arka plan sinyal moduna geçildi','Data connection lost → switched to SMS + background signal mode'),'w');log(toContacts()?L(`Son konum SMS ile gönderildi: ${cn()}`,`Last location sent by SMS to ${cn()}`):L('Son konum Borkal güvenlik ekibine SMS ile gönderildi','Last location sent by SMS to the Borkal safety team'),'i')}else log(L('Bağlantı geri geldi; çevrimdışı rota parçası sunucuyla birleştirildi','Back online; the offline route segment was merged with the server'));break;
   case 'detour':if(S.off)break;S.off=true;S.t=0;detour.setAttribute('opacity','1');
-log('Rotadan 1,8 km sapma tespit edildi','e');
-   setTimeout(()=>log('Yolcuya "Her şey yolunda mı?" bildirimi gönderildi (60 sn içinde yanıt bekleniyor)','w'),600);
-   setTimeout(()=>log('Yanıt yok → acil durum kişilerine konum + araç bilgisi gönderildi','e'),1600);
-   toast('↪ Rota sapması tespit edildi');break;
+   log(L('Rotadan 1,8 km sapma tespit edildi','1.8 km route deviation detected'),'e');
+   setTimeout(()=>log(L('Yolcuya "Her şey yolunda mı?" bildirimi gönderildi (60 sn içinde yanıt bekleniyor)','"Is everything OK?" sent to the rider (waiting 60 s for a reply)'),'w'),600);
+   setTimeout(()=>log(toContacts()?L(`Yanıt yok → acil durum kişilerine (${cn()}) konum + araç bilgisi gönderildi`,`No reply → location + vehicle details sent to ${cn()}`):L('Yanıt yok → acil durum kişisi eklenmemiş! Yalnızca Borkal güvenlik ekibi bilgilendirildi','No reply → no emergency contact set! Only the Borkal safety team was alerted'),'e'),1600);
+   toast(L('↪ Rota sapması tespit edildi','↪ Route deviation detected'));break;
   case 'batt':S.batt=S.batt>20?18:S.batt>10?7:S.batt;
-   if(S.batt<=10){log('Kritik şarj %'+S.batt+' → son konum, plaka ve sürücü bilgisi otomatik SMS ile gönderildi','e');toast('🔋 Kritik şarj: otomatik SMS gönderildi')}
-   else{log('Şarj %'+S.batt+' → araçtaki şarj kablosunu kullanma hatırlatması','w')}break;
-  case 'panic':S.panic=true;log('🚨 PANİK BUTONU: 112 arama ekranı açıldı','e');log('Acil durum kişileri + Borkal güvenlik ekibi bilgilendirildi','e');log('Kamera kaydı işaretlendi, konum her 5 sn\'de gönderiliyor','e');toast('🚨 Acil durum bildirimi gönderildi (simülasyon)');break;
+   if(S.batt<=10){log(L(`Kritik şarj %${S.batt} → son konum, plaka ve sürücü bilgisi otomatik SMS ile gönderildi`,`Critical battery ${S.batt}% → last location, plate and driver details sent by SMS automatically`)+(CT.length?` (${cn()})`:''),'e');toast(L('🔋 Kritik şarj: otomatik SMS gönderildi','🔋 Critical battery: automatic SMS sent'))}
+   else log(L(`Şarj %${S.batt} → araçtaki şarj kablosunu kullanma hatırlatması`,`Battery ${S.batt}% → reminder to use the in-car charger`),'w');break;
+  case 'panic':S.panic=true;log(L('🚨 PANİK: Polis 155 / Ambulans 112 arama ekranı açıldı','🚨 PANIC: Police 155 / Ambulance 112 call screen opened'),'e');log(toContacts()?L(`${cn()} + Borkal güvenlik ekibi bilgilendirildi`,`${cn()} + Borkal safety team alerted`):L('Borkal güvenlik ekibi bilgilendirildi (acil durum kişisi yok!)','Borkal safety team alerted (no emergency contact!)'),'e');log(L("Kamera kaydı işaretlendi, konum her 5 sn'de gönderiliyor","Camera recording flagged, location sent every 5 s"),'e');toast(L('🚨 Acil durum bildirimi gönderildi (simülasyon)','🚨 Emergency alert sent (simulation)'));break;
+  case 'dpanic':S.panic=true;log(L('🚨 SÜRÜCÜ PANİK: kamera kaydı kilitlendi, Polis 155 ekranı açıldı','🚨 DRIVER PANIC: camera recording locked, Police 155 screen opened'),'e');log(L('Yolcu kimliği, konum ve plaka güvenlik ekibine iletildi','Rider ID, location and plate sent to the safety team'),'e');break;
   case 'profile':location.hash='#deneyim';break;
-  case 'verify':log('Yolcu doğrulandı: kimlik ✓ telefon ✓ ODTÜ e-posta ✓');log('Yolculuk kaydı: Yolcu #A21 ↔ Sürücü #D07, 09:58','i');break;
-  case 'camrec':log('Onaylı çift lensli kamera bağlı: ön lens ✓ kabin lensi ✓ ses ✓ · şifreli SD kart ✓');log('Yolcu yolculuk öncesi kamera bilgilendirmesini onayladı','i');break;
-  case 'camdeal':location.hash='#ucret';toast('Kamera avantajını hesaplayıcıda dene');break;
-  case 'reset':Object.assign(S,{net:true,batt:78,shared:false,panic:false});resetRoute();S.t=0;$('#log').innerHTML='';log('Simülasyon sıfırlandı, yolculuk başladı');break;
+  case 'verify':log(L('Yolcu doğrulandı: kimlik ✓ telefon ✓ ODTÜ e-posta ✓','Rider verified: ID ✓ phone ✓ METU e-mail ✓'));log(L('Yolculuk kaydı: Yolcu #A21 ↔ Sürücü #D07, 09:58','Trip record: Rider #A21 ↔ Driver #D07, 09:58'),'i');break;
+  case 'camrec':log(L('Onaylı çift lensli kamera bağlı: ön lens ✓ kabin lensi ✓ ses ✓ · şifreli SD kart ✓','Approved dual-lens camera connected: front ✓ cabin ✓ audio ✓ · encrypted SD ✓'));log(L('Yolcu yolculuk öncesi kamera bilgilendirmesini onayladı','Rider accepted the camera notice before the trip'),'i');break;
+  case 'camdeal':location.hash='#kamera';break;
+  case 'reset':Object.assign(S,{net:true,batt:78,shared:false,panic:false});resetRoute();S.t=0;$('#log').innerHTML='';log(L('Simülasyon sıfırlandı, yolculuk başladı','Simulation reset, trip started'));break;
  }
  status();
 }
 $$('.simbtns button').forEach(b=>b.onclick=()=>act(b.dataset.act));
-renderFeats();status();log('Yolculuk başladı: ODTÜ KKK → Lefkoşa');
 
-/* ---------- EXPERIENCE ---------- */
+/* ---------- PASSENGER: drivers ---------- */
 const DRIVERS=[
- {n:'Elif K.',c:'#8b5cf6',g:'f',cls:['eko','kon'],car:'Toyota Corolla · Beyaz',r:4.9,trips:312,cam:true,talk:'quiet',charge:true,sc:[98,96,99],rv:'"Çok dikkatli sürüyor, gece dönüşünde kendimi güvende hissettim."'},
- {n:'Mert A.',c:'#0ea5e9',g:'m',cls:['eko'],car:'Honda Civic · Gri',r:4.7,trips:188,cam:false,talk:'chat',charge:true,sc:[92,90,95],rv:'"Tam zamanında geldi, yol boyunca sohbet keyifliydi."'},
- {n:'Zeynep T.',c:'#ec4899',g:'f',cls:['kon','xl'],car:'VW Touran · Lacivert',r:4.95,trips:421,cam:true,talk:'any',charge:true,sc:[99,98,97],rv:'"Valizlerle havalimanına sorunsuz götürdü, araç tertemizdi."'},
- {n:'Can Ö.',c:'#f59e0b',g:'m',cls:['kon','xl'],car:'Hyundai Staria · Siyah',r:4.8,trips:97,cam:true,talk:'quiet',charge:false,sc:[95,94,96],rv:'"Sessiz yolculuk tercihime saygı gösterdi."'},
- {n:'Ayşe D.',c:'#10b981',g:'f',cls:['eko'],car:'Renault Clio · Kırmızı',r:4.6,trips:54,cam:false,talk:'chat',charge:true,sc:[90,93,91],rv:'"Güler yüzlü, rotayı sürekli paylaştı."'}
+ {n:'Elif K.',c:'#8b5cf6',g:'f',cls:['eko','kon'],car:['Toyota Corolla · Beyaz','Toyota Corolla · White'],r:4.9,trips:312,cam:true,talk:'quiet',charge:true,sc:[98,96,99],rv:['"Çok dikkatli sürüyor, gece dönüşünde kendimi güvende hissettim."','"Very careful driver, I felt safe on the late ride home."']},
+ {n:'Mert A.',c:'#0ea5e9',g:'m',cls:['eko'],car:['Honda Civic · Gri','Honda Civic · Grey'],r:4.7,trips:188,cam:false,talk:'chat',charge:true,sc:[92,90,95],rv:['"Tam zamanında geldi, yol boyunca sohbet keyifliydi."','"Right on time, nice chat on the way."']},
+ {n:'Zeynep T.',c:'#ec4899',g:'f',cls:['kon','xl'],car:['VW Touran · Lacivert','VW Touran · Navy'],r:4.95,trips:421,cam:true,talk:'any',charge:true,sc:[99,98,97],rv:['"Valizlerle havalimanına sorunsuz götürdü, araç tertemizdi."','"Smooth airport run with luggage, spotless car."']},
+ {n:'Can Ö.',c:'#f59e0b',g:'m',cls:['kon','xl'],car:['Hyundai Staria · Siyah','Hyundai Staria · Black'],r:4.8,trips:97,cam:true,talk:'quiet',charge:false,sc:[95,94,96],rv:['"Sessiz yolculuk tercihime saygı gösterdi."','"Respected my quiet-ride preference."']},
+ {n:'Ayşe D.',c:'#10b981',g:'f',cls:['eko'],car:['Renault Clio · Kırmızı','Renault Clio · Red'],r:4.6,trips:54,cam:false,talk:'chat',charge:true,sc:[90,93,91],rv:['"Güler yüzlü, rotayı sürekli paylaştı."','"Friendly, shared the route the whole time."']}
 ];
 const F={dest:55,cls:'eko',g:'all',talk:'any',cam:false,top:false};
-const MULT={eko:1,kon:1.25,xl:1.5},CLN={eko:'Ekonomi',kon:'Konfor',xl:'XL'};
-function chipGroup(id,key,attr){$$('#'+id+' .chip').forEach(b=>b.onclick=()=>{$$('#'+id+' .chip').forEach(x=>x.classList.remove('on'));b.classList.add('on');F[key]=b.dataset[attr];renderD()})}
+const MULT={eko:1,kon:1.25,xl:1.5},CLN={eko:['Ekonomi','Economy'],kon:['Konfor','Comfort'],xl:['XL','XL']};
+const price=(km,m=1)=>Math.round((120+18*km)*m/10)*10;
+function chipGroup(id,k,attr){$$('#'+id+' .chip').forEach(b=>b.onclick=()=>{$$('#'+id+' .chip').forEach(x=>x.classList.remove('on'));b.classList.add('on');F[k]=b.dataset[attr];renderD()})}
 chipGroup('cls','cls','c');chipGroup('gender','g','g');chipGroup('talk','talk','t');
 $$('#trustf .chip').forEach(b=>b.onclick=()=>{b.classList.toggle('on');F[b.dataset.x]=b.classList.contains('on');renderD()});
 $('#dest').onchange=e=>{F.dest=+e.target.value;renderD()};
+const dec=n=>String(n).replace('.',LANG==='en'?'.':',');
 function renderD(){
- const price=Math.round((120+18*F.dest)*MULT[F.cls]/10)*10;
+ const pr=price(F.dest,MULT[F.cls]);
  const list=DRIVERS.filter(d=>d.cls.includes(F.cls)&&(F.g==='all'||d.g==='f')&&(F.talk==='any'||d.talk==='any'||d.talk===F.talk)&&(!F.cam||d.cam)&&(!F.top||d.r>=4.8));
- $('#count').textContent=list.length?`${list.length} uygun sürücü`:'Uygun sürücü yok';
+ $('#count').textContent=list.length?L(`${list.length} uygun sürücü`,`${list.length} matching drivers`):L('Uygun sürücü yok','No matching drivers');
  $('#dlist').innerHTML=list.length?list.map(d=>`
  <div class="dcard">
   <div class="av" style="background:${d.c}">${d.n.split(' ').map(s=>s[0]).join('')}</div>
   <div>
-   <h4>${d.n} <span class="stars">★ ${d.r.toString().replace('.',',')}</span></h4>
-   <div class="meta">${d.car} · ${d.trips} tamamlanan yolculuk</div>
+   <h4>${d.n} <span class="stars">★ ${dec(d.r)}</span></h4>
+   <div class="meta">${L(...d.car)} · ${L(`${d.trips} tamamlanan yolculuk`,`${d.trips} completed trips`)}</div>
    <div class="badges">
-    <span class="tag n">✓ Kimlik doğrulandı</span>
-    ${d.g==='f'?'<span class="tag v">Kadın Sürücü</span>':''}
-    ${d.cam?'<span class="tag">Onaylı Kamera / Güvenli Sürücü</span>':''}
-    ${d.charge?'<span class="tag a">🔌 Araçta şarj</span>':''}
-    ${d.talk==='quiet'?'<span class="tag n">🤫 Sessiz tercih</span>':d.talk==='chat'?'<span class="tag n">💬 Sohbet sever</span>':''}
+    <span class="tag n">${L('✓ Kimlik doğrulandı','✓ ID verified')}</span>
+    ${d.g==='f'?`<span class="tag v">${L('Kadın Sürücü','Woman Driver')}</span>`:''}
+    ${d.cam?`<span class="tag">${L('Onaylı Kamera','Approved Camera')}</span><span class="tag v">${L('Güvenli Sürücü','Safe Driver')}</span>`:''}
+    ${d.charge?`<span class="tag a">${L('🔌 Araçta şarj','🔌 In-car charger')}</span>`:''}
+    ${d.talk==='quiet'?`<span class="tag n">${L('🤫 Sessiz tercih','🤫 Prefers quiet')}</span>`:d.talk==='chat'?`<span class="tag n">${L('💬 Sohbet sever','💬 Likes to chat')}</span>`:''}
    </div>
   </div>
-  <div class="price"><b>${tl(price)}</b><small>${CLN[F.cls]}</small></div>
+  <div class="price"><b>${tl(pr)}</b><small>${L(...CLN[F.cls])}</small></div>
   <div class="bars">
-   <div class="bar">Güvenli sürüş %${d.sc[0]}<i><b style="width:${d.sc[0]}%"></b></i></div>
-   <div class="bar">Dakiklik %${d.sc[1]}<i><b style="width:${d.sc[1]}%"></b></i></div>
-   <div class="bar">Araç temizliği %${d.sc[2]}<i><b style="width:${d.sc[2]}%"></b></i></div>
+   <div class="bar">${L('Güvenli sürüş','Safe driving')} ${pn(d.sc[0])}<i><b style="width:${d.sc[0]}%"></b></i></div>
+   <div class="bar">${L('Dakiklik','Punctuality')} ${pn(d.sc[1])}<i><b style="width:${d.sc[1]}%"></b></i></div>
+   <div class="bar">${L('Araç temizliği','Cleanliness')} ${pn(d.sc[2])}<i><b style="width:${d.sc[2]}%"></b></i></div>
   </div>
-  <div class="review">${d.rv}</div>
- </div>`).join(''):'<div class="empty">Bu filtrelerle şu an uygun sürücü yok. Filtreleri gevşetmeyi dene — gerçek uygulamada talebin sıraya alınır ve sürücü bulununca bildirim alırsın.</div>';
+  <div class="review">${L(...d.rv)}</div>
+ </div>`).join(''):`<div class="empty">${L('Bu filtrelerle şu an uygun sürücü yok. Filtreleri gevşetmeyi dene — gerçek uygulamada talebin sıraya alınır ve sürücü bulununca bildirim alırsın.','No drivers match these filters right now. Try loosening them — in the real app your request is queued and you are notified when a driver is found.')}</div>`;
 }
-renderD();
+
+/* ---------- DRIVER PANEL ---------- */
+const BASE=.05,CAMR=.03;
+const P={online:true,female:true,womenOnly:false,quiet:false,cam:true,launch:false,earn:0,trips:0,active:null,rating:false,done:new Set()};
+const PAX=[
+ {id:1,n:'Deniz Y.',g:'f',c:'#ec4899',r:4.9,trips:46,to:['Lefkoşa','Nicosia'],km:55,talk:'quiet'},
+ {id:2,n:'Kerem B.',g:'m',c:'#0ea5e9',r:4.6,trips:12,to:['Güzelyurt','Güzelyurt'],km:8,talk:'chat'},
+ {id:3,n:'Selin A.',g:'f',c:'#8b5cf6',r:5.0,trips:83,to:['Ercan Havalimanı','Ercan Airport'],km:75,talk:'any'},
+ {id:4,n:'Omar H.',g:'m',c:'#f59e0b',r:4.8,trips:29,to:['Girne','Kyrenia'],km:50,talk:'chat'}
+];
+const pRate=()=>P.launch?0:(P.cam?CAMR:BASE);
+$$('.opt[data-p]').forEach(el=>{const k=el.dataset.p;
+ const f=()=>{if(k==='womenOnly'&&!P.female)return toast(L('Bu seçenek yalnızca doğrulanmış kadın sürücülere açık','Only available to verified women drivers'));
+  P[k]=!P[k];if(k==='female'&&!P.female)P.womenOnly=false;renderPanel()};
+ el.onclick=f;el.onkeydown=e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();f()}}});
+$('#reqReset').onclick=()=>{P.done.clear();P.active=null;P.rating=false;renderPanel()};
+function renderPanel(){
+ $$('.opt[data-p]').forEach(el=>{const k=el.dataset.p,on=!!P[k];el.classList.toggle('on',on);el.querySelector('.sw').classList.toggle('on',on);el.setAttribute('aria-checked',on);if(k==='womenOnly')el.classList.toggle('dis',!P.female)});
+ $('#pEarn').innerHTML=`${L('Bugün net kazanç','Net earnings today')}: <b>${tl(P.earn)}</b> · ${L(`${P.trips} yolculuk`,`${P.trips} trips`)} · ${L('komisyon','commission')} ${pct(pRate())}${P.cam&&!P.launch?' · '+L('rozetler aktif','badges active'):''}`;
+ const a=$('#active');
+ if(P.active){const p=P.active;
+  a.innerHTML=`<div class="activecard">
+   <h4>${L('Aktif yolculuk','Active trip')}: ${p.n} → ${L(...p.to)}</h4>
+   <div class="ln">✓ ${L('Yolcu kimliği doğrulandı ve yolculuk kaydına eklendi','Rider ID verified and added to the trip record')}</div>
+   <div class="ln">${P.cam?'● '+L('Kamera kaydı: ön + kabin + ses · şifreli SD','Recording: front + cabin + audio · encrypted SD'):'○ '+L('Kamera bağlı değil — rozet bu yolculukta gösterilmez','No camera — badge hidden on this trip')}</div>
+   <div class="ln">${L('Ücret','Fare')}: ${tl(p.price)} · ${L('net','net')} ${tl(p.price*(1-pRate()))}</div>
+   ${P.rating?`<div class="ln" style="margin-top:12px;color:#fff;font-weight:700">${L('Yolcuyu puanla','Rate the rider')}</div><div class="stars5">${[1,2,3,4,5].map(i=>`<button data-s="${i}" aria-label="${i}">★</button>`).join('')}</div>`
+   :`<div class="acts"><button class="pan" id="dPanic">🚨 ${L('Sürücü panik','Driver panic')}</button><button class="no" id="dDone">${L('Yolculuğu tamamla','Complete trip')}</button></div>`}
+  </div>`;
+  if(P.rating)$$('.stars5 button').forEach(b=>b.onclick=()=>{P.earn+=p.price*(1-pRate());P.trips++;P.done.add(p.id);P.active=null;P.rating=false;toast(L(`Yolcu ${b.dataset.s}★ ile puanlandı · kazanç eklendi`,`Rider rated ${b.dataset.s}★ · earnings added`));renderPanel()});
+  else{$('#dPanic').onclick=()=>{toast(L('🚨 Kayıt kilitlendi, Polis 155 ekranı açıldı, güvenlik ekibi bilgilendirildi (simülasyon)','🚨 Recording locked, Police 155 opened, safety team alerted (simulation)'))};$('#dDone').onclick=()=>{P.rating=true;renderPanel()}}
+ }else a.innerHTML='';
+ let list=PAX.filter(p=>!P.done.has(p.id)&&(!P.womenOnly||p.g==='f'));
+ if(!P.online){$('#reqCount').textContent=L('Çevrimdışısın','You are offline');$('#reqs').innerHTML=`<div class="empty">${L('Talep almak için çevrimiçi ol.','Go online to receive requests.')}</div>`;return}
+ if(P.active){$('#reqCount').textContent=L('Yolculuk devam ediyor','Trip in progress');$('#reqs').innerHTML='';return}
+ $('#reqCount').textContent=list.length?L(`${list.length} yeni talep`,`${list.length} new requests`):L('Yeni talep yok','No new requests');
+ $('#reqs').innerHTML=list.length?list.map(p=>{const pr=price(p.km);return `<div class="dcard">
+  <div class="av" style="background:${p.c}">${p.n.split(' ').map(s=>s[0]).join('')}</div>
+  <div><h4>${p.n} <span class="stars">★ ${dec(p.r.toFixed(1))}</span> <small style="color:var(--muted);font-weight:600;font-size:12px">${L('yolcu puanı','rider rating')}</small></h4>
+   <div class="meta">ODTÜ KKK → ${L(...p.to)} · ${p.km} km · ${L(`${p.trips} yolculuk`,`${p.trips} trips`)}</div>
+   <div class="badges"><span class="tag n">✓ ${L('Kimlik','ID')}</span><span class="tag n">✓ ${L('Telefon','Phone')}</span><span class="tag n">✓ ${L('ODTÜ e-posta','METU e-mail')}</span>
+   ${p.g==='f'?`<span class="tag v">${L('Kadın yolcu','Woman rider')}</span>`:''}
+   ${p.talk==='quiet'?`<span class="tag n">🤫 ${L('Sessiz yolculuk ister','Wants a quiet ride')}</span>`:p.talk==='chat'?`<span class="tag n">💬 ${L('Sohbet sever','Likes to chat')}</span>`:''}
+   ${P.quiet&&p.talk==='chat'?`<span class="tag a">${L('Sessiz tercihin yolcuya bildirilecek','Your quiet preference will be shown to the rider')}</span>`:''}</div></div>
+  <div class="price"><b>${tl(pr)}</b><small>${L('net','net')} ${tl(pr*(1-pRate()))}</small></div>
+  <div class="acts"><button class="ok" data-ok="${p.id}">${L('Kabul et','Accept')}</button><button class="no" data-no="${p.id}">${L('Reddet','Decline')}</button></div>
+ </div>`}).join(''):`<div class="empty">${L('Şu an bu ayarlara uyan talep yok. "Talepleri yenile" ile örnekleri geri getir.','No requests match these settings right now. Use "Refresh requests" to bring the samples back.')}</div>`;
+ $$('[data-ok]').forEach(b=>b.onclick=()=>{const p=PAX.find(x=>x.id==b.dataset.ok);P.active={...p,price:price(p.km)};toast(L('Talep kabul edildi · yolculuk kaydı oluşturuldu','Request accepted · trip record created'));renderPanel()});
+ $$('[data-no]').forEach(b=>b.onclick=()=>{P.done.add(+b.dataset.no);renderPanel()});
+}
 
 /* ---------- CALCULATOR ---------- */
 const C={fare:1000,launch:false,cam:false,rides:10};
-const BASE=.05,CAMR=.03;
-function setOpt(el,key){el.onclick=()=>{C[key]=!C[key];el.classList.toggle('on',C[key]);el.querySelector('.sw').classList.toggle('on',C[key]);el.setAttribute('aria-checked',C[key]);calc()};el.onkeydown=e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();el.onclick()}}}
+function setOpt(el,k){el.onclick=()=>{C[k]=!C[k];el.classList.toggle('on',C[k]);el.querySelector('.sw').classList.toggle('on',C[k]);el.setAttribute('aria-checked',C[k]);calc()};el.onkeydown=e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();el.onclick()}}}
 setOpt($('#optLaunch'),'launch');setOpt($('#optCam'),'cam');
 function setFare(v,src){C.fare=Math.max(0,+v||0);if(src!=='in')$('#fare').value=C.fare;if(src!=='r')$('#fareR').value=Math.min(3000,Math.max(100,C.fare));$$('#quick button').forEach(b=>b.classList.toggle('on',+b.dataset.v===C.fare));calc()}
 $('#fare').oninput=e=>setFare(e.target.value,'in');
@@ -758,28 +964,28 @@ $('#fareR').oninput=e=>setFare(e.target.value,'r');
 $$('#quick button').forEach(b=>b.onclick=()=>setFare(b.dataset.v));
 $('#rides').oninput=e=>{C.rides=+e.target.value;$('#ridesV').textContent=C.rides;calc()};
 function calc(){
- const f=C.fare;
- const rate=C.launch?0:(C.cam?CAMR:BASE);
- const com=f*rate,net=f-com;
- const camSave=(!C.launch&&C.cam)?f*(BASE-CAMR):0;
- const launchSave=C.launch?f*(C.cam?CAMR:BASE):0;
+ const f=C.fare,rate=C.launch?0:(C.cam?CAMR:BASE),com=f*rate,net=f-com;
+ const camSave=(!C.launch&&C.cam)?f*(BASE-CAMR):0,launchSave=C.launch?f*(C.cam?CAMR:BASE):0;
  $('#net').textContent=tl(net);
- $('#rateLbl').textContent='Uygulanan komisyon: %'+(rate*100).toString().replace('.',',')+(C.launch?' (lansman)':C.cam?' (onaylı kamera)':' (standart)');
+ $('#rateLbl').textContent=L('Uygulanan komisyon','Commission applied')+': '+pct(rate)+' ('+(C.launch?L('lansman','launch'):C.cam?L('onaylı kamera','approved camera'):L('standart','standard'))+')';
  $('#lFare').textContent=tl(f);$('#lCom').textContent=tl(com);
  $('#lCam').textContent=(camSave?'+':'')+tl(camSave);$('#lLaunch').textContent=(launchSave?'+':'')+tl(launchSave);
  const pa=f?net/f*100:100;$('#sa').style.width=pa+'%';$('#sb').style.width=(100-pa)+'%';
- // monthly: 4 weeks; if launch, first 2 weeks 0%, next 2 weeks normal/cam rate
- const r2=C.cam?CAMR:BASE;const perWeek=f*C.rides;
- const mNet=C.launch?perWeek*2+perWeek*2*(1-r2):perWeek*4*(1-r2);
- const mCam=C.cam?perWeek*(C.launch?2:4)*(BASE-CAMR):0;
- $('#mNet').textContent=tl(mNet);$('#mCam').textContent=(mCam?'+':'')+tl(mCam);
+ const r2=C.cam?CAMR:BASE,wk=f*C.rides;
+ $('#mNet').textContent=tl(C.launch?wk*2+wk*2*(1-r2):wk*4*(1-r2));
+ const mCam=C.cam?wk*(C.launch?2:4)*(BASE-CAMR):0;$('#mCam').textContent=(mCam?'+':'')+tl(mCam);
 }
-calc();
 
 /* ---------- WAITLIST ---------- */
-$('#wl').onsubmit=e=>{e.preventDefault();const n=$('#wlName').value.trim().split(' ')[0];
- $('#wlMsg').textContent=`Teşekkürler ${n}! Lansmanda ${$('#wlMail').value} adresine haber vereceğiz. (Prototip: veri kaydedilmez.)`;e.target.reset()};
-$$('#links a').forEach(a=>a.onclick=()=>$('#links').classList.remove('open'));
+$('#wl').onsubmit=e=>{e.preventDefault();const n=$('#wlName').value.trim().split(' ')[0],m=$('#wlMail').value;
+ $('#wlMsg').textContent=L(`Teşekkürler ${n}! Lansmanda ${m} adresine haber vereceğiz.`,`Thanks ${n}! We'll e-mail ${m} at launch.`);e.target.reset()};
+
+/* ---------- language ---------- */
+function renderAll(){applyStatic();renderFeats();renderContacts();status();renderD();renderPanel();calc();$('#log').innerHTML='';log(L('Yolculuk başladı: ODTÜ KKK → Lefkoşa','Trip started: METU NCC → Nicosia'))}
+$('#langBtn').onclick=()=>{LANG=LANG==='en'?'tr':'en';try{localStorage.setItem('borkal-lang',LANG)}catch(e){}renderAll()};
+renderAll();
+}
+
 </script>
 </body>
 </html>
