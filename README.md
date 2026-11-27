@@ -1,4 +1,4 @@
-# Borkal
+# Borkalı
 
 ODTÜ Kuzey Kıbrıs Kampüsü (Kalkanlı) için güvenli ve kontrollü paylaşımlı ulaşım platformu — landing page + etkileşimli prototip.
 
