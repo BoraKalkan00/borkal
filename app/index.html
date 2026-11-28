@@ -233,7 +233,7 @@ a.link{color:var(--teal2);font-weight:700}
   </div>
   <div class="card">
     <h2>Fiyat hesabı</h2>
-    <p style="font-size:13.5px;color:var(--muted);margin:-4px 0 12px">Önerilen ücret bu değerlerden hesaplanır. Benzin fiyatını güncel tut.</p>
+    <p style="font-size:13.5px;color:var(--muted);margin:-4px 0 12px">Önerilen ücret bu değerlerden hesaplanır. Varsayılan benzin fiyatı: KKTC 95 oktan, 26 Kasım 2026 tarifesi (71,12 TL). Fiyat değişince buradan güncelle.</p>
     <div class="row2">
       <div class="field"><label class="l" for="kFuel">Benzin (TL/litre)</label><input type="number" id="kFuel" inputmode="decimal" min="1" step="0.5"></div>
       <div class="field"><label class="l" for="kCons">Tüketim (L/100 km)</label><input type="number" id="kCons" inputmode="decimal" min="1" step="0.5"></div>
@@ -298,8 +298,8 @@ const near=p=>{const a=area(p);return a==='Diğer'?'Seçilen nokta':a+' yakını
 const short=l=>String(l||'').split(',').slice(0,2).join(',').trim()||'Seçilen nokta';
 
 /* ---------- pricing ---------- */
-const KDEF={fuel:60,cons:7,wear:2.5,labor:4,open:80,min:150,ret:50};
-let K={...KDEF,...store.get('k',{})};
+const KDEF={fuel:71.12,cons:7,wear:2.5,labor:4,open:80,min:150,ret:50};
+let K={...KDEF,...store.get('k',{})};if(K.fuel===60){K.fuel=KDEF.fuel;store.set('k',K)}
 function calc(d){const fuel=d*K.cons/100*K.fuel*(1+K.ret/100),wear=d*K.wear,labor=d*K.labor;const raw=K.open+fuel+wear+labor;return {fuel,wear,labor,open:K.open,raw,sug:Math.max(K.min,Math.ceil(raw/10)*10)}}
 
 /* ---------- form state ---------- */
