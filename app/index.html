@@ -11,6 +11,7 @@
 <meta property="og:image" content="https://borakalkan00.github.io/borkal/og.png">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js"></script>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -234,6 +235,7 @@ a.link{color:var(--teal2);font-weight:700}
 <section class="view" id="v-set">
   <h1>Ayarlar</h1>
   <p class="sub">Sürücü profilin ve fiyat hesabı.</p>
+  <div class="card" id="acct"></div>
   <div class="card">
     <h2>Sürücü profilim</h2>
     <p style="font-size:13.5px;color:var(--muted);margin:-4px 0 12px">“Alırım”a bastığında yolcuya giden mesajda kullanılır.</p>
@@ -448,7 +450,11 @@ const link=r=>{if(r.srv)return `${base()}#t=${r.id}`;const {mine,st,tok,srv,remo
 /* ---------- server (Supabase) ---------- */
 const SB='https://ewxcfoeaqskyatqctipq.supabase.co',SBK='sb_publishable_z9sY27AxHin8S-PExBSL-w_qY2In_3M';
 let ONLINE=null,REMOTE=[];
-async function sb(path,opt={}){const r=await fetch(SB+'/rest/v1/'+path,{...opt,headers:{apikey:SBK,'Content-Type':'application/json',...(opt.headers||{})}});
+const AUTH=(typeof supabase!=='undefined')?supabase.createClient(SB,SBK,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,flowType:'implicit',storageKey:'borkal-auth'}}):null;
+let SESSION=null;
+const isMetu=e=>/^[a-z0-9._%+-]+@metu\.edu\.tr$/i.test(e||'');
+async function tok(){if(!AUTH)return null;try{const {data}=await AUTH.auth.getSession();SESSION=data.session;return SESSION?SESSION.access_token:null}catch(e){return null}}
+async function sb(path,opt={}){const at=await tok();const r=await fetch(SB+'/rest/v1/'+path,{...opt,headers:{apikey:SBK,'Content-Type':'application/json',...(at?{Authorization:'Bearer '+at}:{}),...(opt.headers||{})}});
  if(!r.ok){const t=await r.text().catch(()=>'');throw new Error(r.status+' '+t.slice(0,120))}const t=await r.text();return t?JSON.parse(t):null}
 const rpc=(fn,args)=>sb('rpc/'+fn,{method:'POST',body:JSON.stringify(args)});
 function ev(kind,id){if(ONLINE===false)return;sb('events',{method:'POST',headers:{Prefer:'return=minimal'},body:JSON.stringify({kind,req_id:id||null})}).catch(()=>{})}
@@ -456,15 +462,37 @@ const rid=()=>{const a=crypto.getRandomValues(new Uint8Array(8));return [...a].m
 const rtok=()=>[...crypto.getRandomValues(new Uint8Array(16))].map(x=>x.toString(16).padStart(2,'0')).join('');
 function expAt(r){return new Date(r.m==='now'?r.c+3*3600e3:new Date(`${r.d}T${r.e}`).getTime()+30*60e3).toISOString()}
 function payload(r){const {ph,mine,st,tok,srv,remote,_ar,...x}=r;return x}
-async function pull(){try{const rows=await sb(`requests?select=id,data,status&status=eq.open&expires_at=gt.${encodeURIComponent(new Date().toISOString())}&order=created_at.desc&limit=150`);
+async function pull(){await tok();if(!SESSION){REMOTE=[];renderBoard();netNote();return}try{const rows=await sb(`requests?select=id,data,status&status=eq.open&expires_at=gt.${encodeURIComponent(new Date().toISOString())}&order=created_at.desc&limit=150`);
   ONLINE=true;REMOTE=rows.map(x=>{const r=normReq({...x.data,id:x.id});if(!r)return null;r.srv=1;r.remote=1;r.sg=+r.sg||r.o;return r}).filter(Boolean);
   if(REMOTE.length&&!SAMPLE_TOUCHED)$('#showSamples').checked=false;
   const ids=SEEN.map(r=>r.id).filter(id=>/^[a-z0-9]{6,12}$/.test(id));
   if(ids.length){const st=await sb(`requests?select=id,status&id=in.(${ids.join(',')})`);const m=Object.fromEntries(st.map(x=>[x.id,x.status]));SEEN=SEEN.filter(r=>!r.srv||m[r.id]==='open');store.set('seen',SEEN)}
  }catch(e){ONLINE=String(e.message).includes('PGRST205')?false:(ONLINE??false)}
  renderBoard();netNote()}
-function netNote(){$('#boardNote').textContent=ONLINE?'Pano, herkesin açık taleplerini gösterir ve 20 saniyede bir yenilenir.':'Sunucuya şu an ulaşılamıyor: Pano bu cihazdaki talepleri ve WhatsApp\'tan açtığın talep linklerini gösteriyor.'}
+function netNote(){if(!SESSION){$('#boardNote').innerHTML='🔒 Herkesin ilanlarını görmek için <a class="lnk" id="bnLogin">ODTÜ e-postanla giriş yap</a>. Şimdilik örnekleri ve kendi ilanlarını görüyorsun.';$('#bnLogin').onclick=()=>login();return}$('#boardNote').textContent=ONLINE?'Pano, herkesin açık taleplerini gösterir ve 20 saniyede bir yenilenir.':'Sunucuya şu an ulaşılamıyor: Pano bu cihazdaki talepleri ve WhatsApp\'tan açtığın talep linklerini gösteriyor.'}
 let SAMPLE_TOUCHED=false;
+function login(why){
+ openSheet(`<h2>ODTÜ e-postanla giriş yap</h2>
+ <p style="font-size:14px;color:var(--muted)">${esc(why||'Borkal şu an yalnızca ODTÜ KKK topluluğuna açık. İlanları görmek, ilan vermek ve iletişime geçmek için giriş yap.')}</p>
+ <div class="field" style="margin-top:12px"><label class="l" for="lgMail">ODTÜ e-postan</label>
+ <div style="display:flex;align-items:center;border:1.5px solid var(--line);border-radius:12px;background:#fff;overflow:hidden"><input type="text" id="lgMail" autocomplete="username" autocapitalize="none" placeholder="e123456" style="border:0;min-height:48px;flex:1;padding:10px 12px;font-size:16px;outline:0"><span style="padding:0 12px;color:var(--muted);font-weight:700">@metu.edu.tr</span></div></div>
+ <button class="btn p" id="lgGo">Giriş linki gönder</button>
+ <div id="lgMsg" style="font-size:14px;margin-top:12px"></div>
+ <p style="font-size:12.5px;color:var(--muted);margin-top:10px">Şifre yok: mailine gelen linke tıklaman yeterli. Link bu cihazda açılmalı. Mail gelmezse gereksiz (spam) klasörüne bak.</p>`);
+ const go=async()=>{let v=$('#lgMail').value.trim().toLowerCase();if(!v)return;if(!v.includes('@'))v+='@metu.edu.tr';
+  if(!isMetu(v))return toast('Sadece @metu.edu.tr adresleri kabul edilir');
+  if(!AUTH)return toast('Giriş servisi yüklenemedi, internetini kontrol et');
+  $('#lgGo').disabled=true;$('#lgGo').textContent='Gönderiliyor…';
+  const {error}=await AUTH.auth.signInWithOtp({email:v,options:{emailRedirectTo:base()}});
+  $('#lgGo').disabled=false;$('#lgGo').textContent='Tekrar gönder';
+  $('#lgMsg').innerHTML=error?`<div class="warn">${/rate|limit/i.test(error.message)?'Çok fazla deneme oldu, birkaç dakika sonra tekrar dene.':'Gönderilemedi: '+esc(error.message)}</div>`:`<div class="note" style="margin:0;border-color:#9fe3d8;background:var(--tealSoft);color:var(--teal2)">✅ <b>${esc(v)}</b> adresine giriş linki gönderildi. Mailini aç ve linke tıkla.</div>`};
+ $('#lgGo').onclick=go;$('#lgMail').onkeydown=e=>{if(e.key==='Enter')go()};setTimeout(()=>$('#lgMail')&&$('#lgMail').focus(),200);
+}
+function renderAcct(){const el=$('#acct');if(!el)return;const e=SESSION&&SESSION.user&&SESSION.user.email;
+ el.innerHTML=e?`<h2>Hesabım</h2><p style="font-size:14px">✅ <b>${esc(e)}</b> ile giriş yaptın.</p><button class="btn g sm" id="lgOut" style="margin-top:10px">Çıkış yap</button>`
+  :`<h2>Hesabım</h2><p style="font-size:14px;color:var(--muted)">Giriş yapmadın. Borkal şu an yalnızca ODTÜ KKK topluluğuna açık.</p><button class="btn p sm" id="lgIn" style="margin-top:10px">ODTÜ e-postanla giriş yap</button>`;
+ if($('#lgOut'))$('#lgOut').onclick=async()=>{await AUTH.auth.signOut();SESSION=null;REMOTE=[];renderAcct();renderBoard();netNote();toast('Çıkış yapıldı')};
+ if($('#lgIn'))$('#lgIn').onclick=()=>login()}
 function waNum(p){let d=String(p||'').replace(/\D/g,'');if(!d)return'';if(d.startsWith('00'))d=d.slice(2);if(d.startsWith('0'))d='90'+d.slice(1);if(d.length===10&&d.startsWith('5'))d='90'+d;return d.length>=11?d:''}
 const DAYS=['Pazar','Pazartesi','Salı','Çarşamba','Perşembe','Cuma','Cumartesi'];
 function dayName(ds){const t=new Date();t.setHours(0,0,0,0);const d=new Date(ds+'T00:00');const diff=Math.round((d-t)/864e5);return diff===0?'Bugün':diff===1?'Yarın':`${d.getDate()}.${pad(d.getMonth()+1)} ${DAYS[d.getDay()]}`}
@@ -503,6 +531,7 @@ $('#create').onclick=async()=>{
  if(!F.f||!F.t||!(F.k>0))return toast('Alınış ve varış noktasını seç');
  const n=$('#name').value.trim(),ph=$('#phone').value.trim(),car=$('#car').value.trim();
  if(!$('#cKvkk').checked)return toast('Aydınlatma metnini onaylaman gerekiyor');
+ if(!(await tok()))return login('İlan vermek için ODTÜ e-postanla giriş yapman gerekiyor. Form bilgilerin kaybolmaz.');
  if(F.role==='offer'){if(!$('#cDrv').checked)return toast('“Zaten gidiyorum, kâr amacım yok” kutusunu onayla');if(!n||!car)return toast('Sürücü ilanı için adını ve araç/plakanı yaz');if(!waNum(ph))return toast('Yolcuların sana ulaşması için WhatsApp numaran gerekli')}
  if(F.m==='plan'){const d=$('#date').value,s=$('#ts').value,e=$('#te').value;
   if(!d||!s||!e)return toast('Gün ve saat aralığını seç');if(e<=s)return toast('“En geç” saati “en erken”den sonra olmalı');
@@ -514,7 +543,7 @@ $('#create').onclick=async()=>{
  if(r.m==='now'){delete r.d;delete r.s;delete r.e}if(!r.nt)delete r.nt;if(!r.car)delete r.car;
  const btn=$('#create');btn.disabled=true;btn.textContent='Kaydediliyor…';
  try{await sb('requests',{method:'POST',headers:{Prefer:'return=minimal'},body:JSON.stringify({id:r.id,expires_at:expAt(r),data:payload(r),phone:r.ph||null,owner_token:r.tok})});r.srv=1;ONLINE=true;ev('create',r.id)}
- catch(e){toast('Sunucuya kaydedilemedi — talep yalnızca link ile paylaşılabilir')}
+ catch(e){toast(/new row|policy|403|401/i.test(e.message)?'Kaydedilemedi: en fazla 3 açık ilanın olabilir':'Sunucuya kaydedilemedi — ilan yalnızca link ile paylaşılabilir')}
  btn.disabled=false;btn.textContent='Talebi oluştur ve paylaş';
  MINE.unshift(r);saveAll();share(r,true);pull();
 };
@@ -568,6 +597,7 @@ function take(r){
    let dd=store.get('driver',{});if($('#tkName')){dd={...dd,n:$('#tkName').value.trim(),car:$('#tkCar').value.trim()};if(!dd.n||!dd.car){toast('Adını ve araç/plakanı yaz');return}store.set('driver',dd);loadDriver()}
    m=`Merhaba${r.n?' '+r.n:''}, Borkal'daki ${short(r.f.l)} → ${short(r.t.l)} (${whenTxt(r)}) talebini gördüm. Ben de o yöne gidiyorum; kişi başı ${pp>0?fmt(pp):'ücretsiz'} masraf payıyla alabilirim.${dd.n?` Ben ${dd.n}.`:''}${dd.car?` Araç: ${dd.car}.`:''}`}
   if(r.ph){window.open(`https://wa.me/${r.ph}?text=${encodeURIComponent(m)}`,'_blank','noopener');return}
+  if(!SESSION){login('İletişime geçmek için ODTÜ e-postanla giriş yapman gerekiyor.');return}
   const w=window.open('about:blank','_blank');g.disabled=true;const lbl=g.textContent;g.textContent='Bağlanıyor…';
   rpc('get_contact',{p_id:r.id}).then(ph=>{g.disabled=false;g.textContent=lbl;
    if(!ph){if(w)w.close();toast('Bu ilan artık açık değil ya da numara eklenmemiş');pull();return}
@@ -646,6 +676,7 @@ $('#hBoard').onclick=()=>go('pano');
 /* ---------- incoming link ---------- */
 async function readHash(){const t=location.hash.match(/#t=([a-z0-9]{6,12})/);
  if(t){history.replaceState(null,'',location.pathname);ev('open_link',t[1]);
+  if(!(await tok())){store.set('pending',t[1]);go('pano');login('Bu ilanı görmek için ODTÜ e-postanla giriş yap. Giriş yapınca ilan otomatik açılacak.');return}
   try{const rows=await sb(`requests?select=id,data,status,expires_at&id=eq.${t[1]}`);ONLINE=true;
    if(!rows.length){toast('Bu talep bulunamadı (süresi dolmuş olabilir)');go('pano');return}
    const x=rows[0];const r=normReq({...x.data,id:x.id});if(!r)throw 0;r.srv=1;r.remote=1;r.sg=+r.sg||r.o;
@@ -670,7 +701,12 @@ if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceW
 
 SEEN=SEEN.filter(r=>!expired(r)||Date.now()-r.c<7*864e5);
 if(store.get('consent',0)===1)$('#cKvkk').checked=true;$('#cKvkk').onchange=e=>store.set('consent',e.target.checked?1:0);
-syncForm();renderBoard();renderMine();readHash();fuelInfo();loadFuel();pull();
+syncForm();renderBoard();renderMine();fuelInfo();loadFuel();renderAcct();
+(async()=>{await tok();renderAcct();
+ if(AUTH)AUTH.auth.onAuthStateChange((ev2,ses)=>{const was=!!SESSION;SESSION=ses;renderAcct();if(ses&&!was){closeSheet();toast('Giriş yapıldı: '+ses.user.email);pull()}if(!ses){REMOTE=[];renderBoard();netNote()}});
+ const pend=store.get('pending',null);
+ if(SESSION&&pend){store.set('pending',null);location.hash='#t='+pend}else readHash();
+ pull()})();
 setInterval(()=>{if(document.visibilityState==='visible')pull()},20000);
 setInterval(()=>{if(document.visibilityState==='visible')loadFuel()},60000);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')loadFuel()});
