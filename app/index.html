@@ -212,6 +212,7 @@ a.link{color:var(--teal2);font-weight:700}
   <label class="cons" id="cDrvWrap" style="display:none"><input type="checkbox" id="cDrv"><span>Bu yolculuğu <b>yolcu olmasa da zaten yapıyorum</b>. İstediğim ücret yalnızca benzin ve yıpranma masrafının paylaşımıdır; kâr amacı gütmüyorum.</span></label>
   <label class="cons"><input type="checkbox" id="cKvkk"><span><a class="lnk" data-terms>Aydınlatma metnini ve kullanım kurallarını</a> okudum, kabul ediyorum.</span></label>
   <button class="btn p" id="create">Talebi oluştur ve paylaş</button>
+  <div id="cErr" class="warn" style="display:none;margin-top:10px"></div>
 </section>
 
 <!-- PANO -->
@@ -285,6 +286,7 @@ const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=n=>Math.round(n).toLocaleString('tr-TR')+' TL';
 const store={get(k,d){try{const v=localStorage.getItem('borkal-'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('borkal-'+k,JSON.stringify(v))}catch(e){}}};
+function cErr(m){const e=$('#cErr');if(!e)return;e.style.display=m?'block':'none';e.innerHTML=m||''}
 function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),2600)}
 const pad=n=>String(n).padStart(2,'0');
 
@@ -342,7 +344,7 @@ function syncForm(){
  $$('#mode button').forEach(b=>b.classList.toggle('on',b.dataset.m===F.m));$('#planBox').style.display=F.m==='plan'?'block':'none';
  $('#pVal').textContent=F.p;$$('#bag button').forEach(b=>b.classList.toggle('on',+b.dataset.b===F.b));
  $$('[data-q]').forEach(b=>b.classList.toggle('on',b.dataset.q===F.q));$('#wPref').classList.toggle('on',F.w);
- const ok=F.f&&F.t&&F.k>0;$('#create').disabled=!ok;
+ const ok=F.f&&F.t&&F.k>0;$('#create').style.opacity=ok?1:.6;
  $('#dist').textContent=!F.f||!F.t?'':F.k===0?'Alınış ve varış noktası aynı.':F.src==='calc'?`~${F.k} km · yol mesafesi hesaplanıyor…`:F.src==='road'?`🛣️ ${F.k} km yol${F.min?` · ~${F.min} dk`:''}`:`~${F.k} km (tahmini — yol bilgisine ulaşılamadı)`;
  if(!ok){$('#offer').textContent='—';$('#kmLbl').textContent=F.role==='offer'?'Koltuk başı masraf payı':'Kişi başı masraf payı';$('#oHint').textContent=!F.t?'Varış noktasını seç, masraf payını hesaplayalım.':!F.f?'Alınış noktasını seç.':'Farklı bir varış noktası seç.';$('#bd').innerHTML='';$('#oMinus').disabled=$('#oPlus').disabled=true;return}
  const c=calc(F.k,F.p);if(F.offer==null||F.offer>c.sug)F.offer=c.sug;
@@ -527,24 +529,24 @@ const SAMPLES=[
 SAMPLES.forEach(s=>{s.sg=calc(s.k,s.p).sug;s.o=s.sg});
 
 /* ---------- create ---------- */
-$('#create').onclick=async()=>{
- if(!F.f||!F.t||!(F.k>0))return toast('Alınış ve varış noktasını seç');
+$('#create').onclick=async()=>{const fail=m=>{toast(m);cErr('⚠️ '+esc(m))};cErr('');
+ if(!F.f||!F.t)return fail(!F.t?'Önce “Nereye” kısmından gideceğin yeri seç':'Alınış noktasını seç');if(!(F.k>0))return fail(F.k===0?'Alınış ve varış noktası aynı olamaz':'Mesafe hesaplanıyor, birkaç saniye sonra tekrar bas');
  const n=$('#name').value.trim(),ph=$('#phone').value.trim(),car=$('#car').value.trim();
- if(!$('#cKvkk').checked)return toast('Aydınlatma metnini onaylaman gerekiyor');
+ if(!$('#cKvkk').checked)return fail('Aydınlatma metnini onaylaman gerekiyor');
  if(!(await tok()))return login('İlan vermek için ODTÜ e-postanla giriş yapman gerekiyor. Form bilgilerin kaybolmaz.');
- if(F.role==='offer'){if(!$('#cDrv').checked)return toast('“Zaten gidiyorum, kâr amacım yok” kutusunu onayla');if(!n||!car)return toast('Sürücü ilanı için adını ve araç/plakanı yaz');if(!waNum(ph))return toast('Yolcuların sana ulaşması için WhatsApp numaran gerekli')}
+ if(F.role==='offer'){if(!$('#cDrv').checked)return fail('“Zaten gidiyorum, kâr amacım yok” kutusunu onayla');if(!n||!car)return fail('Sürücü ilanı için adını ve araç/plakanı yaz');if(!waNum(ph))return fail('Yolcuların sana ulaşması için WhatsApp numaran gerekli')}
  if(F.m==='plan'){const d=$('#date').value,s=$('#ts').value,e=$('#te').value;
-  if(!d||!s||!e)return toast('Gün ve saat aralığını seç');if(e<=s)return toast('“En geç” saati “en erken”den sonra olmalı');
-  if(new Date(`${d}T${e}`).getTime()<Date.now())return toast('Bu saat aralığı geçmiş')}
- if(ph&&!waNum(ph))return toast('WhatsApp numarasını kontrol et (ör. 0533 123 45 67)');
+  if(!d||!s||!e)return fail('Gün ve saat aralığını seç');if(e<=s)return fail('“En geç” saati “en erken”den sonra olmalı');
+  if(new Date(`${d}T${e}`).getTime()<Date.now())return fail('Bu saat aralığı geçmiş')}
+ if(ph&&!waNum(ph))return fail('WhatsApp numarasını kontrol et (ör. 0533 123 45 67)');
  store.set('me',{n,ph});if(car){const dd=store.get('driver',{});store.set('driver',{...dd,n:dd.n||n,car})}
  const c=calc(F.k,F.p);if(F.offer>c.sug)F.offer=c.sug;
  const r={id:rid(),tok:rtok(),kind:F.role,v:2,car:F.role==='offer'?car:undefined,f:F.f,t:F.t,nt:$('#note').value.trim().slice(0,60),m:F.m,d:$('#date').value,s:$('#ts').value,e:$('#te').value,p:F.p,b:F.b,q:F.q,w:F.w,n,ph:waNum(ph),k:F.k,sg:c.sug,o:F.offer,c:Date.now(),mine:1,st:'open'};
  if(r.m==='now'){delete r.d;delete r.s;delete r.e}if(!r.nt)delete r.nt;if(!r.car)delete r.car;
  const btn=$('#create');btn.disabled=true;btn.textContent='Kaydediliyor…';
  try{await sb('requests',{method:'POST',headers:{Prefer:'return=minimal'},body:JSON.stringify({id:r.id,expires_at:expAt(r),data:payload(r),phone:r.ph||null,owner_token:r.tok})});r.srv=1;ONLINE=true;ev('create',r.id)}
- catch(e){toast(/new row|policy|403|401/i.test(e.message)?'Kaydedilemedi: en fazla 3 açık ilanın olabilir':'Sunucuya kaydedilemedi — ilan yalnızca link ile paylaşılabilir')}
- btn.disabled=false;btn.textContent='Talebi oluştur ve paylaş';
+ catch(e){const em=String(e.message);const msg=/row-level|policy/i.test(em)?'Kaydedilemedi: aynı anda en fazla 3 açık ilanın olabilir ya da girişin ODTÜ hesabı değil.':/401|JWT|jwt/i.test(em)?'Oturumun sona ermiş; Ayarlar’dan tekrar giriş yap.':'Sunucuya kaydedilemedi: '+em.slice(0,140);btn.disabled=false;btn.textContent=F.role==='offer'?'İlanı oluştur ve paylaş':'Talebi oluştur ve paylaş';return fail(msg)}
+ btn.disabled=false;btn.textContent=F.role==='offer'?'İlanı oluştur ve paylaş':'Talebi oluştur ve paylaş';
  MINE.unshift(r);saveAll();share(r,true);pull();
 };
 
