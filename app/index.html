@@ -9,6 +9,8 @@
 <meta property="og:title" content="Borkal — Yol Panosu">
 <meta property="og:description" content="ODTÜ KKK'dan nereye gidiyorsun? Talebini oluştur, önerilen fiyatı gör, WhatsApp'ta paylaş.">
 <meta property="og:image" content="https://borakalkan00.github.io/borkal/og.png">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -108,6 +110,27 @@ pre.msg{white-space:pre-wrap;font:14px/1.5 system-ui,sans-serif;background:#e7fb
 .toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
 .stat{font-size:12px;font-weight:800;padding:3px 9px;border-radius:99px}
 .st-open{background:var(--tealSoft);color:var(--teal2)}.st-match{background:var(--violetSoft);color:#6d28d9}.st-old{background:#eef2f7;color:var(--muted)}.st-cancel{background:var(--redSoft);color:#b91c1c}
+.locs{position:relative}
+.loc{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:12px;border:1.5px solid var(--line);border-radius:14px;background:#fff;min-height:60px}
+.loc+.loc{margin-top:8px}
+.loc .ld{width:14px;height:14px;border-radius:50%;flex:none;border:3px solid var(--navy)}
+.loc .ld.to{border-color:var(--violet);border-radius:3px}
+.loc small{display:block;font-size:12px;font-weight:700;color:var(--muted)}
+.loc span.v{display:block;font-weight:700;font-size:15px;line-height:1.3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.loc span.v.ph{color:#94a3b8;font-weight:600}
+.loc .ar{margin-left:auto;color:#94a3b8;font-size:20px;flex:none}
+.locs .swap{position:absolute;right:46px;top:50%;transform:translateY(-50%);width:36px;height:36px;border-radius:50%;background:#fff;border:1.5px solid var(--line);font-size:15px;z-index:2}
+.dist{font-size:13px;color:var(--muted);margin-top:8px;min-height:20px}
+.pk{display:grid;gap:8px}
+.pk .srch{display:grid;grid-template-columns:1fr auto;gap:8px}
+.pk .res{display:grid;gap:6px;max-height:34vh;overflow:auto}
+.pk .res button{text-align:left;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:#fff;font-size:14.5px;min-height:48px}
+.pk .res button small{display:block;color:var(--muted);font-size:12px}
+.pmap{position:relative;height:55vh;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+.pmap .lmap{position:absolute;inset:0}
+.pin{position:absolute;left:50%;top:50%;width:34px;height:44px;margin:-44px 0 0 -17px;z-index:500;pointer-events:none}
+.mini{height:200px;border-radius:12px;overflow:hidden;border:1px solid var(--line);margin:4px 0 10px}
+.leaflet-container{font:inherit}
 .install{display:none}
 .install.on{display:flex}
 a.link{color:var(--teal2);font-weight:700}
@@ -129,11 +152,13 @@ a.link{color:var(--teal2);font-weight:700}
   <h1>Nereye gidiyorsun?</h1>
   <p class="sub">Talebini oluştur, önerilen fiyatı gör, istersen artır. Sürücüler Yol Panosu'nda ve WhatsApp gruplarında görsün.</p>
   <div class="card">
-    <div class="route">
-      <div><label class="l" for="from">Nereden</label><select id="from"></select></div>
+    <div class="locs">
+      <button class="loc" id="fBtn"><span class="ld"></span><span style="min-width:0;flex:1"><small>Nereden (alınış noktası)</small><span class="v" id="fVal">Konum seç</span></span><span class="ar">›</span></button>
       <button class="swap" id="swap" aria-label="Yer değiştir">⇅</button>
-      <div><label class="l" for="to">Nereye</label><select id="to"></select></div>
+      <button class="loc" id="tBtn"><span class="ld to"></span><span style="min-width:0;flex:1"><small>Nereye</small><span class="v ph" id="tVal">Nereye gidiyorsun?</span></span><span class="ar">›</span></button>
     </div>
+    <div class="dist" id="dist"></div>
+    <div class="field" style="margin:10px 0 0"><label class="l" for="note">Buluşma notu (isteğe bağlı)</label><input type="text" id="note" maxlength="60" placeholder="ör. yurtların önü, market yanı"></div>
     <div class="field" style="margin:14px 0 0">
       <label class="l">Ne zaman?</label>
       <div class="seg" id="mode"><button data-m="now" class="on">Şimdi</button><button data-m="plan">Planlı (saat aralığı)</button></div>
@@ -172,7 +197,7 @@ a.link{color:var(--teal2);font-weight:700}
       <div><label class="l" for="name">Adın</label><input type="text" id="name" placeholder="ör. Bora" maxlength="24" autocomplete="given-name"></div>
       <div><label class="l" for="phone">WhatsApp numaran</label><input type="tel" id="phone" placeholder="05xx xxx xx xx" maxlength="18" autocomplete="tel"></div>
     </div>
-    <p style="font-size:12.5px;color:var(--muted);margin-top:8px">Numaran, sürücünün sana WhatsApp'tan yazabilmesi için paylaşım linkinin içine eklenir. Linki paylaştığın gruptaki herkes görebilir.</p>
+    <p style="font-size:12.5px;color:var(--muted);margin-top:8px">Numaran ve seçtiğin alınış noktası paylaşım linkinin içine eklenir; linki gördüğü gruptaki herkes görebilir. Evinin tam yerini paylaşmak istemiyorsan yakındaki bir buluşma noktası seç.</p>
   </div>
 
   <button class="btn p" id="create">Talebi oluştur ve paylaş</button>
@@ -250,6 +275,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const fmt=n=>Math.round(n).toLocaleString('tr-TR')+' TL';
 const store={get(k,d){try{const v=localStorage.getItem('borkal-'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('borkal-'+k,JSON.stringify(v))}catch(e){}}};
 function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),2600)}
+const pad=n=>String(n).padStart(2,'0');
 
 /* ---------- places & distance ---------- */
 const PL={
@@ -257,48 +283,55 @@ const PL={
  gemikonagi:{n:'Gemikonağı',c:[35.138,32.836]}, lefke:{n:'Lefke',c:[35.111,32.850]}, lefkosa:{n:'Lefkoşa',c:[35.185,33.382]},
  girne:{n:'Girne',c:[35.336,33.319]}, ercan:{n:'Ercan Havalimanı',c:[35.155,33.502]}, magusa:{n:'Gazimağusa',c:[35.125,33.941]}
 };
-const FROM_ODTU={kalkanli:3,guzelyurt:8,gemikonagi:14,lefke:18,lefkosa:50,girne:50,ercan:68,magusa:100};
-function km(a,b){if(a===b)return 0;if(a==='odtu')return FROM_ODTU[b];if(b==='odtu')return FROM_ODTU[a];
- const [la1,lo1]=PL[a].c,[la2,lo2]=PL[b].c,R=6371,r=x=>x*Math.PI/180;
- const h=Math.sin(r(la2-la1)/2)**2+Math.cos(r(la1))*Math.cos(r(la2))*Math.sin(r(lo2-lo1)/2)**2;
- return Math.max(3,Math.round(2*R*Math.asin(Math.sqrt(h))*1.4))}
+const P=k=>({a:PL[k].c[0],o:PL[k].c[1],l:PL[k].n});
+const r5=x=>Math.round(x*1e5)/1e5;
+function hav(a,b){const R=6371,r=x=>x*Math.PI/180,h=Math.sin(r(b.a-a.a)/2)**2+Math.cos(r(a.a))*Math.cos(r(b.a))*Math.sin(r(b.o-a.o)/2)**2;return 2*R*Math.asin(Math.sqrt(h))}
+const estKm=(a,b)=>Math.max(1,Math.round(hav(a,b)*1.35));
+const RC={};
+async function roadKm(a,b){const key=[a.a,a.o,b.a,b.o].join(',');if(RC[key])return RC[key];
+ try{const ctl=new AbortController();const tm=setTimeout(()=>ctl.abort(),5000);
+  const r=await fetch(`https://router.project-osrm.org/route/v1/driving/${a.o},${a.a};${b.o},${b.a}?overview=false`,{signal:ctl.signal});clearTimeout(tm);
+  const j=await r.json();if(j.code!=='Ok'||!j.routes[0])throw 0;return RC[key]={k:Math.max(1,Math.round(j.routes[0].distance/1000)),src:'road',min:Math.round(j.routes[0].duration/60)}}
+ catch(e){return {k:estKm(a,b),src:'est'}}}
+function area(p){let best=null,bd=1e9;for(const [k,v] of Object.entries(PL)){const d=hav(p,{a:v.c[0],o:v.c[1]});if(d<bd){bd=d;best=v.n}}return bd<7?best:'Diğer'}
+const near=p=>{const a=area(p);return a==='Diğer'?'Seçilen nokta':a+' yakını'};
+const short=l=>String(l||'').split(',').slice(0,2).join(',').trim()||'Seçilen nokta';
 
 /* ---------- pricing ---------- */
 const KDEF={fuel:60,cons:7,wear:2.5,labor:4,open:80,min:150,ret:50};
 let K={...KDEF,...store.get('k',{})};
-function calc(d){
- const fuel=d*K.cons/100*K.fuel*(1+K.ret/100),wear=d*K.wear,labor=d*K.labor;
- const raw=K.open+fuel+wear+labor,sug=Math.max(K.min,Math.ceil(raw/10)*10);
- return {fuel,wear,labor,open:K.open,raw,sug};
-}
+function calc(d){const fuel=d*K.cons/100*K.fuel*(1+K.ret/100),wear=d*K.wear,labor=d*K.labor;const raw=K.open+fuel+wear+labor;return {fuel,wear,labor,open:K.open,raw,sug:Math.max(K.min,Math.ceil(raw/10)*10)}}
 
 /* ---------- form state ---------- */
-const F={f:'odtu',t:'guzelyurt',m:'now',p:1,b:0,q:'any',w:false,offer:null};
-const opts=Object.entries(PL).map(([k,v])=>`<option value="${k}">${v.n}</option>`).join('');
-$('#from').innerHTML=opts;$('#to').innerHTML=opts;
-const pad=n=>String(n).padStart(2,'0');
+const F={f:P('odtu'),t:null,k:null,src:null,min:null,m:'now',p:1,b:0,q:'any',w:false,offer:null};
 function initTimes(){const d=new Date();d.setMinutes(Math.ceil(d.getMinutes()/15)*15+30,0,0);const e=new Date(d.getTime()+3600e3);
  $('#date').value=`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;$('#date').min=$('#date').value;$('#ts').value=`${pad(d.getHours())}:${pad(d.getMinutes())}`;$('#te').value=`${pad(e.getHours())}:${pad(e.getMinutes())}`}
 initTimes();
 const me=store.get('me',{});$('#name').value=me.n||'';$('#phone').value=me.ph||'';
+let distReq=0;
+async function updateDist(){F.offer=null;F.k=null;
+ if(!F.f||!F.t){syncForm();return}
+ if(hav(F.f,F.t)<0.3){F.k=0;syncForm();return}
+ F.k=estKm(F.f,F.t);F.src='calc';syncForm();
+ const id=++distReq,r=await roadKm(F.f,F.t);if(id!==distReq)return;F.k=r.k;F.src=r.src;F.min=r.min||null;F.offer=null;syncForm()}
 function syncForm(){
- $('#from').value=F.f;$('#to').value=F.t;
+ $('#fVal').textContent=F.f?short(F.f.l):'Konum seç';$('#fVal').classList.toggle('ph',!F.f);
+ $('#tVal').textContent=F.t?short(F.t.l):'Nereye gidiyorsun?';$('#tVal').classList.toggle('ph',!F.t);
  $$('#mode button').forEach(b=>b.classList.toggle('on',b.dataset.m===F.m));$('#planBox').style.display=F.m==='plan'?'block':'none';
  $('#pVal').textContent=F.p;$$('#bag button').forEach(b=>b.classList.toggle('on',+b.dataset.b===F.b));
  $$('[data-q]').forEach(b=>b.classList.toggle('on',b.dataset.q===F.q));$('#wPref').classList.toggle('on',F.w);
- const d=km(F.f,F.t);
- if(F.f===F.t){$('#offer').textContent='—';$('#kmLbl').textContent='Başlangıç ve varış aynı';$('#oHint').textContent='Farklı bir varış noktası seç.';$('#bd').innerHTML='';$('#create').disabled=true;return}
- $('#create').disabled=false;
- const c=calc(d);if(F.offer==null||F.offer<c.sug)F.offer=c.sug;
- $('#kmLbl').textContent=`Önerilen ücret · ${PL[F.f].n} → ${PL[F.t].n} · ~${d} km`;
+ const ok=F.f&&F.t&&F.k>0;$('#create').disabled=!ok;
+ $('#dist').textContent=!F.f||!F.t?'':F.k===0?'Alınış ve varış noktası aynı.':F.src==='calc'?`~${F.k} km · yol mesafesi hesaplanıyor…`:F.src==='road'?`🛣️ ${F.k} km yol${F.min?` · ~${F.min} dk`:''}`:`~${F.k} km (tahmini — yol bilgisine ulaşılamadı)`;
+ if(!ok){$('#offer').textContent='—';$('#kmLbl').textContent='Önerilen ücret';$('#oHint').textContent=!F.t?'Varış noktasını seç, önerilen ücreti hesaplayalım.':!F.f?'Alınış noktasını seç.':'Farklı bir varış noktası seç.';$('#bd').innerHTML='';$('#oMinus').disabled=$('#oPlus').disabled=true;return}
+ $('#oPlus').disabled=false;
+ const c=calc(F.k);if(F.offer==null||F.offer<c.sug)F.offer=c.sug;
+ $('#kmLbl').textContent=`Önerilen ücret · ~${F.k} km`;
  $('#offer').textContent=fmt(F.offer);$('#oMinus').disabled=F.offer<=c.sug;
  const extra=F.offer-c.sug;
  $('#oHint').innerHTML=(extra>0?`Önerilenin <b>+${fmt(extra)}</b> üstü — sürücü daha hızlı kabul eder. `:`En düşük ücret ${fmt(c.sug)}. Artırırsan sürücü daha hızlı bulunur. `)+(F.p>1?`Kişi başı ~${fmt(F.offer/F.p)}.`:'');
  $('#bd').innerHTML=[['Açılış',c.open],[`Yakıt (${K.cons} L/100 km × ${K.fuel} TL, %${K.ret} dönüş payı)`,c.fuel],[`Yıpranma (${K.wear} TL/km)`,c.wear],[`Sürücü emeği (${K.labor} TL/km)`,c.labor]].map(([a,b])=>`<div class="bdl"><span>${a}</span><span>${fmt(b)}</span></div>`).join('')+`<div class="bdl"><span>Toplam (10 TL'ye yuvarlı, en az ${fmt(K.min)})</span><b>${fmt(c.sug)}</b></div>`;
 }
-$('#from').onchange=e=>{F.f=e.target.value;F.offer=null;syncForm()};
-$('#to').onchange=e=>{F.t=e.target.value;F.offer=null;syncForm()};
-$('#swap').onclick=()=>{[F.f,F.t]=[F.t,F.f];F.offer=null;syncForm()};
+$('#swap').onclick=()=>{[F.f,F.t]=[F.t,F.f];updateDist()};
 $$('#mode button').forEach(b=>b.onclick=()=>{F.m=b.dataset.m;syncForm()});
 $$('#bag button').forEach(b=>b.onclick=()=>{F.b=+b.dataset.b;syncForm()});
 $('#pMinus').onclick=()=>{F.p=Math.max(1,F.p-1);syncForm()};$('#pPlus').onclick=()=>{F.p=Math.min(6,F.p+1);syncForm()};
@@ -306,63 +339,117 @@ $$('[data-q]').forEach(b=>b.onclick=()=>{F.q=F.q===b.dataset.q?'any':b.dataset.q
 $('#wPref').onclick=()=>{F.w=!F.w;syncForm()};
 $('#oPlus').onclick=()=>{F.offer+=25;syncForm()};$('#oMinus').onclick=()=>{F.offer-=25;syncForm()};
 
+/* ---------- sheet ---------- */
+let sheetMap=null;
+function openSheet(h){if(sheetMap){sheetMap.remove();sheetMap=null}$('#sheetIn').innerHTML='<div class="grab"></div>'+h;$('#sheet').classList.add('on');document.body.style.overflow='hidden'}
+function closeSheet(){if(sheetMap){sheetMap.remove();sheetMap=null}$('#sheet').classList.remove('on');document.body.style.overflow=''}
+$('#sheet').onclick=e=>{if(e.target.id==='sheet')closeSheet()};
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet()});
+const hasL=()=>typeof L!=='undefined';
+const TILE='https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',ATTR='© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>';
+
+/* ---------- location picker ---------- */
+async function reverse(p){try{const r=await fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${p.a}&lon=${p.o}&zoom=17&accept-language=tr`);const j=await r.json();
+ const ad=j.address||{};const parts=[j.name||ad.road||ad.amenity||ad.building,ad.village||ad.town||ad.suburb||ad.city||ad.county].filter(Boolean);return parts.length?[...new Set(parts)].join(', '):(j.display_name?short(j.display_name):null)}catch(e){return null}}
+function pick(which){
+ const cur=F[which],title=which==='f'?'Nereden alınacaksın?':'Nereye gidiyorsun?';
+ openSheet(`<h2>${title}</h2><div class="pk">
+  ${which==='f'?'<button class="btn n" id="pkGps">📍 Konumumu kullan</button>':''}
+  <form class="srch" id="pkForm"><input type="text" id="pkQ" placeholder="Adres veya yer ara (ör. Lemar Güzelyurt)" autocomplete="off"><button class="btn g sm" style="width:auto;padding:0 16px">Ara</button></form>
+  <div class="res" id="pkRes"></div>
+  <button class="btn g" id="pkMap">🗺️ Haritada iğneyle seç</button>
+  <label class="l" style="margin:6px 0 0">Hızlı seçim</label>
+  <div class="chips">${Object.keys(PL).map(k=>`<button class="chip" data-pl="${k}">${PL[k].n}</button>`).join('')}</div>
+ </div>`);
+ const set=p=>{F[which]=p;closeSheet();updateDist()};
+ $$('[data-pl]').forEach(b=>b.onclick=()=>set(P(b.dataset.pl)));
+ if($('#pkGps'))$('#pkGps').onclick=()=>{
+  if(!navigator.geolocation)return toast('Bu cihaz konum vermiyor');
+  $('#pkGps').textContent='Konum alınıyor…';
+  navigator.geolocation.getCurrentPosition(async pos=>{const p={a:r5(pos.coords.latitude),o:r5(pos.coords.longitude)};
+    p.l=(await reverse(p))||near(p);mapPick(which,p,true)},
+   err=>{$('#pkGps').textContent='📍 Konumumu kullan';toast(err.code===1?'Konum izni verilmedi — haritadan seçebilirsin':'Konum alınamadı, tekrar dene')},{enableHighAccuracy:true,timeout:12000,maximumAge:60000})};
+ $('#pkForm').onsubmit=async e=>{e.preventDefault();const q=$('#pkQ').value.trim();if(q.length<3)return toast('En az 3 harf yaz');
+  $('#pkRes').innerHTML='<div class="note" style="margin:0">Aranıyor…</div>';
+  try{const r=await fetch(`https://nominatim.openstreetmap.org/search?format=jsonv2&limit=6&accept-language=tr&countrycodes=cy&q=${encodeURIComponent(q)}`);const j=await r.json();
+   $('#pkRes').innerHTML=j.length?j.map((x,i)=>`<button data-i="${i}">${esc(short(x.display_name))}<small>${esc(x.display_name.split(',').slice(2,4).join(','))}</small></button>`).join(''):'<div class="note" style="margin:0">Sonuç yok. Haritada iğneyle seçmeyi dene.</div>';
+   $$('#pkRes [data-i]').forEach(b=>b.onclick=()=>{const x=j[+b.dataset.i];mapPick(which,{a:r5(+x.lat),o:r5(+x.lon),l:short(x.display_name)},true)})}
+  catch(e){$('#pkRes').innerHTML='<div class="note" style="margin:0">Arama şu an çalışmıyor. Haritadan seç ya da hızlı seçimi kullan.</div>'}};
+ $('#pkMap').onclick=()=>mapPick(which,cur||F.f||P('odtu'),false);
+}
+function mapPick(which,p,known){
+ if(!hasL()){F[which]=p.l?p:{...p,l:'Seçilen nokta'};closeSheet();updateDist();return}
+ openSheet(`<h2>${which==='f'?'Alınış noktası':'Varış noktası'}</h2><p style="font-size:13.5px;color:var(--muted);margin:-4px 0 10px">Haritayı kaydırarak iğneyi tam noktaya getir.</p>
+ <div class="pmap"><div class="lmap" id="pm"></div><svg class="pin" viewBox="0 0 34 44"><path d="M17 43C17 43 32 27 32 16A15 15 0 0 0 2 16C2 27 17 43 17 43Z" fill="${which==='f'?'#0b1b33':'#8b5cf6'}" stroke="#fff" stroke-width="2.5"/><circle cx="17" cy="16" r="5.5" fill="#fff"/></svg></div>
+ <div class="dist" id="pmLbl" style="font-weight:700;color:var(--ink)">${esc(known&&p.l?p.l:'')}</div>
+ <button class="btn p" id="pmOk" style="margin-top:6px">Bu noktayı seç</button>`);
+ sheetMap=L.map('pm',{zoomControl:true,attributionControl:true}).setView([p.a,p.o],known?17:13);
+ L.tileLayer(TILE,{maxZoom:19,attribution:ATTR}).addTo(sheetMap);
+ setTimeout(()=>sheetMap&&sheetMap.invalidateSize(),60);
+ let moved=false,lbl=known?p.l:null,rt=0;
+ sheetMap.on('movestart',()=>{moved=true;$('#pmLbl').textContent='…'});
+ sheetMap.on('moveend',()=>{clearTimeout(rt);rt=setTimeout(async()=>{if(!sheetMap)return;const c=sheetMap.getCenter();const l=await reverse({a:c.lat,o:c.lng});lbl=l;if($('#pmLbl'))$('#pmLbl').textContent=l||near({a:c.lat,o:c.lng})},700)});
+ $('#pmOk').onclick=async()=>{const c=sheetMap.getCenter();const q={a:r5(c.lat),o:r5(c.lng)};
+  q.l=(moved?(lbl||await reverse(q)):(p.l||await reverse(q)))||near(q);F[which]=q;closeSheet();updateDist()};
+}
+$('#fBtn').onclick=()=>pick('f');$('#tBtn').onclick=()=>pick('t');
+
 /* ---------- request helpers ---------- */
 const enc=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
 const dec=s=>JSON.parse(decodeURIComponent(escape(atob(s.replace(/-/g,'+').replace(/_/g,'/')))));
 const base=()=>location.origin+location.pathname;
-const link=r=>`${base()}#r=${enc({...r,mine:undefined,st:undefined})}`;
+const link=r=>{const {mine,st,...x}=r;return `${base()}#r=${enc(x)}`};
 function waNum(p){let d=String(p||'').replace(/\D/g,'');if(!d)return'';if(d.startsWith('00'))d=d.slice(2);if(d.startsWith('0'))d='90'+d.slice(1);if(d.length===10&&d.startsWith('5'))d='90'+d;return d.length>=11?d:''}
 const DAYS=['Pazar','Pazartesi','Salı','Çarşamba','Perşembe','Cuma','Cumartesi'];
-function dayName(ds){const t=new Date();t.setHours(0,0,0,0);const d=new Date(ds+'T00:00');const diff=Math.round((d-t)/864e5);
- return diff===0?'Bugün':diff===1?'Yarın':`${d.getDate()}.${pad(d.getMonth()+1)} ${DAYS[d.getDay()]}`}
+function dayName(ds){const t=new Date();t.setHours(0,0,0,0);const d=new Date(ds+'T00:00');const diff=Math.round((d-t)/864e5);return diff===0?'Bugün':diff===1?'Yarın':`${d.getDate()}.${pad(d.getMonth()+1)} ${DAYS[d.getDay()]}`}
 function whenTxt(r){if(r.m==='now')return 'Şimdi · '+new Date(r.c).toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'})+' itibarıyla';return `${dayName(r.d)} ${r.s}–${r.e} arası çıkış`}
-function expired(r){const now=Date.now();if(r.m==='now')return now-r.c>3*3600e3;return now>new Date(`${r.d}T${r.e}`).getTime()+30*60e3}
+function expired(r){const n=Date.now();if(r.m==='now')return n-r.c>3*3600e3;return n>new Date(`${r.d}T${r.e}`).getTime()+30*60e3}
 function prefTxt(r){return [r.p>1?`${r.p} kişi`:'1 kişi',r.b?'🧳 bagaj var':null,r.q==='quiet'?'🤫 sessiz yolculuk':r.q==='chat'?'💬 sohbet olabilir':null,r.w?'👩 kadın sürücü tercihi':null].filter(Boolean)}
+const gmap=r=>`https://www.google.com/maps/dir/?api=1&origin=${r.f.a},${r.f.o}&destination=${r.t.a},${r.t.o}&travelmode=driving`;
 function message(r){
  return `🚗 *Borkal yolculuk talebi*
-📍 ${PL[r.f].n} → ${PL[r.t].n} (~${r.k} km)
+📍 Nereden: ${short(r.f.l)}${r.nt?` (${r.nt})`:''}
+🏁 Nereye: ${short(r.t.l)} (~${r.k} km)
 🕐 ${whenTxt(r)}
 👥 ${prefTxt(r).join(' · ')}
 💰 *${fmt(r.o)}*${r.o>r.sg?` (önerilen ${fmt(r.sg)})`:''}
 ${r.n?`🙋 ${r.n}\n`:''}
-Almak için 👉 ${link(r)}`}
+Haritada gör ve al 👉 ${link(r)}`}
 async function copy(t){try{await navigator.clipboard.writeText(t);return true}catch(e){const a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity=0;document.body.appendChild(a);a.select();let ok=false;try{ok=document.execCommand('copy')}catch(_){}a.remove();return ok}}
+function normLoc(x){if(typeof x==='string'&&PL[x])return P(x);if(x&&isFinite(x.a)&&isFinite(x.o)&&Math.abs(x.a)<=90&&Math.abs(x.o)<=180)return {a:+x.a,o:+x.o,l:String(x.l||'Seçilen nokta').slice(0,80)};return null}
+function normReq(r){r.f=normLoc(r.f);r.t=normLoc(r.t);if(!r.f||!r.t)return null;r.k=+r.k||estKm(r.f,r.t);return r}
 
 /* ---------- data ---------- */
-let MINE=store.get('mine',[]),SEEN=store.get('seen',[]);
+let MINE=store.get('mine',[]).map(normReq).filter(Boolean),SEEN=store.get('seen',[]).map(normReq).filter(Boolean);
 const saveAll=()=>{store.set('mine',MINE);store.set('seen',SEEN);renderBoard();renderMine()};
-const now=Date.now(),H=3600e3,today=new Date(),ds=`${today.getFullYear()}-${pad(today.getMonth()+1)}-${pad(today.getDate())}`;
-const tom=new Date(Date.now()+864e5),ds2=`${tom.getFullYear()}-${pad(tom.getMonth()+1)}-${pad(tom.getDate())}`;
+const now=Date.now(),tom=new Date(Date.now()+864e5),ds2=`${tom.getFullYear()}-${pad(tom.getMonth()+1)}-${pad(tom.getDate())}`;
 const SAMPLES=[
- {id:'s1',sample:1,f:'odtu',t:'ercan',m:'plan',d:ds2,s:'06:00',e:'07:00',p:2,b:1,q:'any',w:false,n:'Deniz (örnek)',k:68,sg:0,o:0,c:now},
- {id:'s2',sample:1,f:'odtu',t:'guzelyurt',m:'now',p:1,b:0,q:'quiet',w:true,n:'Selin (örnek)',k:8,sg:0,o:0,c:now-20*60e3},
- {id:'s3',sample:1,f:'kalkanli',t:'lefkosa',m:'plan',d:ds2,s:'17:00',e:'18:30',p:3,b:0,q:'chat',w:false,n:'Kerem (örnek)',k:0,sg:0,o:0,c:now}
+ {id:'s1',sample:1,f:P('odtu'),t:P('ercan'),m:'plan',d:ds2,s:'06:00',e:'07:00',p:2,b:1,q:'any',w:false,n:'Deniz (örnek)',nt:'yurtların önü',k:68,c:now},
+ {id:'s2',sample:1,f:P('odtu'),t:P('guzelyurt'),m:'now',p:1,b:0,q:'quiet',w:true,n:'Selin (örnek)',k:8,c:now-20*60e3},
+ {id:'s3',sample:1,f:P('kalkanli'),t:P('lefkosa'),m:'plan',d:ds2,s:'17:00',e:'18:30',p:3,b:0,q:'chat',w:false,n:'Kerem (örnek)',k:48,c:now}
 ];
-SAMPLES.forEach(s=>{if(!s.k)s.k=km(s.f,s.t);s.sg=calc(s.k).sug;s.o=s.sg+(s.id==='s2'?50:s.id==='s3'?100:0)});
+SAMPLES.forEach(s=>{s.sg=calc(s.k).sug;s.o=s.sg+(s.id==='s2'?50:s.id==='s3'?100:0)});
 
 /* ---------- create ---------- */
 $('#create').onclick=()=>{
+ if(!F.f||!F.t||!(F.k>0))return toast('Alınış ve varış noktasını seç');
  const n=$('#name').value.trim(),ph=$('#phone').value.trim();
  if(F.m==='plan'){const d=$('#date').value,s=$('#ts').value,e=$('#te').value;
   if(!d||!s||!e)return toast('Gün ve saat aralığını seç');if(e<=s)return toast('“En geç” saati “en erken”den sonra olmalı');
   if(new Date(`${d}T${e}`).getTime()<Date.now())return toast('Bu saat aralığı geçmiş')}
  if(ph&&!waNum(ph))return toast('WhatsApp numarasını kontrol et (ör. 0533 123 45 67)');
  store.set('me',{n,ph});
- const d=km(F.f,F.t),c=calc(d);
- const r={id:Math.random().toString(36).slice(2,9),f:F.f,t:F.t,m:F.m,d:$('#date').value,s:$('#ts').value,e:$('#te').value,p:F.p,b:F.b,q:F.q,w:F.w,n,ph:waNum(ph),k:d,sg:c.sug,o:F.offer,c:Date.now(),mine:1,st:'open'};
- if(r.m==='now'){delete r.d;delete r.s;delete r.e}
+ const c=calc(F.k);
+ const r={id:Math.random().toString(36).slice(2,9),f:F.f,t:F.t,nt:$('#note').value.trim().slice(0,60),m:F.m,d:$('#date').value,s:$('#ts').value,e:$('#te').value,p:F.p,b:F.b,q:F.q,w:F.w,n,ph:waNum(ph),k:F.k,sg:c.sug,o:F.offer,c:Date.now(),mine:1,st:'open'};
+ if(r.m==='now'){delete r.d;delete r.s;delete r.e}if(!r.nt)delete r.nt;
  MINE.unshift(r);saveAll();share(r,true);
 };
 
 /* ---------- share sheet ---------- */
-function openSheet(h){$('#sheetIn').innerHTML='<div class="grab"></div>'+h;$('#sheet').classList.add('on');document.body.style.overflow='hidden'}
-function closeSheet(){$('#sheet').classList.remove('on');document.body.style.overflow=''}
-$('#sheet').onclick=e=>{if(e.target.id==='sheet')closeSheet()};
-document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet()});
 function share(r,fresh){
  const m=message(r);
  openSheet(`<h2>${fresh?'✅ Talebin oluşturuldu':'Talebi paylaş'}</h2>
- <p style="font-size:14px;color:var(--muted)">Bu mesajı kampüs WhatsApp gruplarına at. Linke tıklayan sürücü talebini görür ve sana WhatsApp'tan yazar.</p>
+ <p style="font-size:14px;color:var(--muted)">Bu mesajı kampüs WhatsApp gruplarına at. Linke tıklayan sürücü iki noktayı haritada görür ve sana WhatsApp'tan yazar.</p>
  ${r.ph?'':'<div class="warn"><b>Numara eklemedin.</b> Sürücüler sana uygulama üzerinden ulaşamaz; gruptan yazmaları gerekir.</div>'}
  <pre class="msg">${esc(m)}</pre>
  <div class="btns">
@@ -370,18 +457,25 @@ function share(r,fresh){
   <button class="btn n" id="shCopy">WhatsApp'a kopyala (gruba yapıştır)</button>
   <div class="btns2"><button class="btn g sm" id="shLink">Sadece linki kopyala</button><button class="btn g sm" id="shBoard">Panoda gör</button></div>
  </div>`);
- $('#shWa').onclick=()=>{window.open('https://wa.me/?text='+encodeURIComponent(m),'_blank','noopener')};
+ $('#shWa').onclick=()=>window.open('https://wa.me/?text='+encodeURIComponent(m),'_blank','noopener');
  $('#shCopy').onclick=async()=>toast(await copy(m)?'Kopyalandı — WhatsApp grubuna yapıştır':'Kopyalanamadı, metni elle seç');
  $('#shLink').onclick=async()=>toast(await copy(link(r))?'Link kopyalandı':'Kopyalanamadı');
  $('#shBoard').onclick=()=>{closeSheet();go('pano',r.id)};
 }
+function miniMap(r){if(!hasL())return;
+ sheetMap=L.map('mini',{zoomControl:false,attributionControl:true,dragging:true,scrollWheelZoom:false});
+ L.tileLayer(TILE,{maxZoom:19,attribution:ATTR}).addTo(sheetMap);
+ const A=[r.f.a,r.f.o],B=[r.t.a,r.t.o];
+ L.circleMarker(A,{radius:8,color:'#fff',weight:3,fillColor:'#0b1b33',fillOpacity:1}).addTo(sheetMap).bindTooltip('Alınış',{permanent:true,direction:'top'});
+ L.circleMarker(B,{radius:8,color:'#fff',weight:3,fillColor:'#8b5cf6',fillOpacity:1}).addTo(sheetMap).bindTooltip('Varış',{permanent:true,direction:'top'});
+ L.polyline([A,B],{color:'#14b8a6',weight:3,dashArray:'6 6'}).addTo(sheetMap);
+ sheetMap.fitBounds([A,B],{padding:[30,30],maxZoom:15});setTimeout(()=>sheetMap&&sheetMap.invalidateSize(),60)}
 
 /* ---------- take (driver) ---------- */
 function take(r){
  const d=store.get('driver',{});
- const msg=`Merhaba${r.n?' '+r.n.replace(' (örnek)',''):''}, Borkal'daki ${PL[r.f].n} → ${PL[r.t].n} (${whenTxt(r)}) talebini gördüm. ${fmt(r.o)}'ye alabilirim.${d.n?` Ben ${d.n}.`:''}${d.car?` Araç: ${d.car}.`:''}`;
  openSheet(`<h2>Bu yolculuğu al</h2>
- <div class="req" style="margin:8px 0 10px">${cardInner(r)}</div>
+ <div class="req" style="margin:8px 0 10px">${cardInner(r)}<div class="mini" id="mini"></div><a class="btn g sm" href="${gmap(r)}" target="_blank" rel="noopener">Google Maps'te rotayı aç</a></div>
  ${!d.n||!d.car?`<div class="warn"><b>Sürücü profilin eksik.</b> Adını, aracını ve plakanı yazarsan yolcu sana daha çok güvenir.
    <div style="display:grid;gap:8px;margin-top:10px"><input type="text" id="tkName" maxlength="24" placeholder="Adın" value="${esc(d.n||'')}"><input type="text" id="tkCar" maxlength="40" placeholder="Araç ve plaka (ör. Beyaz Corolla · ABC 123)" value="${esc(d.car||'')}"></div></div>`:''}
  <div class="warn" style="background:#f1f5f9;border-color:#e2e8f0;color:#334155"><b>Güvenlik — test sürümü:</b> Kimlik doğrulaması henüz yok. Buluşmadan önce isim ve plakayı teyit edin, yolculuk boyunca canlı konumunuzu bir yakınınızla WhatsApp'tan paylaşın. Acil durumda Polis 155, Ambulans 112.</div>
@@ -389,9 +483,10 @@ function take(r){
   ${r.sample?'<button class="btn g" disabled>Örnek talep — gerçek kişi yok</button>':r.ph?'<button class="btn w" id="tkGo">Alırım — WhatsApp\'tan yaz</button>':'<div class="note" style="margin:0">Yolcu numara eklememiş. Talebi paylaştığı WhatsApp grubundan ona yaz.</div>'}
   <button class="btn g sm" id="tkCopy">Talebi kopyala (başka gruba at)</button>
  </div>`);
- const go=$('#tkGo');
- if(go)go.onclick=()=>{let dd=store.get('driver',{});if($('#tkName')){dd={...dd,n:$('#tkName').value.trim(),car:$('#tkCar').value.trim()};store.set('driver',dd);loadDriver()}
-  const m=`Merhaba${r.n?' '+r.n:''}, Borkal'daki ${PL[r.f].n} → ${PL[r.t].n} (${whenTxt(r)}) talebini gördüm. ${fmt(r.o)}'ye alabilirim.${dd.n?` Ben ${dd.n}.`:''}${dd.car?` Araç: ${dd.car}.`:''}`;
+ miniMap(r);
+ const g=$('#tkGo');
+ if(g)g.onclick=()=>{let dd=store.get('driver',{});if($('#tkName')){dd={...dd,n:$('#tkName').value.trim(),car:$('#tkCar').value.trim()};store.set('driver',dd);loadDriver()}
+  const m=`Merhaba${r.n?' '+r.n:''}, Borkal'daki ${short(r.f.l)} → ${short(r.t.l)} (${whenTxt(r)}) talebini gördüm. ${fmt(r.o)}'ye alabilirim.${dd.n?` Ben ${dd.n}.`:''}${dd.car?` Araç: ${dd.car}.`:''}`;
   window.open(`https://wa.me/${r.ph}?text=${encodeURIComponent(m)}`,'_blank','noopener')};
  $('#tkCopy').onclick=async()=>toast(await copy(message(r))?'Kopyalandı':'Kopyalanamadı');
 }
@@ -400,24 +495,21 @@ function take(r){
 let fd='all',focusId=null;
 function cardInner(r){
  const ex=expired(r),extra=r.o-r.sg;
- return `<div class="rt"><div><h3>${esc(PL[r.f].n)} → ${esc(PL[r.t].n)}</h3><div class="when">${esc(whenTxt(r))} · ~${r.k} km</div></div>
+ return `<div class="rt"><div style="min-width:0"><h3>${esc(short(r.f.l))} → ${esc(short(r.t.l))}</h3><div class="when">${esc(whenTxt(r))} · ~${r.k} km${r.nt?` · 📌 ${esc(r.nt)}`:''}</div></div>
   <div class="pr"><b>${fmt(r.o)}</b><small>${extra>0?`önerilen ${fmt(r.sg)}`:'önerilen fiyat'}</small></div></div>
   <div class="tags">${r.m==='now'?'<span class="tag t">Şimdi</span>':'<span class="tag">Planlı</span>'}${extra>0?`<span class="tag a">+${fmt(extra)} teklif</span>`:''}${prefTxt(r).map(t=>`<span class="tag${t.includes('kadın')?' v':''}">${esc(t)}</span>`).join('')}${r.sample?'<span class="tag r">örnek</span>':''}${ex?'<span class="tag r">süresi geçti</span>':''}</div>
   ${r.n?`<div class="who"><span class="av">${esc(r.n[0].toUpperCase())}</span>${esc(r.n)}</div>`:''}`;
 }
-function boardList(){
- const all=[...MINE.filter(r=>r.st==='open'),...SEEN.filter(s=>!MINE.some(m=>m.id===s.id)),...($('#showSamples').checked?SAMPLES:[])];
- return all.filter(r=>!expired(r));
-}
+function boardList(){return [...MINE.filter(r=>r.st==='open'),...SEEN.filter(s=>!MINE.some(m=>m.id===s.id)),...($('#showSamples').checked?SAMPLES:[])].filter(r=>!expired(r))}
 function renderBoard(){
  const all=boardList();$('#hCount').textContent=all.length;
- const dests=[...new Set(all.map(r=>r.t))];
- if(fd!=='all'&&!dests.includes(fd))fd='all';
- $('#fDest').innerHTML=`<button class="chip ${fd==='all'?'on':''}" data-fd="all">Tümü (${all.length})</button>`+dests.map(k=>`<button class="chip ${fd===k?'on':''}" data-fd="${k}">${PL[k].n}</button>`).join('');
+ all.forEach(r=>r._ar=area(r.t));
+ const dests=[...new Set(all.map(r=>r._ar))];if(fd!=='all'&&!dests.includes(fd))fd='all';
+ $('#fDest').innerHTML=`<button class="chip ${fd==='all'?'on':''}" data-fd="all">Tümü (${all.length})</button>`+dests.map(k=>`<button class="chip ${fd===k?'on':''}" data-fd="${esc(k)}">→ ${esc(k)}</button>`).join('');
  $$('[data-fd]').forEach(b=>b.onclick=()=>{fd=b.dataset.fd;renderBoard()});
- const list=all.filter(r=>fd==='all'||r.t===fd).sort((a,b)=>(b.id===focusId)-(a.id===focusId)||(a.m==='now'?-1:0)-(b.m==='now'?-1:0));
+ const list=all.filter(r=>fd==='all'||r._ar===fd).sort((a,b)=>(b.id===focusId)-(a.id===focusId)||(a.m==='now'?-1:0)-(b.m==='now'?-1:0));
  $('#board').innerHTML=list.length?list.map(r=>`<div class="req ${r.id===focusId?'hl':''}" id="rq-${esc(r.id)}">${cardInner(r)}
-  <div class="btns2">${r.mine?`<button class="btn g sm" data-sh="${esc(r.id)}">Paylaş</button><button class="btn g sm" data-v2="mine">Talebim</button>`:`<button class="btn p sm" data-tk="${esc(r.id)}">Alırım</button><button class="btn g sm" data-cp="${esc(r.id)}">Kopyala</button>`}</div></div>`).join('')
+  <div class="btns2">${r.mine?`<button class="btn g sm" data-sh="${esc(r.id)}">Paylaş</button><button class="btn g sm" data-v2="mine">Talebim</button>`:`<button class="btn p sm" data-tk="${esc(r.id)}">Haritada gör · Alırım</button><button class="btn g sm" data-cp="${esc(r.id)}">Kopyala</button>`}</div></div>`).join('')
   :`<div class="empty">Şu an açık talep yok.<br><br><button class="btn p sm" data-v2="talep" style="max-width:220px;margin:0 auto">Talep oluştur</button></div>`;
  const find=id=>all.find(r=>r.id===id);
  $$('[data-tk]').forEach(b=>b.onclick=()=>take(find(b.dataset.tk)));
@@ -438,7 +530,7 @@ function renderMine(){
  $$('[data-msh]').forEach(b=>b.onclick=()=>share(f(b.dataset.msh)));
  $$('[data-mst]').forEach(b=>b.onclick=()=>{const [id,st]=b.dataset.mst.split(':');f(id).st=st;saveAll();toast(st==='match'?'İyi yolculuklar! Canlı konumunu paylaşmayı unutma':'Talep iptal edildi')});
  $$('[data-del]').forEach(b=>b.onclick=()=>{if(b.dataset.sure){MINE=MINE.filter(r=>r.id!==b.dataset.del);saveAll()}else{b.dataset.sure=1;b.textContent='Emin misin?';setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;b.textContent='Sil'}},2500)}});
- $$('[data-again]').forEach(b=>b.onclick=()=>{const r=f(b.dataset.again);Object.assign(F,{f:r.f,t:r.t,m:r.m,p:r.p,b:r.b,q:r.q,w:r.w,offer:r.o});initTimes();syncForm();go('talep');toast('Bilgiler dolduruldu, saati kontrol et')});
+ $$('[data-again]').forEach(b=>b.onclick=()=>{const r=f(b.dataset.again);Object.assign(F,{f:r.f,t:r.t,m:r.m,p:r.p,b:r.b,q:r.q,w:r.w});$('#note').value=r.nt||'';initTimes();updateDist();go('talep');toast('Bilgiler dolduruldu, saati kontrol et')});
  if($('#mGo'))$('#mGo').onclick=()=>go('talep');
 }
 
@@ -460,8 +552,8 @@ $('#hBoard').onclick=()=>go('pano');
 
 /* ---------- incoming link ---------- */
 function readHash(){const m=location.hash.match(/#r=([\w-]+)/);if(!m)return;
- try{const r=dec(m[1]);if(!PL[r.f]||!PL[r.t]||typeof r.o!=='number')throw 0;
-  r.id=String(r.id||'x').slice(0,12);r.n=String(r.n||'').slice(0,24);r.ph=waNum(r.ph);r.k=+r.k||km(r.f,r.t);r.sg=+r.sg||r.o;delete r.mine;
+ try{let r=dec(m[1]);if(typeof r.o!=='number')throw 0;r=normReq(r);if(!r)throw 0;
+  r.id=String(r.id||'x').slice(0,12);r.n=String(r.n||'').slice(0,24);r.nt=r.nt?String(r.nt).slice(0,60):undefined;r.ph=waNum(r.ph);r.sg=+r.sg||r.o;delete r.mine;delete r.sample;
   if(!SEEN.some(s=>s.id===r.id)&&!MINE.some(s=>s.id===r.id)){SEEN.unshift(r);SEEN=SEEN.slice(0,30);store.set('seen',SEEN)}
   history.replaceState(null,'',location.pathname);go('pano',r.id);
   if(expired(r))toast('Bu talebin süresi geçmiş');else setTimeout(()=>take(r),250);
@@ -477,6 +569,7 @@ if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceW
 SEEN=SEEN.filter(r=>!expired(r)||Date.now()-r.c<7*864e5);
 syncForm();renderBoard();renderMine();readHash();
 }
+
 </script>
 </body>
 </html>
