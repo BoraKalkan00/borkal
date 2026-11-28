@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Borkal — Ekip toplantısı planı</title>
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Borkal — Ekip toplantısı planı">
+<meta property="og:description" content="Karara bağlanması gereken 9 konu: fiyat, komisyon, sürücüler, maliyet, yasal izin, sigorta, ekip, uygulama, marka.">
+<meta property="og:image" content="https://borakalkan00.github.io/borkal/og.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 2 4 7v8c0 7.5 5.1 13.4 12 15 6.9-1.6 12-7.5 12-15V7z' fill='%2314b8a6'/%3E%3Cpath d='M11 22 16 9l5 13' stroke='%23fff' stroke-width='2.4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0b1b33;--navy2:#12284a;--ink:#0f172a;--muted:#5b6b82;--line:#e3e9f1;--bg:#f6f8fb;--teal:#14b8a6;--teal2:#0d9488;--tealSoft:#e6faf7;--red:#ef4444;--redSoft:#fef2f2;--amber:#f59e0b;--amberSoft:#fff7e6}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+body{font:16px/1.6 "Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased}
+a{color:var(--teal2)}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+.wrap{max-width:900px;margin:0 auto;padding:0 20px}
+header{background:radial-gradient(800px 360px at 90% -20%,rgba(20,184,166,.3),transparent 60%),var(--navy);color:#fff;padding:40px 0 34px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px}
+.logo svg{width:28px;height:28px}
+h1{font-size:clamp(30px,5vw,44px);line-height:1.1;letter-spacing:-.02em;margin:22px 0 10px}
+header p{color:#c3cfe0;max-width:640px}
+.meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.meta a,.meta span{font-size:13px;font-weight:700;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);color:#dbe6f3;text-decoration:none}
+.bar{position:sticky;top:0;z-index:10;background:rgba(246,248,251,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;align-items:center;gap:14px;padding-top:12px;padding-bottom:12px;flex-wrap:wrap}
+.prog{flex:1;min-width:160px}
+.prog b{font-size:14px}
+.track{height:8px;background:#e2e8f0;border-radius:99px;overflow:hidden;margin-top:6px}
+.track i{display:block;height:100%;background:var(--teal);border-radius:99px;transition:width .3s}
+.btn{padding:10px 16px;border-radius:10px;font-weight:700;font-size:14px;min-height:44px}
+.btn.p{background:var(--navy);color:#fff}.btn.g{background:#e9eef5}
+.btn:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid rgba(20,184,166,.4);outline-offset:2px}
+main{padding:28px 0 60px}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;margin-bottom:16px;transition:border-color .2s}
+.card.done{border-color:#9fe3d8}
+.top{display:flex;gap:14px;align-items:flex-start}
+.n{width:34px;height:34px;border-radius:10px;background:var(--navy);color:#fff;font-weight:800;display:grid;place-items:center;flex:none}
+.card.done .n{background:var(--teal);color:#04241f}
+h2{font-size:19px;line-height:1.3;letter-spacing:-.01em}
+.why{color:var(--muted);font-size:14.5px;margin-top:2px}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:2px 9px;border-radius:99px;margin-left:6px;vertical-align:2px}
+.tag.r{background:var(--redSoft);color:#b91c1c}.tag.a{background:var(--amberSoft);color:#b45309}.tag.t{background:var(--tealSoft);color:var(--teal2)}
+ul{margin:14px 0 0 0;padding-left:0;list-style:none;display:grid;gap:6px}
+li{font-size:15px;padding-left:22px;position:relative}
+li::before{content:"";position:absolute;left:4px;top:.62em;width:7px;height:7px;border-radius:2px;background:var(--teal)}
+.info{margin-top:14px;background:var(--bg);border-radius:12px;padding:12px 14px;font-size:14px;color:#334155}
+.info b{color:var(--ink)}
+table{width:100%;border-collapse:collapse;margin-top:12px;font-size:14px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}
+th{font-size:12.5px;color:var(--muted);font-weight:700}
+td.ok{color:var(--teal2);font-weight:700}td.q{color:#b45309;font-weight:700}
+.dec{margin-top:14px;display:grid;gap:8px}
+.dec label{font-size:13px;font-weight:700;color:var(--muted)}
+textarea{width:100%;min-height:70px;resize:vertical;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;font:inherit;font-size:16px;color:var(--ink);background:#fff}
+.chk{display:flex;align-items:center;gap:10px;font-weight:700;font-size:14.5px;cursor:pointer;min-height:44px;width:max-content}
+.chk input{width:20px;height:20px;accent-color:var(--teal)}
+.next{background:linear-gradient(160deg,var(--navy),var(--navy2));color:#fff;border:0}
+.next .why{color:#c3cfe0}.next li{color:#dbe6f3}
+.foot{color:var(--muted);font-size:13px;text-align:center;margin-top:24px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%) translateY(100px);background:var(--ink);color:#fff;padding:11px 18px;border-radius:12px;font-weight:600;font-size:14px;transition:.3s;z-index:20}
+.toast.show{transform:translateX(-50%) translateY(0)}
+@media(max-width:600px){.prog{min-width:110px}.prog b{font-size:12.5px}.bar .wrap{gap:8px;flex-wrap:nowrap}.btn{padding:8px 11px;font-size:13px;min-height:40px;white-space:nowrap}.card{padding:18px}.top{gap:10px}th:nth-child(3),td:nth-child(3){display:none}}
+@media print{.bar,.toast{display:none}header{background:var(--navy);-webkit-print-color-adjust:exact;print-color-adjust:exact}.card{break-inside:avoid}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="logo"><svg viewBox="0 0 32 32"><path d="M16 2 4 7v8c0 7.5 5.1 13.4 12 15 6.9-1.6 12-7.5 12-15V7z" fill="#14b8a6"/><path d="M11 22 16 9l5 13" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>Borkal</div>
+    <h1>Ekip toplantısı: karara bağlanacak 9 konu</h1>
+    <p>Borkal, ODTÜ KKK öğrencileri için güvenli paylaşımlı ulaşım platformu. Tanıtım sitesi ve prototip hazır; lansmandan önce aşağıdaki konuların ekipçe kararlaştırılması gerekiyor. Her konunun altına kararınızı yazın, bitince özeti kopyalayıp gruba atın.</p>
+    <div class="meta">
+      <a href="../">Siteyi aç →</a>
+      <span>Faz 1: Yalnızca ODTÜ KKK</span>
+      <span>Komisyon %5 · lansmanda %0</span>
+    </div>
+  </div>
+</header>
+
+<div class="bar"><div class="wrap">
+  <div class="prog"><b id="pt">0 / 9 konu karara bağlandı</b><div class="track"><i id="pb" style="width:0"></i></div></div>
+  <button class="btn p" id="copy">Özeti kopyala</button>
+  <button class="btn g" id="clear">Temizle</button>
+</div></div>
+
+<main><div class="wrap" id="list"></div>
+<div class="wrap">
+  <div class="card next">
+    <div class="top"><span class="n" style="background:var(--teal);color:#04241f">→</span><div>
+      <h2>Toplantıdan sonra ilk adımlar</h2>
+      <p class="why">Kararlar netleşince sıradaki işler.</p>
+    </div></div>
+    <ul>
+      <li>Alan adını (borkal.com veya borkal.app) almak, hâlâ boşken</li>
+      <li>Yasal izin için avukatla görüşme ayarlamak</li>
+      <li>5–10 sürücü adayıyla konuşup fiyat ve komisyona tepkilerini almak</li>
+      <li>Erken erişim formunu gerçek bir kayıt servisine (ör. Google Formlar) bağlamak</li>
+      <li>Kesinleşen oranları ve kuralları siteye işlemek</li>
+    </ul>
+  </div>
+  <p class="foot">Yazdıklarınız yalnızca bu tarayıcıda saklanır; paylaşmak için “Özeti kopyala”yı kullanın.</p>
+</div></main>
+<div class="toast" id="toast"></div>
+
+<script>
+{
+const T=[
+ {t:'Fiyatlar gerçekçi mi?',lvl:['a','Talep'],why:'Borkal taksiden pahalı olursa öğrenci kullanmaz; çok ucuz olursa sürücü gelmez.',
+  b:['Kalkanlı → Lefkoşa / Girne / Ercan arası taksi ve dolmuş kaç TL?','Sitedeki örnek tarife: açılış 120 TL + km başı 18 TL (Lefkoşa ≈ 1.110 TL). Gerçek fiyatlarla kıyaslayın.','Hedef: taksiden ne kadar ucuz olmalıyız?','Araç sınıfı çarpanları (Ekonomi ×1, Konfor ×1,25, XL ×1,5) uygun mu?']},
+ {t:'Komisyon oranları',lvl:['a','Gelir'],why:'Standart %5 ve lansmanda ilk 2 hafta %0 kararlaştırıldı; kameralı sürücü oranı açık.',
+  b:['Kameralı sürücü için önerim %3 (2 puan indirim): haftada 10 yolculuk × 1.000 TL yapan sürücüye ayda ~800 TL avantaj, kamera parası birkaç ayda çıkar.','%4 çok zayıf (ayda ~400 TL), %2 gelirin %60’ını götürür.','%5 ile 1.000 TL’lik yolculuktan 50 TL kalıyor. Faz 2’de oranı artırmak ya da yolcudan küçük sabit hizmet bedeli almak konuşulmalı.']},
+ {t:'Sürücüler kim olacak, kaç kişi lazım?',lvl:['r','Kritik'],why:'İlk gün talep olup sürücü yoksa uygulama güven kaybeder.',
+  b:['Arabası olan öğrenciler mi, yerel sürücüler mi, ikisi mi?','Lansmanda en az kaç sürücü olmalı? Hangi saatler en yoğun (hafta sonu, sınav dönemi, havalimanı)?','Sürücü nasıl bulunacak: kampüs grupları, afiş, tanıdıklar?','Sürücü kontrolü: sabıka kaydı, muayene, araç sigortası belgesi kim, nasıl kontrol edecek?']},
+ {t:'Maliyetler',lvl:['a','Gelir'],why:'Komisyon gelirinin giderleri karşılaması lazım.',
+  b:['SMS ile konum takibi ve bildirimler (her SMS ücretli)','Kimlik doğrulama servisi','Sunucu, harita servisi, uygulama mağazası ücretleri','Destek ve güvenlik ekibi: panik butonuna basıldığında kim cevap verecek, 7/24 mü?']},
+ {t:'Yasal izin',lvl:['r','En büyük risk'],why:'KKTC’de özel araçla ücretli yolcu taşımanın izne veya ruhsata bağlı olup olmadığı netleşmeden lansman yapılmamalı.',
+  b:['Bir avukattan yazılı görüş almak','Şirket nerede, hangi türde kurulacak?','Kamera ve ses kaydı için aydınlatma metni, gizlilik politikası, kullanım şartları','Kişisel veriler (kimlik, konum, kayıt) nerede ve ne kadar süre saklanacak?']},
+ {t:'Kaza olursa ne olur?',lvl:['r','Kritik'],why:'Yolcu yaralanırsa ya da araç zarar görürse sorumluluğun kimde olduğu belli olmalı.',
+  b:['Sürücünün mevcut trafik sigortası ücretli yolcu taşımayı kapsıyor mu?','Ek yolcu sigortası gerekli mi, maliyeti ne?','Şikâyet ve anlaşmazlık süreci nasıl işleyecek?']},
+ {t:'Ekip ve roller',lvl:['t','Organizasyon'],why:'Herkesin neyden sorumlu olduğu net olmalı.',
+  b:['Yazılım / ürün','Sürücü bulma ve sürücü ilişkileri','Yasal işler ve şirket kuruluşu','Tanıtım ve öğrenci topluluğu (sosyal medya, kampüs)','Ortaklık payları ve karar alma şekli']},
+ {t:'Gerçek uygulamayı kim, nasıl yapacak?',lvl:['a','Ürün'],why:'Şu an elimizde tanıtım sitesi ve etkileşimli prototip var; çalışan bir mobil uygulama yok.',
+  b:['Kendimiz mi yazacağız, ajans ya da freelancer mı?','Bütçe ve süre ne?','İlk sürümde olmazsa olmazlar: doğrulama, eşleşme, canlı konum, panik butonu, puanlama','İlk test: 10–20 kişiyle kapalı deneme']},
+ {t:'Marka ve alan adı',lvl:['t','Kontrol edildi'],why:'28 Kasım 2026’da kontrol ettim; aşağıdaki sonuçlar o güne aittir.',
+  b:['Web aramasında “Borkal” adında bir şirket ya da uygulama bulamadım. Benzer isimli BORK adlı bir ev aletleri markası var; farklı sektör.','Marka tescili için TÜRKPATENT ve KKTC’deki marka siciline ayrıca bakılmalı; ben kontrol edemedim.','Instagram, TikTok ve uygulama mağazalarında “borkal” kullanıcı adları da kontrol edilmeli.'],
+  table:[['borkal.com','Boş görünüyor','Ana tercih'],['borkal.app','Boş görünüyor','Uygulama için iyi'],['borkal.net','Boş görünüyor',''],['borkal.co','Boş görünüyor',''],['borkal.io','Boş görünüyor',''],['borkal.org','Boş görünüyor',''],['borkal.com.tr','Kontrol edilemedi','nic.tr’den bakılmalı']]}
+];
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let D={};try{D=JSON.parse(localStorage.getItem('borkal-plan'))||{}}catch(e){}
+const save=()=>{try{localStorage.setItem('borkal-plan',JSON.stringify(D))}catch(e){}};
+$('#list').innerHTML=T.map((x,i)=>`<section class="card" id="k${i}">
+ <div class="top"><span class="n">${i+1}</span><div><h2>${x.t}<span class="tag ${x.lvl[0]}">${x.lvl[1]}</span></h2><p class="why">${x.why}</p></div></div>
+ <ul>${x.b.map(b=>`<li>${b}</li>`).join('')}</ul>
+ ${x.table?`<table><thead><tr><th>Alan adı</th><th>Durum</th><th>Not</th></tr></thead><tbody>${x.table.map(r=>`<tr><td>${r[0]}</td><td class="${r[1].startsWith('Boş')?'ok':'q'}">${r[1]}</td><td>${r[2]}</td></tr>`).join('')}</tbody></table>`:''}
+ <div class="dec"><label for="d${i}">Kararımız</label><textarea id="d${i}" data-i="${i}" placeholder="Toplantıda ne karar verdiniz?"></textarea>
+ <label class="chk"><input type="checkbox" data-c="${i}"> Karara bağlandı</label></div>
+</section>`).join('');
+function sync(){let n=0;T.forEach((x,i)=>{const d=D[i]||{};$('#d'+i).value=d.t||'';$(`[data-c="${i}"]`).checked=!!d.c;$('#k'+i).classList.toggle('done',!!d.c);if(d.c)n++});
+ $('#pt').textContent=`${n} / ${T.length} konu karara bağlandı`;$('#pb').style.width=(n/T.length*100)+'%'}
+document.addEventListener('input',e=>{const i=e.target.dataset.i;if(i!=null){D[i]={...D[i],t:e.target.value};save()}});
+document.addEventListener('change',e=>{const i=e.target.dataset.c;if(i!=null){D[i]={...D[i],c:e.target.checked};save();sync()}});
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),2400)}
+$('#copy').onclick=async()=>{
+ const txt='*Borkal toplantı kararları*\n\n'+T.map((x,i)=>{const d=D[i]||{};return `${d.c?'✅':'⬜'} ${i+1}. ${x.t}\n   ${d.t&&d.t.trim()?d.t.trim():'(karar yok)'}`}).join('\n\n')+'\n\nSite: https://borakalkan00.github.io/borkal/';
+ try{await navigator.clipboard.writeText(txt);toast('Özet kopyalandı — WhatsApp grubuna yapıştırabilirsin')}catch(e){toast('Kopyalanamadı, tarayıcı izin vermedi')}};
+$('#clear').onclick=()=>{if($('#clear').dataset.sure){D={};save();sync();delete $('#clear').dataset.sure;$('#clear').textContent='Temizle';toast('Tüm kararlar silindi')}
+ else{$('#clear').dataset.sure=1;$('#clear').textContent='Emin misin? Tekrar bas';setTimeout(()=>{delete $('#clear').dataset.sure;$('#clear').textContent='Temizle'},3000)}};
+sync();
+}
+</script>
+</body>
+</html>
