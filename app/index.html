@@ -131,6 +131,12 @@ pre.msg{white-space:pre-wrap;font:14px/1.5 system-ui,sans-serif;background:#e7fb
 .pin{position:absolute;left:50%;top:50%;width:34px;height:44px;margin:-44px 0 0 -17px;z-index:500;pointer-events:none}
 .mini{height:200px;border-radius:12px;overflow:hidden;border:1px solid var(--line);margin:4px 0 10px}
 .leaflet-container{font:inherit}
+.cons{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;color:#334155;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px;cursor:pointer}
+.cons input{width:20px;height:20px;flex:none;margin-top:1px;accent-color:var(--teal)}
+.cons a,.lnk{color:var(--teal2);font-weight:700;text-decoration:underline;cursor:pointer}
+.kind{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:800;padding:3px 9px;border-radius:99px;margin-bottom:6px}
+.kind.offer{background:#e0f2fe;color:#075985}.kind.req{background:var(--violetSoft);color:#6d28d9}
+.legal{font-size:14px;line-height:1.6;color:#334155}.legal h3{font-size:15px;margin:14px 0 4px;color:var(--ink)}.legal ul{padding-left:18px}
 .install{display:none}
 .install.on{display:flex}
 a.link{color:var(--teal2);font-weight:700}
@@ -149,8 +155,9 @@ a.link{color:var(--teal2);font-weight:700}
 <main>
 <!-- TALEP -->
 <section class="view on" id="v-talep">
-  <h1>Nereye gidiyorsun?</h1>
-  <p class="sub">Talebini oluştur, önerilen fiyatı gör, istersen artır. Sürücüler Yol Panosu'nda ve WhatsApp gruplarında görsün.</p>
+  <div class="seg" id="role" style="margin-bottom:14px"><button data-r="req" class="on">🙋 Yolcuyum</button><button data-r="offer">🚗 Sürücüyüm, zaten gidiyorum</button></div>
+  <h1 id="hTitle">Nereye gidiyorsun?</h1>
+  <p class="sub" id="hSub">Yol arkadaşı ara. Aynı yöne zaten giden bir sürücü seni alır, benzin masrafını paylaşırsınız.</p>
   <div class="card">
     <div class="locs">
       <button class="loc" id="fBtn"><span class="ld"></span><span style="min-width:0;flex:1"><small>Nereden (alınış noktası)</small><span class="v" id="fVal">Konum seç</span></span><span class="ar">›</span></button>
@@ -174,7 +181,7 @@ a.link{color:var(--teal2);font-weight:700}
 
   <div class="card">
     <div class="row2 field">
-      <div><label class="l">Kişi</label><div class="stepper"><button id="pMinus" aria-label="Azalt">−</button><span id="pVal">1</span><button id="pPlus" aria-label="Artır">+</button></div></div>
+      <div><label class="l" id="pLbl">Kaç kişisiniz?</label><div class="stepper"><button id="pMinus" aria-label="Azalt">−</button><span id="pVal">1</span><button id="pPlus" aria-label="Artır">+</button></div></div>
       <div><label class="l">Bagaj</label><div class="seg" id="bag"><button data-b="0" class="on">Yok</button><button data-b="1">Var</button></div></div>
     </div>
     <label class="l">Tercihler</label>
@@ -186,10 +193,10 @@ a.link{color:var(--teal2);font-weight:700}
   </div>
 
   <div class="card price">
-    <div class="lbl" id="kmLbl">Önerilen ücret</div>
-    <div class="big"><b id="offer">—</b><div class="pm"><button id="oMinus" aria-label="Teklifi azalt">−25</button><button id="oPlus" aria-label="Teklifi artır">+25</button></div></div>
+    <div class="lbl" id="kmLbl">Kişi başı masraf payı</div>
+    <div class="big"><b id="offer">—</b><div class="pm"><button id="oMinus" aria-label="Azalt">−10</button><button id="oPlus" aria-label="Artır">+10</button></div></div>
     <div class="hint" id="oHint"></div>
-    <details class="bd"><summary>Fiyat nasıl hesaplandı? ›</summary><div id="bd"></div></details>
+    <details class="bd"><summary>Masraf nasıl hesaplandı? ›</summary><div id="bd"></div></details>
   </div>
 
   <div class="card">
@@ -197,16 +204,19 @@ a.link{color:var(--teal2);font-weight:700}
       <div><label class="l" for="name">Adın</label><input type="text" id="name" placeholder="ör. Bora" maxlength="24" autocomplete="given-name"></div>
       <div><label class="l" for="phone">WhatsApp numaran</label><input type="tel" id="phone" placeholder="05xx xxx xx xx" maxlength="18" autocomplete="tel"></div>
     </div>
+    <div class="field" id="carBox" style="display:none;margin:10px 0 0"><label class="l" for="car">Araç ve plaka</label><input type="text" id="car" maxlength="40" placeholder="ör. Beyaz Toyota Corolla · ABC 123"></div>
     <p style="font-size:12.5px;color:var(--muted);margin-top:8px">Numaran ve seçtiğin alınış noktası paylaşım linkinin içine eklenir; linki gördüğü gruptaki herkes görebilir. Evinin tam yerini paylaşmak istemiyorsan yakındaki bir buluşma noktası seç.</p>
   </div>
 
+  <label class="cons" id="cDrvWrap" style="display:none"><input type="checkbox" id="cDrv"><span>Bu yolculuğu <b>yolcu olmasa da zaten yapıyorum</b>. İstediğim ücret yalnızca benzin ve yıpranma masrafının paylaşımıdır; kâr amacı gütmüyorum.</span></label>
+  <label class="cons"><input type="checkbox" id="cKvkk"><span><a class="lnk" data-terms>Aydınlatma metnini ve kullanım kurallarını</a> okudum, kabul ediyorum.</span></label>
   <button class="btn p" id="create">Talebi oluştur ve paylaş</button>
 </section>
 
 <!-- PANO -->
 <section class="view" id="v-pano">
   <h1>Yol Panosu</h1>
-  <p class="sub">Şu anki ulaşım ihtiyaçları. Uygun olanı seç, “Alırım”a bas, yolcuya WhatsApp'tan yaz.</p>
+  <p class="sub">Aynı yöne gidenler. Sürücü ilanlarında “Yer iste”, o yöne zaten gidiyorsan yolcu taleplerinde “Alırım” de; WhatsApp'tan anlaşın.</p>
   <div class="filters" id="fDest"></div>
   <div class="note" id="boardNote">Test sürümü: Pano bu cihazdaki taleplerini ve sana WhatsApp'tan gelen talep linklerini gösterir. Herkesin talebini tek bir panoda görmek için sunucu bağlantısı gerekir; o, bir sonraki adım.</div>
   <div id="board"></div>
@@ -232,21 +242,18 @@ a.link{color:var(--teal2);font-weight:700}
     <div class="field" style="margin:0"><label class="l" for="dPhone">Telefon (isteğe bağlı)</label><input type="tel" id="dPhone" maxlength="18" placeholder="05xx xxx xx xx"></div>
   </div>
   <div class="card">
-    <h2>Fiyat hesabı</h2>
+    <h2>Masraf hesabı</h2>
     <p style="font-size:13.5px;color:var(--muted);margin:-4px 0 12px">Önerilen ücret bu değerlerden hesaplanır. Benzin fiyatı otomatik güncellenir; elle değiştirirsen senin değerin kullanılır.</p><p id="fuelInfo" style="font-size:13px;color:var(--teal2);margin:-6px 0 12px"></p>
     <div class="row2">
       <div class="field"><label class="l" for="kFuel">Benzin (TL/litre)</label><input type="number" id="kFuel" inputmode="decimal" min="1" step="0.5"></div>
       <div class="field"><label class="l" for="kCons">Tüketim (L/100 km)</label><input type="number" id="kCons" inputmode="decimal" min="1" step="0.5"></div>
       <div class="field"><label class="l" for="kWear">Yıpranma (TL/km)</label><input type="number" id="kWear" inputmode="decimal" min="0" step="0.5"></div>
-      <div class="field"><label class="l" for="kLabor">Sürücü emeği (TL/km)</label><input type="number" id="kLabor" inputmode="decimal" min="0" step="0.5"></div>
-      <div class="field"><label class="l" for="kOpen">Açılış (TL)</label><input type="number" id="kOpen" inputmode="numeric" min="0" step="10"></div>
-      <div class="field"><label class="l" for="kMin">En düşük ücret (TL)</label><input type="number" id="kMin" inputmode="numeric" min="0" step="10"></div>
     </div>
-    <div class="field" style="margin:0"><label class="l" for="kRet">Boş dönüş payı (yakıtın %'si)</label><input type="number" id="kRet" inputmode="numeric" min="0" max="100" step="10"></div>
     <button class="btn g sm" id="kReset" style="margin-top:12px">Varsayılan değerlere dön</button>
   </div>
   <div class="card"><div class="rt"><h2 style="margin:0">Test istatistikleri</h2><button class="mini" id="stRef" style="padding:7px 12px;border-radius:9px;background:#eef2f7;font-weight:700;font-size:13px">Yenile</button></div>
     <p style="font-size:13px;color:var(--muted);margin:4px 0 10px">Son 14 gün, tüm kullanıcılar. Kişisel veri içermez.</p><div id="stats" style="font-size:14px">—</div></div>
+  <div class="card"><h2>Kurallar</h2><p style="font-size:14px;color:var(--muted)">Borkal bir taksi hizmeti değildir: aynı yöne zaten giden kişileri buluşturur, ücret yalnızca masraf paylaşımıdır ve Borkal komisyon almaz.</p><button class="btn g sm" data-terms style="margin-top:10px">Aydınlatma metni ve kullanım kuralları</button></div>
   <div class="card install" id="installCard" style="align-items:center;gap:12px">
     <div style="flex:1"><b>Ana ekrana ekle</b><div style="font-size:13.5px;color:var(--muted)">Borkal'ı uygulama gibi aç.</div></div>
     <button class="btn n sm" id="installBtn" style="width:auto;padding:0 18px">Ekle</button>
@@ -300,7 +307,7 @@ const near=p=>{const a=area(p);return a==='Diğer'?'Seçilen nokta':a+' yakını
 const short=l=>String(l||'').split(',').slice(0,2).join(',').trim()||'Seçilen nokta';
 
 /* ---------- pricing ---------- */
-const KDEF={fuel:71.12,cons:7,wear:2.5,labor:4,open:80,min:150,ret:50};
+const KDEF={fuel:71.12,cons:7,wear:2.5};
 let K={...KDEF,...store.get('k',{})};if(K.fuel===60){K.fuel=KDEF.fuel;store.set('k',K)}
 let FUEL=store.get('fuel',null);
 async function loadFuel(){try{const r=await fetch('fuel.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const j=await r.json();
@@ -311,10 +318,12 @@ function fuelInfo(){const el=$('#fuelInfo');if(!el)return;
  el.innerHTML=K.fuelManual?`Benzin fiyatını elle girdin (${String(K.fuel).replace('.',',')} TL). <button class="link" id="fuelAuto" style="font-weight:700;color:var(--teal2)">Otomatiğe dön</button>`
  :FUEL?`⛽ ${String(FUEL.benzin95).replace('.',',')} TL/L · ${esc(FUEL.kaynak)} · her dakika kontrol edilir`:'';
  const b=$('#fuelAuto');if(b)b.onclick=()=>{K.fuelManual=false;store.set('k',K);loadFuel()}}
-function calc(d){const fuel=d*K.cons/100*K.fuel*(1+K.ret/100),wear=d*K.wear,labor=d*K.labor;const raw=K.open+fuel+wear+labor;return {fuel,wear,labor,open:K.open,raw,sug:Math.max(K.min,Math.ceil(raw/10)*10)}}
+function calc(d,n=1){const fuel=d*K.cons/100*K.fuel,wear=d*K.wear,cost=fuel+wear;n=Math.max(1,n);
+ // Masraf paylaşımı: sürücü + n kişi masrafı eşit böler; kişi başı tavan 5 TL'ye aşağı yuvarlanır (sürücü asla kâr etmez)
+ return {fuel,wear,cost,n,sug:Math.max(5,Math.floor(cost/(n+1)/5)*5)}}
 
 /* ---------- form state ---------- */
-const F={f:P('odtu'),t:null,k:null,src:null,min:null,m:'now',p:1,b:0,q:'any',w:false,offer:null};
+const F={role:'req',f:P('odtu'),t:null,k:null,src:null,min:null,m:'now',p:1,b:0,q:'any',w:false,offer:null};
 function initTimes(){const d=new Date();d.setMinutes(Math.ceil(d.getMinutes()/15)*15+30,0,0);const e=new Date(d.getTime()+3600e3);
  $('#date').value=`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;$('#date').min=$('#date').value;{const mx=new Date(Date.now()+13*864e5);$('#date').max=`${mx.getFullYear()}-${pad(mx.getMonth()+1)}-${pad(mx.getDate())}`}$('#ts').value=`${pad(d.getHours())}:${pad(d.getMinutes())}`;$('#te').value=`${pad(e.getHours())}:${pad(e.getMinutes())}`}
 initTimes();
@@ -333,22 +342,31 @@ function syncForm(){
  $$('[data-q]').forEach(b=>b.classList.toggle('on',b.dataset.q===F.q));$('#wPref').classList.toggle('on',F.w);
  const ok=F.f&&F.t&&F.k>0;$('#create').disabled=!ok;
  $('#dist').textContent=!F.f||!F.t?'':F.k===0?'Alınış ve varış noktası aynı.':F.src==='calc'?`~${F.k} km · yol mesafesi hesaplanıyor…`:F.src==='road'?`🛣️ ${F.k} km yol${F.min?` · ~${F.min} dk`:''}`:`~${F.k} km (tahmini — yol bilgisine ulaşılamadı)`;
- if(!ok){$('#offer').textContent='—';$('#kmLbl').textContent='Önerilen ücret';$('#oHint').textContent=!F.t?'Varış noktasını seç, önerilen ücreti hesaplayalım.':!F.f?'Alınış noktasını seç.':'Farklı bir varış noktası seç.';$('#bd').innerHTML='';$('#oMinus').disabled=$('#oPlus').disabled=true;return}
- $('#oPlus').disabled=false;
- const c=calc(F.k);if(F.offer==null||F.offer<c.sug)F.offer=c.sug;
- $('#kmLbl').textContent=`Önerilen ücret · ~${F.k} km`;
- $('#offer').textContent=fmt(F.offer);$('#oMinus').disabled=F.offer<=c.sug;
- const extra=F.offer-c.sug;
- $('#oHint').innerHTML=(extra>0?`Önerilenin <b>+${fmt(extra)}</b> üstü — sürücü daha hızlı kabul eder. `:`En düşük ücret ${fmt(c.sug)}. Artırırsan sürücü daha hızlı bulunur. `)+(F.p>1?`Kişi başı ~${fmt(F.offer/F.p)}.`:'');
- $('#bd').innerHTML=[['Açılış',c.open],[`Yakıt (${K.cons} L/100 km × ${K.fuel} TL, %${K.ret} dönüş payı)`,c.fuel],[`Yıpranma (${K.wear} TL/km)`,c.wear],[`Sürücü emeği (${K.labor} TL/km)`,c.labor]].map(([a,b])=>`<div class="bdl"><span>${a}</span><span>${fmt(b)}</span></div>`).join('')+`<div class="bdl"><span>Toplam (10 TL'ye yuvarlı, en az ${fmt(K.min)})</span><b>${fmt(c.sug)}</b></div>`+(FUEL&&!K.fuelManual?`<div style="margin-top:6px;color:#9fb1c9">⛽ Benzin: ${esc(FUEL.kaynak)}</div>`:'');
+ if(!ok){$('#offer').textContent='—';$('#kmLbl').textContent=F.role==='offer'?'Koltuk başı masraf payı':'Kişi başı masraf payı';$('#oHint').textContent=!F.t?'Varış noktasını seç, masraf payını hesaplayalım.':!F.f?'Alınış noktasını seç.':'Farklı bir varış noktası seç.';$('#bd').innerHTML='';$('#oMinus').disabled=$('#oPlus').disabled=true;return}
+ const c=calc(F.k,F.p);if(F.offer==null||F.offer>c.sug)F.offer=c.sug;
+ $('#kmLbl').textContent=(F.role==='offer'?'Koltuk başı masraf payı':'Kişi başı masraf payı')+` · ~${F.k} km`;
+ $('#offer').textContent=F.offer>0?fmt(F.offer):'Ücretsiz';$('#oPlus').disabled=F.offer>=c.sug;$('#oMinus').disabled=F.offer<=0;
+ $('#oHint').innerHTML=F.role==='offer'
+  ?`Tavan <b>${fmt(c.sug)}</b>/koltuk: araba ${F.p} yolcuyla dolarsa masrafın tamamı paylaşılmış olur, kâr olmaz. Daha az da isteyebilirsin.`
+  :`Tavan <b>${fmt(c.sug)}</b>/kişi (masraf sürücüyle eşit bölünür). Daha az önerebilirsin, fazlası istenemez.${F.p>1?` ${F.p} kişi toplam ~${fmt(F.offer*F.p)}.`:''}`;
+ $('#bd').innerHTML=[[`Yakıt (${F.k} km × ${K.cons} L/100 km × ${String(K.fuel).replace('.',',')} TL)`,c.fuel],[`Yıpranma (${String(K.wear).replace('.',',')} TL/km)`,c.wear],['Toplam yolculuk masrafı',c.cost]].map(([a,b])=>`<div class="bdl"><span>${a}</span><span>${fmt(b)}</span></div>`).join('')
+  +`<div class="bdl"><span>÷ ${F.p+1} kişi (sürücü dahil), 5 TL'ye aşağı yuvarlı</span><b>${fmt(c.sug)}</b></div>`
+  +`<div style="margin-top:6px;color:#9fb1c9">Sürücü emeği, dönüş payı ya da komisyon yok — sadece masraf paylaşımı.</div>`
+  +(FUEL&&!K.fuelManual?`<div style="margin-top:4px;color:#9fb1c9">⛽ Benzin: ${esc(FUEL.kaynak)}</div>`:'');
 }
 $('#swap').onclick=()=>{[F.f,F.t]=[F.t,F.f];updateDist()};
 $$('#mode button').forEach(b=>b.onclick=()=>{F.m=b.dataset.m;syncForm()});
 $$('#bag button').forEach(b=>b.onclick=()=>{F.b=+b.dataset.b;syncForm()});
-$('#pMinus').onclick=()=>{F.p=Math.max(1,F.p-1);syncForm()};$('#pPlus').onclick=()=>{F.p=Math.min(6,F.p+1);syncForm()};
+$('#pMinus').onclick=()=>{F.p=Math.max(1,F.p-1);F.offer=null;syncForm()};$('#pPlus').onclick=()=>{F.p=Math.min(6,F.p+1);F.offer=null;syncForm()};
 $$('[data-q]').forEach(b=>b.onclick=()=>{F.q=F.q===b.dataset.q?'any':b.dataset.q;syncForm()});
 $('#wPref').onclick=()=>{F.w=!F.w;syncForm()};
-$('#oPlus').onclick=()=>{F.offer+=25;syncForm()};$('#oMinus').onclick=()=>{F.offer-=25;syncForm()};
+$('#oPlus').onclick=()=>{F.offer=Math.min(calc(F.k,F.p).sug,F.offer+10);syncForm()};$('#oMinus').onclick=()=>{F.offer=Math.max(0,F.offer-10);syncForm()};
+function setRole(r){F.role=r;F.offer=null;F.w=false;$$('#role button').forEach(b=>b.classList.toggle('on',b.dataset.r===r));const o=r==='offer';
+ $('#hTitle').textContent=o?'Nereye gidiyorsun? Boş koltuklarını paylaş':'Nereye gidiyorsun?';
+ $('#hSub').textContent=o?'Zaten yapacağın bir yolculuğu ilan et; yolcular benzin masrafına ortak olsun. Kâr yok, sadece masraf paylaşımı.':'Yol arkadaşı ara. Aynı yöne zaten giden bir sürücü seni alır, benzin masrafını paylaşırsınız.';
+ $('#pLbl').textContent=o?'Boş koltuk':'Kaç kişisiniz?';$('#wPref').textContent=o?'👩 Sadece kadın yolcu':'👩 Kadın sürücü tercihi';
+ $('#carBox').style.display=$('#cDrvWrap').style.display=o?'':'none';$('#create').textContent=o?'İlanı oluştur ve paylaş':'Talebi oluştur ve paylaş';syncForm()}
+$$('#role button').forEach(b=>b.onclick=()=>setRole(b.dataset.r));
 
 /* ---------- sheet ---------- */
 let sheetMap=null;
@@ -359,6 +377,23 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet()});
 const hasL=()=>typeof L!=='undefined';
 const TILE='https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',ATTR='© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>';
 
+/* ---------- terms ---------- */
+const TERMS=`<h2>Aydınlatma metni ve kullanım kuralları</h2><div class="legal">
+<p><b>Taslaktır.</b> Hukuki görüş alındıkça güncellenecektir. Son güncelleme: 28 Kasım 2026.</p>
+<h3>Borkal nedir?</h3><ul><li>Borkal, aynı yöne <b>zaten gidecek</b> kişileri buluşturan, kâr amacı gütmeyen bir yol paylaşımı panosudur. Taşıma hizmeti vermez, araç işletmez.</li><li>Borkal yolculuklardan <b>komisyon ya da ücret almaz</b>.</li></ul>
+<h3>Ücret kuralları</h3><ul><li>Yolcuların ödediği tutar yalnızca <b>benzin ve yıpranma masrafının paylaşımıdır</b>. Uygulamanın gösterdiği kişi başı tavanın üzerinde ücret istenemez.</li><li>Sürücü, yolculuğu <b>yolcu olmasa da yapacak</b> olmalıdır. Sırf yolcu taşımak için yolculuk yapmak ve kâr amacıyla yolcu taşımak yasaktır.</li><li>Ticari taşımacılık için gerekli izinler bu kapsamda değildir; Borkal ticari taşımacılığa aracılık etmez.</li></ul>
+<h3>Sorumluluk ve güvenlik</h3><ul><li>Sürücü; geçerli ehliyet, ruhsat, muayene ve zorunlu trafik sigortasından kendisi sorumludur.</li><li>Test sürümünde kimlik doğrulaması yoktur. Buluşmadan önce isim ve plakayı teyit edin, canlı konumunuzu bir yakınınızla paylaşın. Acil durumda Polis 155, Ambulans 112.</li><li>Taciz, tehdit, güvensiz sürüş ya da kurallara aykırı ücret isteyen kullanıcılar panodan çıkarılır.</li></ul>
+<h3>Kişisel verileriniz (89/2007 sayılı Kişisel Verilerin Korunması Yasası)</h3><ul>
+<li><b>Toplanan veriler:</b> adınız, WhatsApp numaranız, alınış ve varış noktası, yolculuk zamanı, tercihleriniz; sürücüler için araç ve plaka. Ayrıca kişisel veri içermeyen kullanım sayıları (kaç talep, kaç eşleşme).</li>
+<li><b>Amaç:</b> yalnızca yol paylaşımı eşleştirmesi ve test istatistikleri.</li>
+<li><b>Kim görür:</b> ad, güzergâh, zaman, tercihler ve (sürücüyse) araç bilgisi panoyu ve paylaşım linkini gören herkese açıktır. Telefon numaranız panoda gösterilmez; yalnızca ilanınıza “Alırım / Yer iste” diyen kişiye tek tek verilir ve bu işlem kayıt altına alınır. Talebi linkle paylaşırsanız linki gören kişiler alınış noktanızı görür.</li>
+<li><b>Hizmet sağlayıcılar:</b> veriler yurt dışında sunucuları bulunan Supabase'de tutulur; harita ve adres araması için konum bilgisi OpenStreetMap hizmetlerine gönderilir.</li>
+<li><b>Saklama süresi:</b> ilanlar, süresi dolduktan 1 gün sonra telefon numarasıyla birlikte otomatik silinir. Ad ve numaranız ayrıca yalnızca kendi cihazınızda saklanır.</li>
+<li><b>Haklarınız:</b> ilanınızı istediğiniz an “Taleplerim”den iptal edebilir ya da silebilirsiniz. Verilerinizle ilgili her talep için Borkal ekibine başvurabilirsiniz.</li>
+<li><b>Hukuki dayanak:</b> açık rızanız. Onay kutusunu işaretlemeden ilan oluşturulamaz.</li></ul></div>
+<button class="btn p" id="termsOk" style="margin-top:14px">Okudum</button>`;
+function showTerms(){openSheet(TERMS);$('#termsOk').onclick=closeSheet}
+document.addEventListener('click',e=>{if(e.target.closest('[data-terms]')){e.preventDefault();showTerms()}});
 /* ---------- location picker ---------- */
 async function reverse(p){try{const r=await fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${p.a}&lon=${p.o}&zoom=17&accept-language=tr`);const j=await r.json();
  const ad=j.address||{};const parts=[j.name||ad.road||ad.amenity||ad.building,ad.village||ad.town||ad.suburb||ad.city||ad.county].filter(Boolean);return parts.length?[...new Set(parts)].join(', '):(j.display_name?short(j.display_name):null)}catch(e){return null}}
@@ -435,17 +470,19 @@ const DAYS=['Pazar','Pazartesi','Salı','Çarşamba','Perşembe','Cuma','Cumarte
 function dayName(ds){const t=new Date();t.setHours(0,0,0,0);const d=new Date(ds+'T00:00');const diff=Math.round((d-t)/864e5);return diff===0?'Bugün':diff===1?'Yarın':`${d.getDate()}.${pad(d.getMonth()+1)} ${DAYS[d.getDay()]}`}
 function whenTxt(r){if(r.m==='now')return 'Şimdi · '+new Date(r.c).toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'})+' itibarıyla';return `${dayName(r.d)} ${r.s}–${r.e} arası çıkış`}
 function expired(r){const n=Date.now();if(r.m==='now')return n-r.c>3*3600e3;return n>new Date(`${r.d}T${r.e}`).getTime()+30*60e3}
-function prefTxt(r){return [r.p>1?`${r.p} kişi`:'1 kişi',r.b?'🧳 bagaj var':null,r.q==='quiet'?'🤫 sessiz yolculuk':r.q==='chat'?'💬 sohbet olabilir':null,r.w?'👩 kadın sürücü tercihi':null].filter(Boolean)}
+const isOffer=r=>r.kind==='offer';
+const perP=r=>r.v===2?r.o:Math.round(r.o/Math.max(1,r.p));
+function prefTxt(r){const o=isOffer(r);return [o?`🪑 ${r.p} boş koltuk`:(r.p>1?`${r.p} kişi`:'1 kişi'),r.b?(o?'🧳 bagaj yeri var':'🧳 bagaj var'):null,r.q==='quiet'?'🤫 sessiz yolculuk':r.q==='chat'?'💬 sohbet olabilir':null,r.w?(o?'👩 sadece kadın yolcu':'👩 kadın sürücü tercihi'):null].filter(Boolean)}
 const gmap=r=>`https://www.google.com/maps/dir/?api=1&origin=${r.f.a},${r.f.o}&destination=${r.t.a},${r.t.o}&travelmode=driving`;
-function message(r){
- return `🚗 *Borkal yolculuk talebi*
+function message(r){const o=isOffer(r),pp=perP(r);
+ return `${o?'🚗 *Borkal — boş koltuk ilanı*':'🙋 *Borkal — yol arkadaşı arıyorum*'}
 📍 Nereden: ${short(r.f.l)}${r.nt?` (${r.nt})`:''}
 🏁 Nereye: ${short(r.t.l)} (~${r.k} km)
 🕐 ${whenTxt(r)}
-👥 ${prefTxt(r).join(' · ')}
-💰 *${fmt(r.o)}*${r.o>r.sg?` (önerilen ${fmt(r.sg)})`:''}
+${o?'':'👥 '}${prefTxt(r).join(' · ')}${o&&r.car?`\n🚙 ${r.car}`:''}
+💰 ${o?'Koltuk':'Kişi'} başı *${pp>0?fmt(pp):'ücretsiz'}* (sadece masraf paylaşımı)
 ${r.n?`🙋 ${r.n}\n`:''}
-Haritada gör ve al 👉 ${link(r)}`}
+${o?'Yer istemek':'Almak'} için 👉 ${link(r)}`}
 async function copy(t){try{await navigator.clipboard.writeText(t);return true}catch(e){const a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity=0;document.body.appendChild(a);a.select();let ok=false;try{ok=document.execCommand('copy')}catch(_){}a.remove();return ok}}
 function normLoc(x){if(typeof x==='string'&&PL[x])return P(x);if(x&&isFinite(x.a)&&isFinite(x.o)&&Math.abs(x.a)<=90&&Math.abs(x.o)<=180)return {a:+x.a,o:+x.o,l:String(x.l||'Seçilen nokta').slice(0,80)};return null}
 function normReq(r){r.f=normLoc(r.f);r.t=normLoc(r.t);if(!r.f||!r.t)return null;r.k=+r.k||estKm(r.f,r.t);return r}
@@ -455,24 +492,26 @@ let MINE=store.get('mine',[]).map(normReq).filter(Boolean),SEEN=store.get('seen'
 const saveAll=()=>{store.set('mine',MINE);store.set('seen',SEEN);renderBoard();renderMine()};
 const now=Date.now(),tom=new Date(Date.now()+864e5),ds2=`${tom.getFullYear()}-${pad(tom.getMonth()+1)}-${pad(tom.getDate())}`;
 const SAMPLES=[
- {id:'s1',sample:1,f:P('odtu'),t:P('ercan'),m:'plan',d:ds2,s:'06:00',e:'07:00',p:2,b:1,q:'any',w:false,n:'Deniz (örnek)',nt:'yurtların önü',k:68,c:now},
- {id:'s2',sample:1,f:P('odtu'),t:P('guzelyurt'),m:'now',p:1,b:0,q:'quiet',w:true,n:'Selin (örnek)',k:8,c:now-20*60e3},
- {id:'s3',sample:1,f:P('kalkanli'),t:P('lefkosa'),m:'plan',d:ds2,s:'17:00',e:'18:30',p:3,b:0,q:'chat',w:false,n:'Kerem (örnek)',k:48,c:now}
+ {id:'s1',sample:1,v:2,kind:'offer',f:P('odtu'),t:P('lefkosa'),m:'plan',d:ds2,s:'08:00',e:'08:30',p:3,b:1,q:'any',w:false,n:'Elif (örnek)',car:'Beyaz Corolla · ABC 123',k:51,c:now},
+ {id:'s2',sample:1,v:2,kind:'req',f:P('odtu'),t:P('guzelyurt'),m:'now',p:1,b:0,q:'quiet',w:true,n:'Selin (örnek)',k:8,c:now-20*60e3},
+ {id:'s3',sample:1,v:2,kind:'req',f:P('kalkanli'),t:P('ercan'),m:'plan',d:ds2,s:'17:00',e:'18:30',p:2,b:1,q:'chat',w:false,n:'Kerem (örnek)',nt:'yurtların önü',k:66,c:now}
 ];
-SAMPLES.forEach(s=>{s.sg=calc(s.k).sug;s.o=s.sg+(s.id==='s2'?50:s.id==='s3'?100:0)});
+SAMPLES.forEach(s=>{s.sg=calc(s.k,s.p).sug;s.o=s.sg});
 
 /* ---------- create ---------- */
 $('#create').onclick=async()=>{
  if(!F.f||!F.t||!(F.k>0))return toast('Alınış ve varış noktasını seç');
- const n=$('#name').value.trim(),ph=$('#phone').value.trim();
+ const n=$('#name').value.trim(),ph=$('#phone').value.trim(),car=$('#car').value.trim();
+ if(!$('#cKvkk').checked)return toast('Aydınlatma metnini onaylaman gerekiyor');
+ if(F.role==='offer'){if(!$('#cDrv').checked)return toast('“Zaten gidiyorum, kâr amacım yok” kutusunu onayla');if(!n||!car)return toast('Sürücü ilanı için adını ve araç/plakanı yaz');if(!waNum(ph))return toast('Yolcuların sana ulaşması için WhatsApp numaran gerekli')}
  if(F.m==='plan'){const d=$('#date').value,s=$('#ts').value,e=$('#te').value;
   if(!d||!s||!e)return toast('Gün ve saat aralığını seç');if(e<=s)return toast('“En geç” saati “en erken”den sonra olmalı');
   if(new Date(`${d}T${e}`).getTime()<Date.now())return toast('Bu saat aralığı geçmiş')}
  if(ph&&!waNum(ph))return toast('WhatsApp numarasını kontrol et (ör. 0533 123 45 67)');
- store.set('me',{n,ph});
- const c=calc(F.k);
- const r={id:rid(),tok:rtok(),f:F.f,t:F.t,nt:$('#note').value.trim().slice(0,60),m:F.m,d:$('#date').value,s:$('#ts').value,e:$('#te').value,p:F.p,b:F.b,q:F.q,w:F.w,n,ph:waNum(ph),k:F.k,sg:c.sug,o:F.offer,c:Date.now(),mine:1,st:'open'};
- if(r.m==='now'){delete r.d;delete r.s;delete r.e}if(!r.nt)delete r.nt;
+ store.set('me',{n,ph});if(car){const dd=store.get('driver',{});store.set('driver',{...dd,n:dd.n||n,car})}
+ const c=calc(F.k,F.p);if(F.offer>c.sug)F.offer=c.sug;
+ const r={id:rid(),tok:rtok(),kind:F.role,v:2,car:F.role==='offer'?car:undefined,f:F.f,t:F.t,nt:$('#note').value.trim().slice(0,60),m:F.m,d:$('#date').value,s:$('#ts').value,e:$('#te').value,p:F.p,b:F.b,q:F.q,w:F.w,n,ph:waNum(ph),k:F.k,sg:c.sug,o:F.offer,c:Date.now(),mine:1,st:'open'};
+ if(r.m==='now'){delete r.d;delete r.s;delete r.e}if(!r.nt)delete r.nt;if(!r.car)delete r.car;
  const btn=$('#create');btn.disabled=true;btn.textContent='Kaydediliyor…';
  try{await sb('requests',{method:'POST',headers:{Prefer:'return=minimal'},body:JSON.stringify({id:r.id,expires_at:expAt(r),data:payload(r),phone:r.ph||null,owner_token:r.tok})});r.srv=1;ONLINE=true;ev('create',r.id)}
  catch(e){toast('Sunucuya kaydedilemedi — talep yalnızca link ile paylaşılabilir')}
@@ -508,48 +547,55 @@ function miniMap(r){if(!hasL())return;
 
 /* ---------- take (driver) ---------- */
 function take(r){
- const d=store.get('driver',{});
- openSheet(`<h2>Bu yolculuğu al</h2>
+ const d=store.get('driver',{}),me=store.get('me',{}),o=isOffer(r),pp=perP(r);
+ openSheet(`<h2>${o?'Bu yolculuğa katıl':'Bu yolcuyu al'}</h2>
  <div class="req" style="margin:8px 0 10px">${cardInner(r)}<div class="mini" id="mini"></div><a class="btn g sm" href="${gmap(r)}" target="_blank" rel="noopener">Google Maps'te rotayı aç</a></div>
- ${!d.n||!d.car?`<div class="warn"><b>Sürücü profilin eksik.</b> Adını, aracını ve plakanı yazarsan yolcu sana daha çok güvenir.
+ ${o?`<div class="field"><label class="l" for="tkName">Adın</label><input type="text" id="tkName" maxlength="24" placeholder="Adın" value="${esc(me.n||'')}"></div>`
+  :`${!d.n||!d.car?`<div class="warn"><b>Sürücü bilgilerin eksik.</b> Yolcu kiminle yolculuk yapacağını bilmeli.
    <div style="display:grid;gap:8px;margin-top:10px"><input type="text" id="tkName" maxlength="24" placeholder="Adın" value="${esc(d.n||'')}"><input type="text" id="tkCar" maxlength="40" placeholder="Araç ve plaka (ör. Beyaz Corolla · ABC 123)" value="${esc(d.car||'')}"></div></div>`:''}
+   <label class="cons"><input type="checkbox" id="tkRule"><span>Bu yolculuğu <b>zaten yapıyorum</b>; yolcudan en fazla <b>${pp>0?fmt(pp):'0 TL'}</b> masraf payı isteyeceğim, kâr amacı gütmüyorum.</span></label>`}
  <div class="warn" style="background:#f1f5f9;border-color:#e2e8f0;color:#334155"><b>Güvenlik — test sürümü:</b> Kimlik doğrulaması henüz yok. Buluşmadan önce isim ve plakayı teyit edin, yolculuk boyunca canlı konumunuzu bir yakınınızla WhatsApp'tan paylaşın. Acil durumda Polis 155, Ambulans 112.</div>
  <div class="btns">
-  ${r.sample?'<button class="btn g" disabled>Örnek talep — gerçek kişi yok</button>':(r.ph||r.srv)?'<button class="btn w" id="tkGo">Alırım — WhatsApp\'tan yaz</button>':'<div class="note" style="margin:0">Yolcu numara eklememiş. Talebi paylaştığı WhatsApp grubundan ona yaz.</div>'}
-  <button class="btn g sm" id="tkCopy">Talebi kopyala (başka gruba at)</button>
+  ${r.sample?'<button class="btn g" disabled>Örnek ilan — gerçek kişi yok</button>':(r.ph||r.srv)?`<button class="btn w" id="tkGo">${o?'Yer iste':'Alırım'} — WhatsApp'tan yaz</button>`:'<div class="note" style="margin:0">Numara eklenmemiş. İlanı paylaşıldığı WhatsApp grubundan yaz.</div>'}
+  <button class="btn g sm" id="tkCopy">İlanı kopyala (başka gruba at)</button>
  </div>`);
  miniMap(r);
  const g=$('#tkGo');
- if(g)g.onclick=()=>{let dd=store.get('driver',{});if($('#tkName')){dd={...dd,n:$('#tkName').value.trim(),car:$('#tkCar').value.trim()};store.set('driver',dd);loadDriver()}
-  const m=`Merhaba${r.n?' '+r.n:''}, Borkal'daki ${short(r.f.l)} → ${short(r.t.l)} (${whenTxt(r)}) talebini gördüm. ${fmt(r.o)}'ye alabilirim.${dd.n?` Ben ${dd.n}.`:''}${dd.car?` Araç: ${dd.car}.`:''}`;
+ if(g)g.onclick=()=>{let m;
+  if(o){const n=$('#tkName').value.trim();store.set('me',{...me,n});
+   m=`Merhaba${r.n?' '+r.n:''}, Borkal'daki ${short(r.f.l)} → ${short(r.t.l)} (${whenTxt(r)}) ilanını gördüm. ${n?`Ben ${n}, `:''}bir kişilik yer istiyorum; kişi başı ${pp>0?fmt(pp):'masraf payı'} uygun.`}
+  else{if(!$('#tkRule').checked){toast('Önce “zaten gidiyorum” kutusunu onayla');return}
+   let dd=store.get('driver',{});if($('#tkName')){dd={...dd,n:$('#tkName').value.trim(),car:$('#tkCar').value.trim()};if(!dd.n||!dd.car){toast('Adını ve araç/plakanı yaz');return}store.set('driver',dd);loadDriver()}
+   m=`Merhaba${r.n?' '+r.n:''}, Borkal'daki ${short(r.f.l)} → ${short(r.t.l)} (${whenTxt(r)}) talebini gördüm. Ben de o yöne gidiyorum; kişi başı ${pp>0?fmt(pp):'ücretsiz'} masraf payıyla alabilirim.${dd.n?` Ben ${dd.n}.`:''}${dd.car?` Araç: ${dd.car}.`:''}`}
   if(r.ph){window.open(`https://wa.me/${r.ph}?text=${encodeURIComponent(m)}`,'_blank','noopener');return}
-  const w=window.open('about:blank','_blank');g.disabled=true;g.textContent='Bağlanıyor…';
-  rpc('get_contact',{p_id:r.id}).then(ph=>{g.disabled=false;g.textContent="Alırım — WhatsApp'tan yaz";
-   if(!ph){if(w)w.close();toast('Bu talep artık açık değil ya da yolcu numara eklememiş');pull();return}
+  const w=window.open('about:blank','_blank');g.disabled=true;const lbl=g.textContent;g.textContent='Bağlanıyor…';
+  rpc('get_contact',{p_id:r.id}).then(ph=>{g.disabled=false;g.textContent=lbl;
+   if(!ph){if(w)w.close();toast('Bu ilan artık açık değil ya da numara eklenmemiş');pull();return}
    const u=`https://wa.me/${ph}?text=${encodeURIComponent(m)}`;if(w)w.location.href=u;else location.href=u})
-  .catch(()=>{if(w)w.close();g.disabled=false;g.textContent="Alırım — WhatsApp'tan yaz";toast('Sunucuya ulaşılamadı, tekrar dene')})};
+  .catch(()=>{if(w)w.close();g.disabled=false;g.textContent=lbl;toast('Sunucuya ulaşılamadı, tekrar dene')})};
  $('#tkCopy').onclick=async()=>toast(await copy(message(r))?'Kopyalandı':'Kopyalanamadı');
 }
 
 /* ---------- board ---------- */
-let fd='all',focusId=null;
+let fd='all',fk='all',focusId=null;
 function cardInner(r){
  const ex=expired(r),extra=r.o-r.sg;
- return `<div class="rt"><div style="min-width:0"><h3>${esc(short(r.f.l))} → ${esc(short(r.t.l))}</h3><div class="when">${esc(whenTxt(r))} · ~${r.k} km${r.nt?` · 📌 ${esc(r.nt)}`:''}</div></div>
-  <div class="pr"><b>${fmt(r.o)}</b><small>${extra>0?`önerilen ${fmt(r.sg)}`:'önerilen fiyat'}</small></div></div>
-  <div class="tags">${r.m==='now'?'<span class="tag t">Şimdi</span>':'<span class="tag">Planlı</span>'}${extra>0?`<span class="tag a">+${fmt(extra)} teklif</span>`:''}${prefTxt(r).map(t=>`<span class="tag${t.includes('kadın')?' v':''}">${esc(t)}</span>`).join('')}${r.sample?'<span class="tag r">örnek</span>':''}${ex?'<span class="tag r">süresi geçti</span>':''}</div>
-  ${r.n?`<div class="who"><span class="av">${esc(r.n[0].toUpperCase())}</span>${esc(r.n)}</div>`:''}`;
+ const pp=perP(r);return `${isOffer(r)?'<span class="kind offer">🚗 Sürücü ilanı</span>':'<span class="kind req">🙋 Yolcu arıyor</span>'}<div class="rt"><div style="min-width:0"><h3>${esc(short(r.f.l))} → ${esc(short(r.t.l))}</h3><div class="when">${esc(whenTxt(r))} · ~${r.k} km${r.nt?` · 📌 ${esc(r.nt)}`:''}</div></div>
+  <div class="pr"><b>${pp>0?fmt(pp):'Ücretsiz'}</b><small>${isOffer(r)?'koltuk başı':'kişi başı'}</small></div></div>
+  <div class="tags">${r.m==='now'?'<span class="tag t">Şimdi</span>':'<span class="tag">Planlı</span>'}${!r.v&&extra>0?`<span class="tag a">+${fmt(extra)} teklif</span>`:''}${prefTxt(r).map(t=>`<span class="tag${t.includes('kadın')?' v':''}">${esc(t)}</span>`).join('')}${r.sample?'<span class="tag r">örnek</span>':''}${ex?'<span class="tag r">süresi geçti</span>':''}</div>
+  ${r.n?`<div class="who"><span class="av">${esc(r.n[0].toUpperCase())}</span>${esc(r.n)}${isOffer(r)&&r.car?` · <span style="color:var(--muted)">${esc(r.car)}</span>`:''}</div>`:''}`;
 }
 function boardList(){const mine=MINE.filter(r=>r.st==='open'),ids=new Set(mine.map(r=>r.id));const rem=REMOTE.filter(r=>!ids.has(r.id));rem.forEach(r=>ids.add(r.id));return [...mine,...rem,...SEEN.filter(s=>!ids.has(s.id)),...($('#showSamples').checked?SAMPLES:[])].filter(r=>!expired(r))}
 function renderBoard(){
  const all=boardList();$('#hCount').textContent=all.length;
  all.forEach(r=>r._ar=area(r.t));
  const dests=[...new Set(all.map(r=>r._ar))];if(fd!=='all'&&!dests.includes(fd))fd='all';
- $('#fDest').innerHTML=`<button class="chip ${fd==='all'?'on':''}" data-fd="all">Tümü (${all.length})</button>`+dests.map(k=>`<button class="chip ${fd===k?'on':''}" data-fd="${esc(k)}">→ ${esc(k)}</button>`).join('');
- $$('[data-fd]').forEach(b=>b.onclick=()=>{fd=b.dataset.fd;renderBoard()});
- const list=all.filter(r=>fd==='all'||r._ar===fd).sort((a,b)=>(b.id===focusId)-(a.id===focusId)||(a.m==='now'?-1:0)-(b.m==='now'?-1:0));
+ const nO=all.filter(isOffer).length;
+ $('#fDest').innerHTML=`<button class="chip ${fk==='all'?'on':''}" data-fk="all">Tümü (${all.length})</button><button class="chip ${fk==='offer'?'on':''}" data-fk="offer">🚗 Sürücü ilanları (${nO})</button><button class="chip ${fk==='req'?'on':''}" data-fk="req">🙋 Yolcu talepleri (${all.length-nO})</button><span style="width:1px;background:var(--line);flex:none"></span><button class="chip ${fd==='all'?'on':''}" data-fd="all">Her yer</button>`+dests.map(k=>`<button class="chip ${fd===k?'on':''}" data-fd="${esc(k)}">→ ${esc(k)}</button>`).join('');
+ $$('[data-fd]').forEach(b=>b.onclick=()=>{fd=b.dataset.fd;renderBoard()});$$('[data-fk]').forEach(b=>b.onclick=()=>{fk=b.dataset.fk;renderBoard()});
+ const list=all.filter(r=>(fd==='all'||r._ar===fd)&&(fk==='all'||(fk==='offer')===isOffer(r))).sort((a,b)=>(b.id===focusId)-(a.id===focusId)||(a.m==='now'?-1:0)-(b.m==='now'?-1:0));
  $('#board').innerHTML=list.length?list.map(r=>`<div class="req ${r.id===focusId?'hl':''}" id="rq-${esc(r.id)}">${cardInner(r)}
-  <div class="btns2">${r.mine?`<button class="btn g sm" data-sh="${esc(r.id)}">Paylaş</button><button class="btn g sm" data-v2="mine">Talebim</button>`:`<button class="btn p sm" data-tk="${esc(r.id)}">Haritada gör · Alırım</button><button class="btn g sm" data-cp="${esc(r.id)}">Kopyala</button>`}</div></div>`).join('')
+  <div class="btns2">${r.mine?`<button class="btn g sm" data-sh="${esc(r.id)}">Paylaş</button><button class="btn g sm" data-v2="mine">Talebim</button>`:`<button class="btn p sm" data-tk="${esc(r.id)}">${isOffer(r)?'Haritada gör · Yer iste':'Haritada gör · Alırım'}</button><button class="btn g sm" data-cp="${esc(r.id)}">Kopyala</button>`}</div></div>`).join('')
   :`<div class="empty">Şu an açık talep yok.<br><br><button class="btn p sm" data-v2="talep" style="max-width:220px;margin:0 auto">Talep oluştur</button></div>`;
  const find=id=>all.find(r=>r.id===id);
  $$('[data-tk]').forEach(b=>b.onclick=()=>take(find(b.dataset.tk)));
@@ -570,12 +616,12 @@ function renderMine(){
  $$('[data-msh]').forEach(b=>b.onclick=()=>share(f(b.dataset.msh)));
  $$('[data-mst]').forEach(b=>b.onclick=()=>{const [id,st]=b.dataset.mst.split(':');const r=f(id);r.st=st;saveAll();if(r.srv&&r.tok)rpc('set_status',{p_id:id,p_token:r.tok,p_status:st}).then(()=>pull()).catch(()=>toast('Sunucuda güncellenemedi; internet gelince tekrar dene'));toast(st==='match'?'İyi yolculuklar! Canlı konumunu paylaşmayı unutma':'Talep iptal edildi')});
  $$('[data-del]').forEach(b=>b.onclick=()=>{if(b.dataset.sure){const r=f(b.dataset.del);if(r&&r.srv&&r.tok&&r.st==='open')rpc('set_status',{p_id:r.id,p_token:r.tok,p_status:'cancel'}).catch(()=>{});MINE=MINE.filter(r=>r.id!==b.dataset.del);saveAll();pull()}else{b.dataset.sure=1;b.textContent='Emin misin?';setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;b.textContent='Sil'}},2500)}});
- $$('[data-again]').forEach(b=>b.onclick=()=>{const r=f(b.dataset.again);Object.assign(F,{f:r.f,t:r.t,m:r.m,p:r.p,b:r.b,q:r.q,w:r.w});$('#note').value=r.nt||'';initTimes();updateDist();go('talep');toast('Bilgiler dolduruldu, saati kontrol et')});
+ $$('[data-again]').forEach(b=>b.onclick=()=>{const r=f(b.dataset.again);setRole(r.kind==='offer'?'offer':'req');Object.assign(F,{f:r.f,t:r.t,m:r.m,p:r.p,b:r.b,q:r.q,w:r.w});$('#note').value=r.nt||'';initTimes();updateDist();go('talep');toast('Bilgiler dolduruldu, saati kontrol et')});
  if($('#mGo'))$('#mGo').onclick=()=>go('talep');
 }
 
 /* ---------- settings ---------- */
-const KMAP={kFuel:'fuel',kCons:'cons',kWear:'wear',kLabor:'labor',kOpen:'open',kMin:'min',kRet:'ret'};
+const KMAP={kFuel:'fuel',kCons:'cons',kWear:'wear'};
 function loadK(){for(const [id,k] of Object.entries(KMAP))$('#'+id).value=K[k]}
 for(const [id,k] of Object.entries(KMAP))$('#'+id).oninput=e=>{const v=parseFloat(e.target.value);if(!isNaN(v)&&v>=0){K[k]=v;if(k==='fuel')K.fuelManual=true;store.set('k',K);F.offer=null;syncForm();fuelInfo()}};
 $('#kReset').onclick=()=>{K={...KDEF,fuel:FUEL?FUEL.benzin95:KDEF.fuel};store.set('k',K);loadK();F.offer=null;syncForm();fuelInfo();toast('Varsayılan değerler geri yüklendi')};
@@ -623,6 +669,7 @@ $('#installBtn').onclick=async()=>{if(!deferred)return;deferred.prompt();await d
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 
 SEEN=SEEN.filter(r=>!expired(r)||Date.now()-r.c<7*864e5);
+if(store.get('consent',0)===1)$('#cKvkk').checked=true;$('#cKvkk').onchange=e=>store.set('consent',e.target.checked?1:0);
 syncForm();renderBoard();renderMine();readHash();fuelInfo();loadFuel();pull();
 setInterval(()=>{if(document.visibilityState==='visible')pull()},20000);
 setInterval(()=>{if(document.visibilityState==='visible')loadFuel()},60000);
