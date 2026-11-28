@@ -371,7 +371,7 @@ function pick(which){
    err=>{$('#pkGps').textContent='📍 Konumumu kullan';toast(err.code===1?'Konum izni verilmedi — haritadan seçebilirsin':'Konum alınamadı, tekrar dene')},{enableHighAccuracy:true,timeout:12000,maximumAge:60000})};
  $('#pkForm').onsubmit=async e=>{e.preventDefault();const q=$('#pkQ').value.trim();if(q.length<3)return toast('En az 3 harf yaz');
   $('#pkRes').innerHTML='<div class="note" style="margin:0">Aranıyor…</div>';
-  try{const r=await fetch(`https://nominatim.openstreetmap.org/search?format=jsonv2&limit=6&accept-language=tr&countrycodes=cy&q=${encodeURIComponent(q)}`);const j=await r.json();
+  try{const r=await fetch(`https://nominatim.openstreetmap.org/search?format=jsonv2&limit=8&accept-language=tr&countrycodes=cy&q=${encodeURIComponent(q)}`);const seen=new Set();const j=(await r.json()).filter(x=>{const k=short(x.display_name);if(seen.has(k))return false;seen.add(k);return true}).slice(0,6);
    $('#pkRes').innerHTML=j.length?j.map((x,i)=>`<button data-i="${i}">${esc(short(x.display_name))}<small>${esc(x.display_name.split(',').slice(2,4).join(','))}</small></button>`).join(''):'<div class="note" style="margin:0">Sonuç yok. Haritada iğneyle seçmeyi dene.</div>';
    $$('#pkRes [data-i]').forEach(b=>b.onclick=()=>{const x=j[+b.dataset.i];mapPick(which,{a:r5(+x.lat),o:r5(+x.lon),l:short(x.display_name)},true)})}
   catch(e){$('#pkRes').innerHTML='<div class="note" style="margin:0">Arama şu an çalışmıyor. Haritadan seç ya da hızlı seçimi kullan.</div>'}};
