@@ -245,6 +245,8 @@ a.link{color:var(--teal2);font-weight:700}
     <div class="field" style="margin:0"><label class="l" for="kRet">Boş dönüş payı (yakıtın %'si)</label><input type="number" id="kRet" inputmode="numeric" min="0" max="100" step="10"></div>
     <button class="btn g sm" id="kReset" style="margin-top:12px">Varsayılan değerlere dön</button>
   </div>
+  <div class="card"><div class="rt"><h2 style="margin:0">Test istatistikleri</h2><button class="mini" id="stRef" style="padding:7px 12px;border-radius:9px;background:#eef2f7;font-weight:700;font-size:13px">Yenile</button></div>
+    <p style="font-size:13px;color:var(--muted);margin:4px 0 10px">Son 14 gün, tüm kullanıcılar. Kişisel veri içermez.</p><div id="stats" style="font-size:14px">—</div></div>
   <div class="card install" id="installCard" style="align-items:center;gap:12px">
     <div style="flex:1"><b>Ana ekrana ekle</b><div style="font-size:13.5px;color:var(--muted)">Borkal'ı uygulama gibi aç.</div></div>
     <button class="btn n sm" id="installBtn" style="width:auto;padding:0 18px">Ekle</button>
@@ -314,7 +316,7 @@ function calc(d){const fuel=d*K.cons/100*K.fuel*(1+K.ret/100),wear=d*K.wear,labo
 /* ---------- form state ---------- */
 const F={f:P('odtu'),t:null,k:null,src:null,min:null,m:'now',p:1,b:0,q:'any',w:false,offer:null};
 function initTimes(){const d=new Date();d.setMinutes(Math.ceil(d.getMinutes()/15)*15+30,0,0);const e=new Date(d.getTime()+3600e3);
- $('#date').value=`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;$('#date').min=$('#date').value;$('#ts').value=`${pad(d.getHours())}:${pad(d.getMinutes())}`;$('#te').value=`${pad(e.getHours())}:${pad(e.getMinutes())}`}
+ $('#date').value=`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;$('#date').min=$('#date').value;{const mx=new Date(Date.now()+13*864e5);$('#date').max=`${mx.getFullYear()}-${pad(mx.getMonth()+1)}-${pad(mx.getDate())}`}$('#ts').value=`${pad(d.getHours())}:${pad(d.getMinutes())}`;$('#te').value=`${pad(e.getHours())}:${pad(e.getMinutes())}`}
 initTimes();
 const me=store.get('me',{});$('#name').value=me.n||'';$('#phone').value=me.ph||'';
 let distReq=0;
@@ -407,7 +409,27 @@ $('#fBtn').onclick=()=>pick('f');$('#tBtn').onclick=()=>pick('t');
 const enc=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
 const dec=s=>JSON.parse(decodeURIComponent(escape(atob(s.replace(/-/g,'+').replace(/_/g,'/')))));
 const base=()=>location.origin+location.pathname;
-const link=r=>{const {mine,st,...x}=r;return `${base()}#r=${enc(x)}`};
+const link=r=>{if(r.srv)return `${base()}#t=${r.id}`;const {mine,st,tok,srv,remote,_ar,...x}=r;return `${base()}#r=${enc(x)}`};
+/* ---------- server (Supabase) ---------- */
+const SB='https://ewxcfoeaqskyatqctipq.supabase.co',SBK='sb_publishable_z9sY27AxHin8S-PExBSL-w_qY2In_3M';
+let ONLINE=null,REMOTE=[];
+async function sb(path,opt={}){const r=await fetch(SB+'/rest/v1/'+path,{...opt,headers:{apikey:SBK,'Content-Type':'application/json',...(opt.headers||{})}});
+ if(!r.ok){const t=await r.text().catch(()=>'');throw new Error(r.status+' '+t.slice(0,120))}const t=await r.text();return t?JSON.parse(t):null}
+const rpc=(fn,args)=>sb('rpc/'+fn,{method:'POST',body:JSON.stringify(args)});
+function ev(kind,id){if(ONLINE===false)return;sb('events',{method:'POST',headers:{Prefer:'return=minimal'},body:JSON.stringify({kind,req_id:id||null})}).catch(()=>{})}
+const rid=()=>{const a=crypto.getRandomValues(new Uint8Array(8));return [...a].map(x=>'abcdefghijkmnpqrstuvwxyz23456789'[x%32]).join('')};
+const rtok=()=>[...crypto.getRandomValues(new Uint8Array(16))].map(x=>x.toString(16).padStart(2,'0')).join('');
+function expAt(r){return new Date(r.m==='now'?r.c+3*3600e3:new Date(`${r.d}T${r.e}`).getTime()+30*60e3).toISOString()}
+function payload(r){const {ph,mine,st,tok,srv,remote,_ar,...x}=r;return x}
+async function pull(){try{const rows=await sb(`requests?select=id,data,status&status=eq.open&expires_at=gt.${encodeURIComponent(new Date().toISOString())}&order=created_at.desc&limit=150`);
+  ONLINE=true;REMOTE=rows.map(x=>{const r=normReq({...x.data,id:x.id});if(!r)return null;r.srv=1;r.remote=1;r.sg=+r.sg||r.o;return r}).filter(Boolean);
+  if(REMOTE.length&&!SAMPLE_TOUCHED)$('#showSamples').checked=false;
+  const ids=SEEN.map(r=>r.id).filter(id=>/^[a-z0-9]{6,12}$/.test(id));
+  if(ids.length){const st=await sb(`requests?select=id,status&id=in.(${ids.join(',')})`);const m=Object.fromEntries(st.map(x=>[x.id,x.status]));SEEN=SEEN.filter(r=>!r.srv||m[r.id]==='open');store.set('seen',SEEN)}
+ }catch(e){ONLINE=String(e.message).includes('PGRST205')?false:(ONLINE??false)}
+ renderBoard();netNote()}
+function netNote(){$('#boardNote').textContent=ONLINE?'Pano, herkesin açık taleplerini gösterir ve 20 saniyede bir yenilenir.':'Sunucuya şu an ulaşılamıyor: Pano bu cihazdaki talepleri ve WhatsApp\'tan açtığın talep linklerini gösteriyor.'}
+let SAMPLE_TOUCHED=false;
 function waNum(p){let d=String(p||'').replace(/\D/g,'');if(!d)return'';if(d.startsWith('00'))d=d.slice(2);if(d.startsWith('0'))d='90'+d.slice(1);if(d.length===10&&d.startsWith('5'))d='90'+d;return d.length>=11?d:''}
 const DAYS=['Pazar','Pazartesi','Salı','Çarşamba','Perşembe','Cuma','Cumartesi'];
 function dayName(ds){const t=new Date();t.setHours(0,0,0,0);const d=new Date(ds+'T00:00');const diff=Math.round((d-t)/864e5);return diff===0?'Bugün':diff===1?'Yarın':`${d.getDate()}.${pad(d.getMonth()+1)} ${DAYS[d.getDay()]}`}
@@ -440,7 +462,7 @@ const SAMPLES=[
 SAMPLES.forEach(s=>{s.sg=calc(s.k).sug;s.o=s.sg+(s.id==='s2'?50:s.id==='s3'?100:0)});
 
 /* ---------- create ---------- */
-$('#create').onclick=()=>{
+$('#create').onclick=async()=>{
  if(!F.f||!F.t||!(F.k>0))return toast('Alınış ve varış noktasını seç');
  const n=$('#name').value.trim(),ph=$('#phone').value.trim();
  if(F.m==='plan'){const d=$('#date').value,s=$('#ts').value,e=$('#te').value;
@@ -449,9 +471,13 @@ $('#create').onclick=()=>{
  if(ph&&!waNum(ph))return toast('WhatsApp numarasını kontrol et (ör. 0533 123 45 67)');
  store.set('me',{n,ph});
  const c=calc(F.k);
- const r={id:Math.random().toString(36).slice(2,9),f:F.f,t:F.t,nt:$('#note').value.trim().slice(0,60),m:F.m,d:$('#date').value,s:$('#ts').value,e:$('#te').value,p:F.p,b:F.b,q:F.q,w:F.w,n,ph:waNum(ph),k:F.k,sg:c.sug,o:F.offer,c:Date.now(),mine:1,st:'open'};
+ const r={id:rid(),tok:rtok(),f:F.f,t:F.t,nt:$('#note').value.trim().slice(0,60),m:F.m,d:$('#date').value,s:$('#ts').value,e:$('#te').value,p:F.p,b:F.b,q:F.q,w:F.w,n,ph:waNum(ph),k:F.k,sg:c.sug,o:F.offer,c:Date.now(),mine:1,st:'open'};
  if(r.m==='now'){delete r.d;delete r.s;delete r.e}if(!r.nt)delete r.nt;
- MINE.unshift(r);saveAll();share(r,true);
+ const btn=$('#create');btn.disabled=true;btn.textContent='Kaydediliyor…';
+ try{await sb('requests',{method:'POST',headers:{Prefer:'return=minimal'},body:JSON.stringify({id:r.id,expires_at:expAt(r),data:payload(r),phone:r.ph||null,owner_token:r.tok})});r.srv=1;ONLINE=true;ev('create',r.id)}
+ catch(e){toast('Sunucuya kaydedilemedi — talep yalnızca link ile paylaşılabilir')}
+ btn.disabled=false;btn.textContent='Talebi oluştur ve paylaş';
+ MINE.unshift(r);saveAll();share(r,true);pull();
 };
 
 /* ---------- share sheet ---------- */
@@ -466,8 +492,8 @@ function share(r,fresh){
   <button class="btn n" id="shCopy">WhatsApp'a kopyala (gruba yapıştır)</button>
   <div class="btns2"><button class="btn g sm" id="shLink">Sadece linki kopyala</button><button class="btn g sm" id="shBoard">Panoda gör</button></div>
  </div>`);
- $('#shWa').onclick=()=>window.open('https://wa.me/?text='+encodeURIComponent(m),'_blank','noopener');
- $('#shCopy').onclick=async()=>toast(await copy(m)?'Kopyalandı — WhatsApp grubuna yapıştır':'Kopyalanamadı, metni elle seç');
+ $('#shWa').onclick=()=>{ev('share',r.id);window.open('https://wa.me/?text='+encodeURIComponent(m),'_blank','noopener')};
+ $('#shCopy').onclick=async()=>{ev('share',r.id);toast(await copy(m)?'Kopyalandı — WhatsApp grubuna yapıştır':'Kopyalanamadı, metni elle seç')};
  $('#shLink').onclick=async()=>toast(await copy(link(r))?'Link kopyalandı':'Kopyalanamadı');
  $('#shBoard').onclick=()=>{closeSheet();go('pano',r.id)};
 }
@@ -489,14 +515,19 @@ function take(r){
    <div style="display:grid;gap:8px;margin-top:10px"><input type="text" id="tkName" maxlength="24" placeholder="Adın" value="${esc(d.n||'')}"><input type="text" id="tkCar" maxlength="40" placeholder="Araç ve plaka (ör. Beyaz Corolla · ABC 123)" value="${esc(d.car||'')}"></div></div>`:''}
  <div class="warn" style="background:#f1f5f9;border-color:#e2e8f0;color:#334155"><b>Güvenlik — test sürümü:</b> Kimlik doğrulaması henüz yok. Buluşmadan önce isim ve plakayı teyit edin, yolculuk boyunca canlı konumunuzu bir yakınınızla WhatsApp'tan paylaşın. Acil durumda Polis 155, Ambulans 112.</div>
  <div class="btns">
-  ${r.sample?'<button class="btn g" disabled>Örnek talep — gerçek kişi yok</button>':r.ph?'<button class="btn w" id="tkGo">Alırım — WhatsApp\'tan yaz</button>':'<div class="note" style="margin:0">Yolcu numara eklememiş. Talebi paylaştığı WhatsApp grubundan ona yaz.</div>'}
+  ${r.sample?'<button class="btn g" disabled>Örnek talep — gerçek kişi yok</button>':(r.ph||r.srv)?'<button class="btn w" id="tkGo">Alırım — WhatsApp\'tan yaz</button>':'<div class="note" style="margin:0">Yolcu numara eklememiş. Talebi paylaştığı WhatsApp grubundan ona yaz.</div>'}
   <button class="btn g sm" id="tkCopy">Talebi kopyala (başka gruba at)</button>
  </div>`);
  miniMap(r);
  const g=$('#tkGo');
  if(g)g.onclick=()=>{let dd=store.get('driver',{});if($('#tkName')){dd={...dd,n:$('#tkName').value.trim(),car:$('#tkCar').value.trim()};store.set('driver',dd);loadDriver()}
   const m=`Merhaba${r.n?' '+r.n:''}, Borkal'daki ${short(r.f.l)} → ${short(r.t.l)} (${whenTxt(r)}) talebini gördüm. ${fmt(r.o)}'ye alabilirim.${dd.n?` Ben ${dd.n}.`:''}${dd.car?` Araç: ${dd.car}.`:''}`;
-  window.open(`https://wa.me/${r.ph}?text=${encodeURIComponent(m)}`,'_blank','noopener')};
+  if(r.ph){window.open(`https://wa.me/${r.ph}?text=${encodeURIComponent(m)}`,'_blank','noopener');return}
+  const w=window.open('about:blank','_blank');g.disabled=true;g.textContent='Bağlanıyor…';
+  rpc('get_contact',{p_id:r.id}).then(ph=>{g.disabled=false;g.textContent="Alırım — WhatsApp'tan yaz";
+   if(!ph){if(w)w.close();toast('Bu talep artık açık değil ya da yolcu numara eklememiş');pull();return}
+   const u=`https://wa.me/${ph}?text=${encodeURIComponent(m)}`;if(w)w.location.href=u;else location.href=u})
+  .catch(()=>{if(w)w.close();g.disabled=false;g.textContent="Alırım — WhatsApp'tan yaz";toast('Sunucuya ulaşılamadı, tekrar dene')})};
  $('#tkCopy').onclick=async()=>toast(await copy(message(r))?'Kopyalandı':'Kopyalanamadı');
 }
 
@@ -509,7 +540,7 @@ function cardInner(r){
   <div class="tags">${r.m==='now'?'<span class="tag t">Şimdi</span>':'<span class="tag">Planlı</span>'}${extra>0?`<span class="tag a">+${fmt(extra)} teklif</span>`:''}${prefTxt(r).map(t=>`<span class="tag${t.includes('kadın')?' v':''}">${esc(t)}</span>`).join('')}${r.sample?'<span class="tag r">örnek</span>':''}${ex?'<span class="tag r">süresi geçti</span>':''}</div>
   ${r.n?`<div class="who"><span class="av">${esc(r.n[0].toUpperCase())}</span>${esc(r.n)}</div>`:''}`;
 }
-function boardList(){return [...MINE.filter(r=>r.st==='open'),...SEEN.filter(s=>!MINE.some(m=>m.id===s.id)),...($('#showSamples').checked?SAMPLES:[])].filter(r=>!expired(r))}
+function boardList(){const mine=MINE.filter(r=>r.st==='open'),ids=new Set(mine.map(r=>r.id));const rem=REMOTE.filter(r=>!ids.has(r.id));rem.forEach(r=>ids.add(r.id));return [...mine,...rem,...SEEN.filter(s=>!ids.has(s.id)),...($('#showSamples').checked?SAMPLES:[])].filter(r=>!expired(r))}
 function renderBoard(){
  const all=boardList();$('#hCount').textContent=all.length;
  all.forEach(r=>r._ar=area(r.t));
@@ -526,7 +557,7 @@ function renderBoard(){
  $$('[data-sh]').forEach(b=>b.onclick=()=>share(find(b.dataset.sh)));
  $$('[data-v2]').forEach(b=>b.onclick=()=>go(b.dataset.v2));
 }
-$('#showSamples').onchange=renderBoard;
+$('#showSamples').onchange=()=>{SAMPLE_TOUCHED=true;renderBoard()};
 
 /* ---------- mine ---------- */
 const ST={open:['Açık','st-open'],match:['Eşleşti','st-match'],cancel:['İptal','st-cancel']};
@@ -537,8 +568,8 @@ function renderMine(){
   :`<div class="empty">Henüz talep oluşturmadın.<br><br><button class="btn p sm" id="mGo" style="max-width:220px;margin:0 auto">Talep oluştur</button></div>`;
  const f=id=>MINE.find(r=>r.id===id);
  $$('[data-msh]').forEach(b=>b.onclick=()=>share(f(b.dataset.msh)));
- $$('[data-mst]').forEach(b=>b.onclick=()=>{const [id,st]=b.dataset.mst.split(':');f(id).st=st;saveAll();toast(st==='match'?'İyi yolculuklar! Canlı konumunu paylaşmayı unutma':'Talep iptal edildi')});
- $$('[data-del]').forEach(b=>b.onclick=()=>{if(b.dataset.sure){MINE=MINE.filter(r=>r.id!==b.dataset.del);saveAll()}else{b.dataset.sure=1;b.textContent='Emin misin?';setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;b.textContent='Sil'}},2500)}});
+ $$('[data-mst]').forEach(b=>b.onclick=()=>{const [id,st]=b.dataset.mst.split(':');const r=f(id);r.st=st;saveAll();if(r.srv&&r.tok)rpc('set_status',{p_id:id,p_token:r.tok,p_status:st}).then(()=>pull()).catch(()=>toast('Sunucuda güncellenemedi; internet gelince tekrar dene'));toast(st==='match'?'İyi yolculuklar! Canlı konumunu paylaşmayı unutma':'Talep iptal edildi')});
+ $$('[data-del]').forEach(b=>b.onclick=()=>{if(b.dataset.sure){const r=f(b.dataset.del);if(r&&r.srv&&r.tok&&r.st==='open')rpc('set_status',{p_id:r.id,p_token:r.tok,p_status:'cancel'}).catch(()=>{});MINE=MINE.filter(r=>r.id!==b.dataset.del);saveAll();pull()}else{b.dataset.sure=1;b.textContent='Emin misin?';setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;b.textContent='Sil'}},2500)}});
  $$('[data-again]').forEach(b=>b.onclick=()=>{const r=f(b.dataset.again);Object.assign(F,{f:r.f,t:r.t,m:r.m,p:r.p,b:r.b,q:r.q,w:r.w});$('#note').value=r.nt||'';initTimes();updateDist();go('talep');toast('Bilgiler dolduruldu, saati kontrol et')});
  if($('#mGo'))$('#mGo').onclick=()=>go('talep');
 }
@@ -552,15 +583,31 @@ function loadDriver(){const d=store.get('driver',{});$('#dName').value=d.n||'';$
 ['dName','dCar','dPhone'].forEach(id=>$('#'+id).oninput=()=>store.set('driver',{n:$('#dName').value.trim(),car:$('#dCar').value.trim(),ph:$('#dPhone').value.trim()}));
 loadK();loadDriver();
 
+const SK={create:'Talep',share:'Paylaşım',open_link:'Link açılma',take:'Alırım (iletişim)',match:'Eşleşme',cancel:'İptal'};
+async function loadStats(){$('#stats').textContent='Yükleniyor…';try{const rows=await rpc('stats',{p_days:14});const tot={};const days={};
+ rows.forEach(x=>{tot[x.kind]=(tot[x.kind]||0)+ +x.n;(days[x.day]=days[x.day]||{})[x.kind]=+x.n});
+ $('#stats').innerHTML=`<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px">${Object.entries(SK).map(([k,l])=>`<div style="background:var(--bg);border-radius:10px;padding:8px"><b style="font-size:20px">${tot[k]||0}</b><div style="font-size:12px;color:var(--muted)">${l}</div></div>`).join('')}</div>`+
+ (Object.keys(days).length?`<div style="font-size:12.5px;color:var(--muted)">${Object.entries(days).slice(0,7).map(([d,v])=>`${esc(d)}: ${v.create||0} talep · ${v.take||0} alırım · ${v.match||0} eşleşme`).join('<br>')}</div>`:'<div style="color:var(--muted)">Henüz veri yok.</div>')}
+ catch(e){$('#stats').textContent='İstatistik alınamadı (sunucu kurulumu tamamlanmamış olabilir).'}}
+$('#stRef').onclick=loadStats;
 /* ---------- nav ---------- */
 function go(v,focus){$$('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));$$('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
- if(v==='pano'){focusId=focus||null;renderBoard();if(focus){const el=document.getElementById('rq-'+focus);if(el)el.scrollIntoView({block:'center'});return}}
- if(v==='mine')renderMine();scrollTo(0,0)}
+ if(v==='pano'){focusId=focus||null;renderBoard();pull();if(focus){const el=document.getElementById('rq-'+focus);if(el)el.scrollIntoView({block:'center'});return}}
+ if(v==='mine')renderMine();if(v==='set')loadStats();scrollTo(0,0)}
 $$('.tabs button').forEach(b=>b.onclick=()=>go(b.dataset.v));
 $('#hBoard').onclick=()=>go('pano');
 
 /* ---------- incoming link ---------- */
-function readHash(){const m=location.hash.match(/#r=([\w-]+)/);if(!m)return;
+async function readHash(){const t=location.hash.match(/#t=([a-z0-9]{6,12})/);
+ if(t){history.replaceState(null,'',location.pathname);ev('open_link',t[1]);
+  try{const rows=await sb(`requests?select=id,data,status,expires_at&id=eq.${t[1]}`);ONLINE=true;
+   if(!rows.length){toast('Bu talep bulunamadı (süresi dolmuş olabilir)');go('pano');return}
+   const x=rows[0];const r=normReq({...x.data,id:x.id});if(!r)throw 0;r.srv=1;r.remote=1;r.sg=+r.sg||r.o;
+   if(x.status!=='open'){toast(x.status==='match'?'Bu talep için sürücü bulunmuş ✅':'Bu talep yolcu tarafından iptal edildi');go('pano');return}
+   if(!SEEN.some(s=>s.id===r.id)&&!MINE.some(s=>s.id===r.id)){SEEN.unshift(r);SEEN=SEEN.slice(0,30);store.set('seen',SEEN)}
+   go('pano',r.id);if(expired(r))toast('Bu talebin süresi geçmiş');else setTimeout(()=>take(r),250)}
+  catch(e){toast('Talep yüklenemedi, internetini kontrol et');go('pano')}return}
+ const m=location.hash.match(/#r=([\w-]+)/);if(!m)return;ev('open_link');
  try{let r=dec(m[1]);if(typeof r.o!=='number')throw 0;r=normReq(r);if(!r)throw 0;
   r.id=String(r.id||'x').slice(0,12);r.n=String(r.n||'').slice(0,24);r.nt=r.nt?String(r.nt).slice(0,60):undefined;r.ph=waNum(r.ph);r.sg=+r.sg||r.o;delete r.mine;delete r.sample;
   if(!SEEN.some(s=>s.id===r.id)&&!MINE.some(s=>s.id===r.id)){SEEN.unshift(r);SEEN=SEEN.slice(0,30);store.set('seen',SEEN)}
@@ -576,7 +623,8 @@ $('#installBtn').onclick=async()=>{if(!deferred)return;deferred.prompt();await d
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 
 SEEN=SEEN.filter(r=>!expired(r)||Date.now()-r.c<7*864e5);
-syncForm();renderBoard();renderMine();readHash();fuelInfo();loadFuel();
+syncForm();renderBoard();renderMine();readHash();fuelInfo();loadFuel();pull();
+setInterval(()=>{if(document.visibilityState==='visible')pull()},20000);
 setInterval(()=>{if(document.visibilityState==='visible')loadFuel()},60000);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')loadFuel()});
 }
