@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Borkal — Yol Panosu</title>
+<meta name="description" content="ODTÜ KKK için yolculuk talebi oluştur, fiyatını belirle, WhatsApp gruplarına tek dokunuşla paylaş.">
+<meta name="theme-color" content="#0b1b33">
+<meta property="og:title" content="Borkal — Yol Panosu">
+<meta property="og:description" content="ODTÜ KKK'dan nereye gidiyorsun? Talebini oluştur, önerilen fiyatı gör, WhatsApp'ta paylaş.">
+<meta property="og:image" content="https://borakalkan00.github.io/borkal/og.png">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<style>
+:root{--navy:#0b1b33;--navy2:#12284a;--ink:#0f172a;--muted:#5b6b82;--line:#e3e9f1;--bg:#f3f6fa;--teal:#14b8a6;--teal2:#0d9488;--tealSoft:#e6faf7;--violet:#8b5cf6;--violetSoft:#f3efff;--amber:#f59e0b;--amberSoft:#fff7e6;--red:#ef4444;--redSoft:#fef2f2;--wa:#25d366}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:#dde5ef;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+.app{max-width:520px;margin:0 auto;min-height:100%;background:var(--bg);display:flex;flex-direction:column;box-shadow:0 0 40px rgba(11,27,51,.08)}
+header{position:sticky;top:0;z-index:20;background:var(--navy);color:#fff;padding:calc(10px + env(safe-area-inset-top)) 16px 10px;display:flex;align-items:center;gap:10px}
+.logo{display:flex;align-items:center;gap:8px;font-weight:800;font-size:18px}
+.logo svg{width:26px;height:26px}
+header .sp{flex:1}
+.hbtn{display:flex;align-items:center;gap:6px;padding:8px 12px;border-radius:10px;background:rgba(255,255,255,.1);font-weight:700;font-size:13px;min-height:40px}
+.hbtn .dot{min-width:20px;height:20px;border-radius:99px;background:var(--teal);color:#04241f;font-size:12px;display:grid;place-items:center;padding:0 5px}
+main{flex:1;padding:16px 16px calc(96px + env(safe-area-inset-bottom))}
+.view{display:none}.view.on{display:block}
+h1{font-size:24px;line-height:1.2;letter-spacing:-.02em}
+h2{font-size:17px;margin-bottom:10px}
+.sub{color:var(--muted);font-size:14.5px;margin:4px 0 16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px}
+label.l{display:block;font-size:13px;font-weight:700;color:var(--muted);margin:0 0 6px}
+.field{margin-bottom:14px}
+select,input[type=text],input[type=tel],input[type=date],input[type=time],input[type=number]{width:100%;min-height:48px;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;background:#fff;font-size:16px;outline:0}
+select:focus,input:focus{border-color:var(--teal)}
+.route{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:end}
+.swap{width:44px;height:48px;border-radius:12px;background:#eef2f7;font-size:18px;font-weight:800}
+.seg{display:flex;background:#e9eef5;border-radius:12px;padding:4px;gap:4px}
+.seg button{flex:1;min-height:40px;border-radius:9px;font-weight:700;font-size:14px;color:var(--muted)}
+.seg button.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.row3{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:40px;padding:8px 13px;border-radius:999px;border:1.5px solid var(--line);background:#fff;font-size:14px;font-weight:600}
+.chip.on{border-color:var(--teal);background:var(--tealSoft);color:var(--teal2)}
+.chip.v.on{border-color:var(--violet);background:var(--violetSoft);color:#6d28d9}
+.stepper{display:flex;align-items:center;border:1.5px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;min-height:48px}
+.stepper button{width:48px;height:48px;font-size:22px;font-weight:700;background:#f4f7fb}
+.stepper span{flex:1;text-align:center;font-weight:800}
+.price{background:linear-gradient(160deg,var(--navy),var(--navy2));color:#fff;border:0}
+.price .lbl{color:#9fb1c9;font-size:13px;font-weight:600}
+.price .big{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:8px 0 4px}
+.price .big b{font-size:38px;letter-spacing:-.03em;line-height:1}
+.price .pm{display:flex;gap:8px}
+.price .pm button{width:52px;height:48px;border-radius:12px;background:rgba(255,255,255,.12);color:#fff;font-size:15px;font-weight:800}
+.price .pm button:disabled{opacity:.35}
+.price .hint{font-size:13.5px;color:#c3cfe0}
+.price .hint b{color:#5eead4}
+details.bd{margin-top:10px;font-size:13px;color:#c3cfe0}
+details.bd summary{cursor:pointer;font-weight:700;color:#dbe6f3;list-style:none;min-height:32px;display:flex;align-items:center}
+details.bd summary::-webkit-details-marker{display:none}
+.bdl{display:flex;justify-content:space-between;padding:3px 0;border-bottom:1px dashed rgba(255,255,255,.1)}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:52px;border-radius:14px;font-weight:800;font-size:16px}
+.btn.p{background:var(--teal);color:#04241f}
+.btn.n{background:var(--navy);color:#fff}
+.btn.g{background:#e9eef5;color:var(--ink)}
+.btn.w{background:var(--wa);color:#05361a}
+.btn.sm{min-height:42px;font-size:14px;border-radius:11px}
+.btn:disabled{opacity:.45}
+.btns{display:grid;gap:8px}
+.btns2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.req{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px}
+.req.hl{border-color:var(--teal);box-shadow:0 0 0 3px rgba(20,184,166,.15)}
+.rt{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.rt h3{font-size:16.5px;line-height:1.3}
+.rt .pr{text-align:right;flex:none}
+.rt .pr b{font-size:20px;display:block;line-height:1.1}
+.rt .pr small{font-size:12px;color:var(--muted)}
+.when{font-size:14px;color:var(--muted);margin:4px 0 8px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.tag{font-size:12px;font-weight:700;padding:3px 9px;border-radius:99px;background:#eef2f7;color:#334155}
+.tag.t{background:var(--tealSoft);color:var(--teal2)}.tag.v{background:var(--violetSoft);color:#6d28d9}.tag.a{background:var(--amberSoft);color:#b45309}.tag.r{background:var(--redSoft);color:#b91c1c}
+.who{display:flex;align-items:center;gap:8px;font-size:14px;margin-bottom:10px}
+.av{width:30px;height:30px;border-radius:50%;background:var(--violet);color:#fff;font-weight:800;font-size:12px;display:grid;place-items:center;flex:none}
+.filters{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin-bottom:12px;scrollbar-width:none}
+.filters::-webkit-scrollbar{display:none}
+.filters .chip{flex:none}
+.note{font-size:13px;color:var(--muted);background:#fff;border:1px dashed #cbd5e1;border-radius:12px;padding:10px 12px;margin-bottom:12px}
+.warn{background:var(--amberSoft);border:1px solid #fde3a7;color:#7c4a03;border-radius:12px;padding:12px;font-size:13.5px;margin:10px 0}
+.warn b{color:#5c3702}
+.empty{text-align:center;color:var(--muted);padding:28px 16px;background:#fff;border:1px dashed var(--line);border-radius:16px;font-size:14.5px}
+.tabs{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:520px;background:#fff;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);padding:6px 6px calc(6px + env(safe-area-inset-bottom));z-index:20}
+.tabs button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 2px;border-radius:12px;font-size:11.5px;font-weight:700;color:var(--muted);min-height:52px}
+.tabs button svg{width:22px;height:22px}
+.tabs button.on{color:var(--teal2);background:var(--tealSoft)}
+.sheet{position:fixed;inset:0;background:rgba(11,27,51,.5);z-index:40;display:none;align-items:flex-end;justify-content:center}
+.sheet.on{display:flex}
+.sheet .in{background:#fff;width:100%;max-width:520px;border-radius:22px 22px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom));max-height:92vh;overflow:auto;animation:up .25s ease}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+.grab{width:40px;height:5px;border-radius:9px;background:#cbd5e1;margin:0 auto 14px}
+pre.msg{white-space:pre-wrap;font:14px/1.5 system-ui,sans-serif;background:#e7fbe9;border:1px solid #bfeccb;border-radius:12px;padding:12px;margin:10px 0 14px;color:#0f3b1f;word-break:break-word}
+.toast{position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(30px);opacity:0;background:var(--ink);color:#fff;padding:11px 16px;border-radius:12px;font-weight:600;font-size:14px;transition:.25s;z-index:60;pointer-events:none;max-width:90vw;text-align:center}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+.stat{font-size:12px;font-weight:800;padding:3px 9px;border-radius:99px}
+.st-open{background:var(--tealSoft);color:var(--teal2)}.st-match{background:var(--violetSoft);color:#6d28d9}.st-old{background:#eef2f7;color:var(--muted)}.st-cancel{background:var(--redSoft);color:#b91c1c}
+.install{display:none}
+.install.on{display:flex}
+a.link{color:var(--teal2);font-weight:700}
+:focus-visible{outline:3px solid rgba(20,184,166,.45);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+  <button class="hbtn" id="hBoard" aria-label="Yol Panosu"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9h10M7 13h6"/></svg>Yol Panosu <span class="dot" id="hCount">0</span></button>
+  <span class="sp"></span>
+  <div class="logo"><svg viewBox="0 0 32 32"><path d="M16 2 4 7v8c0 7.5 5.1 13.4 12 15 6.9-1.6 12-7.5 12-15V7z" fill="#14b8a6"/><path d="M11 22 16 9l5 13" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>Borkal</div>
+</header>
+
+<main>
+<!-- TALEP -->
+<section class="view on" id="v-talep">
+  <h1>Nereye gidiyorsun?</h1>
+  <p class="sub">Talebini oluştur, önerilen fiyatı gör, istersen artır. Sürücüler Yol Panosu'nda ve WhatsApp gruplarında görsün.</p>
+  <div class="card">
+    <div class="route">
+      <div><label class="l" for="from">Nereden</label><select id="from"></select></div>
+      <button class="swap" id="swap" aria-label="Yer değiştir">⇅</button>
+      <div><label class="l" for="to">Nereye</label><select id="to"></select></div>
+    </div>
+    <div class="field" style="margin:14px 0 0">
+      <label class="l">Ne zaman?</label>
+      <div class="seg" id="mode"><button data-m="now" class="on">Şimdi</button><button data-m="plan">Planlı (saat aralığı)</button></div>
+    </div>
+    <div id="planBox" style="display:none;margin-top:12px">
+      <div class="row3">
+        <div><label class="l" for="date">Gün</label><input type="date" id="date"></div>
+        <div><label class="l" for="ts">En erken</label><input type="time" id="ts" step="900"></div>
+        <div><label class="l" for="te">En geç</label><input type="time" id="te" step="900"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="row2 field">
+      <div><label class="l">Kişi</label><div class="stepper"><button id="pMinus" aria-label="Azalt">−</button><span id="pVal">1</span><button id="pPlus" aria-label="Artır">+</button></div></div>
+      <div><label class="l">Bagaj</label><div class="seg" id="bag"><button data-b="0" class="on">Yok</button><button data-b="1">Var</button></div></div>
+    </div>
+    <label class="l">Tercihler</label>
+    <div class="chips">
+      <button class="chip" data-q="quiet">🤫 Sessiz yolculuk</button>
+      <button class="chip" data-q="chat">💬 Sohbet olabilir</button>
+      <button class="chip v" id="wPref">👩 Kadın sürücü tercihi</button>
+    </div>
+  </div>
+
+  <div class="card price">
+    <div class="lbl" id="kmLbl">Önerilen ücret</div>
+    <div class="big"><b id="offer">—</b><div class="pm"><button id="oMinus" aria-label="Teklifi azalt">−25</button><button id="oPlus" aria-label="Teklifi artır">+25</button></div></div>
+    <div class="hint" id="oHint"></div>
+    <details class="bd"><summary>Fiyat nasıl hesaplandı? ›</summary><div id="bd"></div></details>
+  </div>
+
+  <div class="card">
+    <div class="row2">
+      <div><label class="l" for="name">Adın</label><input type="text" id="name" placeholder="ör. Bora" maxlength="24" autocomplete="given-name"></div>
+      <div><label class="l" for="phone">WhatsApp numaran</label><input type="tel" id="phone" placeholder="05xx xxx xx xx" maxlength="18" autocomplete="tel"></div>
+    </div>
+    <p style="font-size:12.5px;color:var(--muted);margin-top:8px">Numaran, sürücünün sana WhatsApp'tan yazabilmesi için paylaşım linkinin içine eklenir. Linki paylaştığın gruptaki herkes görebilir.</p>
+  </div>
+
+  <button class="btn p" id="create">Talebi oluştur ve paylaş</button>
+</section>
+
+<!-- PANO -->
+<section class="view" id="v-pano">
+  <h1>Yol Panosu</h1>
+  <p class="sub">Şu anki ulaşım ihtiyaçları. Uygun olanı seç, “Alırım”a bas, yolcuya WhatsApp'tan yaz.</p>
+  <div class="filters" id="fDest"></div>
+  <div class="note" id="boardNote">Test sürümü: Pano bu cihazdaki taleplerini ve sana WhatsApp'tan gelen talep linklerini gösterir. Herkesin talebini tek bir panoda görmek için sunucu bağlantısı gerekir; o, bir sonraki adım.</div>
+  <div id="board"></div>
+  <label style="display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600;color:var(--muted);margin-top:6px;min-height:44px"><input type="checkbox" id="showSamples" checked style="width:20px;height:20px;accent-color:var(--teal)"> Örnek talepleri göster</label>
+</section>
+
+<!-- TALEPLERIM -->
+<section class="view" id="v-mine">
+  <h1>Taleplerim</h1>
+  <p class="sub">Oluşturduğun talepler. Sürücü bulunca “Eşleşti” olarak işaretle.</p>
+  <div id="mine"></div>
+</section>
+
+<!-- AYARLAR -->
+<section class="view" id="v-set">
+  <h1>Ayarlar</h1>
+  <p class="sub">Sürücü profilin ve fiyat hesabı.</p>
+  <div class="card">
+    <h2>Sürücü profilim</h2>
+    <p style="font-size:13.5px;color:var(--muted);margin:-4px 0 12px">“Alırım”a bastığında yolcuya giden mesajda kullanılır.</p>
+    <div class="field"><label class="l" for="dName">Adın</label><input type="text" id="dName" maxlength="24" placeholder="ör. Elif"></div>
+    <div class="field"><label class="l" for="dCar">Araç ve plaka</label><input type="text" id="dCar" maxlength="40" placeholder="ör. Beyaz Toyota Corolla · ABC 123"></div>
+    <div class="field" style="margin:0"><label class="l" for="dPhone">Telefon (isteğe bağlı)</label><input type="tel" id="dPhone" maxlength="18" placeholder="05xx xxx xx xx"></div>
+  </div>
+  <div class="card">
+    <h2>Fiyat hesabı</h2>
+    <p style="font-size:13.5px;color:var(--muted);margin:-4px 0 12px">Önerilen ücret bu değerlerden hesaplanır. Benzin fiyatını güncel tut.</p>
+    <div class="row2">
+      <div class="field"><label class="l" for="kFuel">Benzin (TL/litre)</label><input type="number" id="kFuel" inputmode="decimal" min="1" step="0.5"></div>
+      <div class="field"><label class="l" for="kCons">Tüketim (L/100 km)</label><input type="number" id="kCons" inputmode="decimal" min="1" step="0.5"></div>
+      <div class="field"><label class="l" for="kWear">Yıpranma (TL/km)</label><input type="number" id="kWear" inputmode="decimal" min="0" step="0.5"></div>
+      <div class="field"><label class="l" for="kLabor">Sürücü emeği (TL/km)</label><input type="number" id="kLabor" inputmode="decimal" min="0" step="0.5"></div>
+      <div class="field"><label class="l" for="kOpen">Açılış (TL)</label><input type="number" id="kOpen" inputmode="numeric" min="0" step="10"></div>
+      <div class="field"><label class="l" for="kMin">En düşük ücret (TL)</label><input type="number" id="kMin" inputmode="numeric" min="0" step="10"></div>
+    </div>
+    <div class="field" style="margin:0"><label class="l" for="kRet">Boş dönüş payı (yakıtın %'si)</label><input type="number" id="kRet" inputmode="numeric" min="0" max="100" step="10"></div>
+    <button class="btn g sm" id="kReset" style="margin-top:12px">Varsayılan değerlere dön</button>
+  </div>
+  <div class="card install" id="installCard" style="align-items:center;gap:12px">
+    <div style="flex:1"><b>Ana ekrana ekle</b><div style="font-size:13.5px;color:var(--muted)">Borkal'ı uygulama gibi aç.</div></div>
+    <button class="btn n sm" id="installBtn" style="width:auto;padding:0 18px">Ekle</button>
+  </div>
+  <div class="card">
+    <h2>Telefona yükle</h2>
+    <p style="font-size:14px;color:var(--muted)"><b>iPhone:</b> Safari'de Paylaş → “Ana Ekrana Ekle”.<br><b>Android:</b> Chrome menüsü (⋮) → “Ana ekrana ekle” / “Uygulamayı yükle”.</p>
+  </div>
+  <p style="font-size:12.5px;color:var(--muted);text-align:center;margin-top:10px">Borkal test sürümü · <a class="link" href="../">Borkal hakkında</a></p>
+</section>
+</main>
+
+<nav class="tabs">
+  <button data-v="talep" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="10" r="3"/><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/></svg>Talep et</button>
+  <button data-v="pano"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9h10M7 13h6"/></svg>Yol Panosu</button>
+  <button data-v="mine"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5h11M9 12h11M9 19h11M4 5h.01M4 12h.01M4 19h.01"/></svg>Taleplerim</button>
+  <button data-v="set"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Ayarlar</button>
+</nav>
+</div>
+
+<div class="sheet" id="sheet" role="dialog" aria-modal="true"><div class="in" id="sheetIn"></div></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>Math.round(n).toLocaleString('tr-TR')+' TL';
+const store={get(k,d){try{const v=localStorage.getItem('borkal-'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('borkal-'+k,JSON.stringify(v))}catch(e){}}};
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),2600)}
+
+/* ---------- places & distance ---------- */
+const PL={
+ odtu:{n:'ODTÜ KKK',c:[35.247,33.023]}, kalkanli:{n:'Kalkanlı',c:[35.257,33.012]}, guzelyurt:{n:'Güzelyurt',c:[35.198,32.993]},
+ gemikonagi:{n:'Gemikonağı',c:[35.138,32.836]}, lefke:{n:'Lefke',c:[35.111,32.850]}, lefkosa:{n:'Lefkoşa',c:[35.185,33.382]},
+ girne:{n:'Girne',c:[35.336,33.319]}, ercan:{n:'Ercan Havalimanı',c:[35.155,33.502]}, magusa:{n:'Gazimağusa',c:[35.125,33.941]}
+};
+const FROM_ODTU={kalkanli:3,guzelyurt:8,gemikonagi:14,lefke:18,lefkosa:50,girne:50,ercan:68,magusa:100};
+function km(a,b){if(a===b)return 0;if(a==='odtu')return FROM_ODTU[b];if(b==='odtu')return FROM_ODTU[a];
+ const [la1,lo1]=PL[a].c,[la2,lo2]=PL[b].c,R=6371,r=x=>x*Math.PI/180;
+ const h=Math.sin(r(la2-la1)/2)**2+Math.cos(r(la1))*Math.cos(r(la2))*Math.sin(r(lo2-lo1)/2)**2;
+ return Math.max(3,Math.round(2*R*Math.asin(Math.sqrt(h))*1.4))}
+
+/* ---------- pricing ---------- */
+const KDEF={fuel:60,cons:7,wear:2.5,labor:4,open:80,min:150,ret:50};
+let K={...KDEF,...store.get('k',{})};
+function calc(d){
+ const fuel=d*K.cons/100*K.fuel*(1+K.ret/100),wear=d*K.wear,labor=d*K.labor;
+ const raw=K.open+fuel+wear+labor,sug=Math.max(K.min,Math.ceil(raw/10)*10);
+ return {fuel,wear,labor,open:K.open,raw,sug};
+}
+
+/* ---------- form state ---------- */
+const F={f:'odtu',t:'guzelyurt',m:'now',p:1,b:0,q:'any',w:false,offer:null};
+const opts=Object.entries(PL).map(([k,v])=>`<option value="${k}">${v.n}</option>`).join('');
+$('#from').innerHTML=opts;$('#to').innerHTML=opts;
+const pad=n=>String(n).padStart(2,'0');
+function initTimes(){const d=new Date();d.setMinutes(Math.ceil(d.getMinutes()/15)*15+30,0,0);const e=new Date(d.getTime()+3600e3);
+ $('#date').value=`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;$('#date').min=$('#date').value;$('#ts').value=`${pad(d.getHours())}:${pad(d.getMinutes())}`;$('#te').value=`${pad(e.getHours())}:${pad(e.getMinutes())}`}
+initTimes();
+const me=store.get('me',{});$('#name').value=me.n||'';$('#phone').value=me.ph||'';
+function syncForm(){
+ $('#from').value=F.f;$('#to').value=F.t;
+ $$('#mode button').forEach(b=>b.classList.toggle('on',b.dataset.m===F.m));$('#planBox').style.display=F.m==='plan'?'block':'none';
+ $('#pVal').textContent=F.p;$$('#bag button').forEach(b=>b.classList.toggle('on',+b.dataset.b===F.b));
+ $$('[data-q]').forEach(b=>b.classList.toggle('on',b.dataset.q===F.q));$('#wPref').classList.toggle('on',F.w);
+ const d=km(F.f,F.t);
+ if(F.f===F.t){$('#offer').textContent='—';$('#kmLbl').textContent='Başlangıç ve varış aynı';$('#oHint').textContent='Farklı bir varış noktası seç.';$('#bd').innerHTML='';$('#create').disabled=true;return}
+ $('#create').disabled=false;
+ const c=calc(d);if(F.offer==null||F.offer<c.sug)F.offer=c.sug;
+ $('#kmLbl').textContent=`Önerilen ücret · ${PL[F.f].n} → ${PL[F.t].n} · ~${d} km`;
+ $('#offer').textContent=fmt(F.offer);$('#oMinus').disabled=F.offer<=c.sug;
+ const extra=F.offer-c.sug;
+ $('#oHint').innerHTML=(extra>0?`Önerilenin <b>+${fmt(extra)}</b> üstü — sürücü daha hızlı kabul eder. `:`En düşük ücret ${fmt(c.sug)}. Artırırsan sürücü daha hızlı bulunur. `)+(F.p>1?`Kişi başı ~${fmt(F.offer/F.p)}.`:'');
+ $('#bd').innerHTML=[['Açılış',c.open],[`Yakıt (${K.cons} L/100 km × ${K.fuel} TL, %${K.ret} dönüş payı)`,c.fuel],[`Yıpranma (${K.wear} TL/km)`,c.wear],[`Sürücü emeği (${K.labor} TL/km)`,c.labor]].map(([a,b])=>`<div class="bdl"><span>${a}</span><span>${fmt(b)}</span></div>`).join('')+`<div class="bdl"><span>Toplam (10 TL'ye yuvarlı, en az ${fmt(K.min)})</span><b>${fmt(c.sug)}</b></div>`;
+}
+$('#from').onchange=e=>{F.f=e.target.value;F.offer=null;syncForm()};
+$('#to').onchange=e=>{F.t=e.target.value;F.offer=null;syncForm()};
+$('#swap').onclick=()=>{[F.f,F.t]=[F.t,F.f];F.offer=null;syncForm()};
+$$('#mode button').forEach(b=>b.onclick=()=>{F.m=b.dataset.m;syncForm()});
+$$('#bag button').forEach(b=>b.onclick=()=>{F.b=+b.dataset.b;syncForm()});
+$('#pMinus').onclick=()=>{F.p=Math.max(1,F.p-1);syncForm()};$('#pPlus').onclick=()=>{F.p=Math.min(6,F.p+1);syncForm()};
+$$('[data-q]').forEach(b=>b.onclick=()=>{F.q=F.q===b.dataset.q?'any':b.dataset.q;syncForm()});
+$('#wPref').onclick=()=>{F.w=!F.w;syncForm()};
+$('#oPlus').onclick=()=>{F.offer+=25;syncForm()};$('#oMinus').onclick=()=>{F.offer-=25;syncForm()};
+
+/* ---------- request helpers ---------- */
+const enc=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+const dec=s=>JSON.parse(decodeURIComponent(escape(atob(s.replace(/-/g,'+').replace(/_/g,'/')))));
+const base=()=>location.origin+location.pathname;
+const link=r=>`${base()}#r=${enc({...r,mine:undefined,st:undefined})}`;
+function waNum(p){let d=String(p||'').replace(/\D/g,'');if(!d)return'';if(d.startsWith('00'))d=d.slice(2);if(d.startsWith('0'))d='90'+d.slice(1);if(d.length===10&&d.startsWith('5'))d='90'+d;return d.length>=11?d:''}
+const DAYS=['Pazar','Pazartesi','Salı','Çarşamba','Perşembe','Cuma','Cumartesi'];
+function dayName(ds){const t=new Date();t.setHours(0,0,0,0);const d=new Date(ds+'T00:00');const diff=Math.round((d-t)/864e5);
+ return diff===0?'Bugün':diff===1?'Yarın':`${d.getDate()}.${pad(d.getMonth()+1)} ${DAYS[d.getDay()]}`}
+function whenTxt(r){if(r.m==='now')return 'Şimdi · '+new Date(r.c).toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'})+' itibarıyla';return `${dayName(r.d)} ${r.s}–${r.e} arası çıkış`}
+function expired(r){const now=Date.now();if(r.m==='now')return now-r.c>3*3600e3;return now>new Date(`${r.d}T${r.e}`).getTime()+30*60e3}
+function prefTxt(r){return [r.p>1?`${r.p} kişi`:'1 kişi',r.b?'🧳 bagaj var':null,r.q==='quiet'?'🤫 sessiz yolculuk':r.q==='chat'?'💬 sohbet olabilir':null,r.w?'👩 kadın sürücü tercihi':null].filter(Boolean)}
+function message(r){
+ return `🚗 *Borkal yolculuk talebi*
+📍 ${PL[r.f].n} → ${PL[r.t].n} (~${r.k} km)
+🕐 ${whenTxt(r)}
+👥 ${prefTxt(r).join(' · ')}
+💰 *${fmt(r.o)}*${r.o>r.sg?` (önerilen ${fmt(r.sg)})`:''}
+${r.n?`🙋 ${r.n}\n`:''}
+Almak için 👉 ${link(r)}`}
+async function copy(t){try{await navigator.clipboard.writeText(t);return true}catch(e){const a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity=0;document.body.appendChild(a);a.select();let ok=false;try{ok=document.execCommand('copy')}catch(_){}a.remove();return ok}}
+
+/* ---------- data ---------- */
+let MINE=store.get('mine',[]),SEEN=store.get('seen',[]);
+const saveAll=()=>{store.set('mine',MINE);store.set('seen',SEEN);renderBoard();renderMine()};
+const now=Date.now(),H=3600e3,today=new Date(),ds=`${today.getFullYear()}-${pad(today.getMonth()+1)}-${pad(today.getDate())}`;
+const tom=new Date(Date.now()+864e5),ds2=`${tom.getFullYear()}-${pad(tom.getMonth()+1)}-${pad(tom.getDate())}`;
+const SAMPLES=[
+ {id:'s1',sample:1,f:'odtu',t:'ercan',m:'plan',d:ds2,s:'06:00',e:'07:00',p:2,b:1,q:'any',w:false,n:'Deniz (örnek)',k:68,sg:0,o:0,c:now},
+ {id:'s2',sample:1,f:'odtu',t:'guzelyurt',m:'now',p:1,b:0,q:'quiet',w:true,n:'Selin (örnek)',k:8,sg:0,o:0,c:now-20*60e3},
+ {id:'s3',sample:1,f:'kalkanli',t:'lefkosa',m:'plan',d:ds2,s:'17:00',e:'18:30',p:3,b:0,q:'chat',w:false,n:'Kerem (örnek)',k:0,sg:0,o:0,c:now}
+];
+SAMPLES.forEach(s=>{if(!s.k)s.k=km(s.f,s.t);s.sg=calc(s.k).sug;s.o=s.sg+(s.id==='s2'?50:s.id==='s3'?100:0)});
+
+/* ---------- create ---------- */
+$('#create').onclick=()=>{
+ const n=$('#name').value.trim(),ph=$('#phone').value.trim();
+ if(F.m==='plan'){const d=$('#date').value,s=$('#ts').value,e=$('#te').value;
+  if(!d||!s||!e)return toast('Gün ve saat aralığını seç');if(e<=s)return toast('“En geç” saati “en erken”den sonra olmalı');
+  if(new Date(`${d}T${e}`).getTime()<Date.now())return toast('Bu saat aralığı geçmiş')}
+ if(ph&&!waNum(ph))return toast('WhatsApp numarasını kontrol et (ör. 0533 123 45 67)');
+ store.set('me',{n,ph});
+ const d=km(F.f,F.t),c=calc(d);
+ const r={id:Math.random().toString(36).slice(2,9),f:F.f,t:F.t,m:F.m,d:$('#date').value,s:$('#ts').value,e:$('#te').value,p:F.p,b:F.b,q:F.q,w:F.w,n,ph:waNum(ph),k:d,sg:c.sug,o:F.offer,c:Date.now(),mine:1,st:'open'};
+ if(r.m==='now'){delete r.d;delete r.s;delete r.e}
+ MINE.unshift(r);saveAll();share(r,true);
+};
+
+/* ---------- share sheet ---------- */
+function openSheet(h){$('#sheetIn').innerHTML='<div class="grab"></div>'+h;$('#sheet').classList.add('on');document.body.style.overflow='hidden'}
+function closeSheet(){$('#sheet').classList.remove('on');document.body.style.overflow=''}
+$('#sheet').onclick=e=>{if(e.target.id==='sheet')closeSheet()};
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet()});
+function share(r,fresh){
+ const m=message(r);
+ openSheet(`<h2>${fresh?'✅ Talebin oluşturuldu':'Talebi paylaş'}</h2>
+ <p style="font-size:14px;color:var(--muted)">Bu mesajı kampüs WhatsApp gruplarına at. Linke tıklayan sürücü talebini görür ve sana WhatsApp'tan yazar.</p>
+ ${r.ph?'':'<div class="warn"><b>Numara eklemedin.</b> Sürücüler sana uygulama üzerinden ulaşamaz; gruptan yazmaları gerekir.</div>'}
+ <pre class="msg">${esc(m)}</pre>
+ <div class="btns">
+  <button class="btn w" id="shWa">WhatsApp'ta paylaş</button>
+  <button class="btn n" id="shCopy">WhatsApp'a kopyala (gruba yapıştır)</button>
+  <div class="btns2"><button class="btn g sm" id="shLink">Sadece linki kopyala</button><button class="btn g sm" id="shBoard">Panoda gör</button></div>
+ </div>`);
+ $('#shWa').onclick=()=>{window.open('https://wa.me/?text='+encodeURIComponent(m),'_blank','noopener')};
+ $('#shCopy').onclick=async()=>toast(await copy(m)?'Kopyalandı — WhatsApp grubuna yapıştır':'Kopyalanamadı, metni elle seç');
+ $('#shLink').onclick=async()=>toast(await copy(link(r))?'Link kopyalandı':'Kopyalanamadı');
+ $('#shBoard').onclick=()=>{closeSheet();go('pano',r.id)};
+}
+
+/* ---------- take (driver) ---------- */
+function take(r){
+ const d=store.get('driver',{});
+ const msg=`Merhaba${r.n?' '+r.n.replace(' (örnek)',''):''}, Borkal'daki ${PL[r.f].n} → ${PL[r.t].n} (${whenTxt(r)}) talebini gördüm. ${fmt(r.o)}'ye alabilirim.${d.n?` Ben ${d.n}.`:''}${d.car?` Araç: ${d.car}.`:''}`;
+ openSheet(`<h2>Bu yolculuğu al</h2>
+ <div class="req" style="margin:8px 0 10px">${cardInner(r)}</div>
+ ${!d.n||!d.car?`<div class="warn"><b>Sürücü profilin eksik.</b> Adını, aracını ve plakanı yazarsan yolcu sana daha çok güvenir.
+   <div style="display:grid;gap:8px;margin-top:10px"><input type="text" id="tkName" maxlength="24" placeholder="Adın" value="${esc(d.n||'')}"><input type="text" id="tkCar" maxlength="40" placeholder="Araç ve plaka (ör. Beyaz Corolla · ABC 123)" value="${esc(d.car||'')}"></div></div>`:''}
+ <div class="warn" style="background:#f1f5f9;border-color:#e2e8f0;color:#334155"><b>Güvenlik — test sürümü:</b> Kimlik doğrulaması henüz yok. Buluşmadan önce isim ve plakayı teyit edin, yolculuk boyunca canlı konumunuzu bir yakınınızla WhatsApp'tan paylaşın. Acil durumda Polis 155, Ambulans 112.</div>
+ <div class="btns">
+  ${r.sample?'<button class="btn g" disabled>Örnek talep — gerçek kişi yok</button>':r.ph?'<button class="btn w" id="tkGo">Alırım — WhatsApp\'tan yaz</button>':'<div class="note" style="margin:0">Yolcu numara eklememiş. Talebi paylaştığı WhatsApp grubundan ona yaz.</div>'}
+  <button class="btn g sm" id="tkCopy">Talebi kopyala (başka gruba at)</button>
+ </div>`);
+ const go=$('#tkGo');
+ if(go)go.onclick=()=>{let dd=store.get('driver',{});if($('#tkName')){dd={...dd,n:$('#tkName').value.trim(),car:$('#tkCar').value.trim()};store.set('driver',dd);loadDriver()}
+  const m=`Merhaba${r.n?' '+r.n:''}, Borkal'daki ${PL[r.f].n} → ${PL[r.t].n} (${whenTxt(r)}) talebini gördüm. ${fmt(r.o)}'ye alabilirim.${dd.n?` Ben ${dd.n}.`:''}${dd.car?` Araç: ${dd.car}.`:''}`;
+  window.open(`https://wa.me/${r.ph}?text=${encodeURIComponent(m)}`,'_blank','noopener')};
+ $('#tkCopy').onclick=async()=>toast(await copy(message(r))?'Kopyalandı':'Kopyalanamadı');
+}
+
+/* ---------- board ---------- */
+let fd='all',focusId=null;
+function cardInner(r){
+ const ex=expired(r),extra=r.o-r.sg;
+ return `<div class="rt"><div><h3>${esc(PL[r.f].n)} → ${esc(PL[r.t].n)}</h3><div class="when">${esc(whenTxt(r))} · ~${r.k} km</div></div>
+  <div class="pr"><b>${fmt(r.o)}</b><small>${extra>0?`önerilen ${fmt(r.sg)}`:'önerilen fiyat'}</small></div></div>
+  <div class="tags">${r.m==='now'?'<span class="tag t">Şimdi</span>':'<span class="tag">Planlı</span>'}${extra>0?`<span class="tag a">+${fmt(extra)} teklif</span>`:''}${prefTxt(r).map(t=>`<span class="tag${t.includes('kadın')?' v':''}">${esc(t)}</span>`).join('')}${r.sample?'<span class="tag r">örnek</span>':''}${ex?'<span class="tag r">süresi geçti</span>':''}</div>
+  ${r.n?`<div class="who"><span class="av">${esc(r.n[0].toUpperCase())}</span>${esc(r.n)}</div>`:''}`;
+}
+function boardList(){
+ const all=[...MINE.filter(r=>r.st==='open'),...SEEN.filter(s=>!MINE.some(m=>m.id===s.id)),...($('#showSamples').checked?SAMPLES:[])];
+ return all.filter(r=>!expired(r));
+}
+function renderBoard(){
+ const all=boardList();$('#hCount').textContent=all.length;
+ const dests=[...new Set(all.map(r=>r.t))];
+ if(fd!=='all'&&!dests.includes(fd))fd='all';
+ $('#fDest').innerHTML=`<button class="chip ${fd==='all'?'on':''}" data-fd="all">Tümü (${all.length})</button>`+dests.map(k=>`<button class="chip ${fd===k?'on':''}" data-fd="${k}">${PL[k].n}</button>`).join('');
+ $$('[data-fd]').forEach(b=>b.onclick=()=>{fd=b.dataset.fd;renderBoard()});
+ const list=all.filter(r=>fd==='all'||r.t===fd).sort((a,b)=>(b.id===focusId)-(a.id===focusId)||(a.m==='now'?-1:0)-(b.m==='now'?-1:0));
+ $('#board').innerHTML=list.length?list.map(r=>`<div class="req ${r.id===focusId?'hl':''}" id="rq-${esc(r.id)}">${cardInner(r)}
+  <div class="btns2">${r.mine?`<button class="btn g sm" data-sh="${esc(r.id)}">Paylaş</button><button class="btn g sm" data-v2="mine">Talebim</button>`:`<button class="btn p sm" data-tk="${esc(r.id)}">Alırım</button><button class="btn g sm" data-cp="${esc(r.id)}">Kopyala</button>`}</div></div>`).join('')
+  :`<div class="empty">Şu an açık talep yok.<br><br><button class="btn p sm" data-v2="talep" style="max-width:220px;margin:0 auto">Talep oluştur</button></div>`;
+ const find=id=>all.find(r=>r.id===id);
+ $$('[data-tk]').forEach(b=>b.onclick=()=>take(find(b.dataset.tk)));
+ $$('[data-cp]').forEach(b=>b.onclick=async()=>toast(await copy(message(find(b.dataset.cp)))?'Kopyalandı — gruba yapıştır':'Kopyalanamadı'));
+ $$('[data-sh]').forEach(b=>b.onclick=()=>share(find(b.dataset.sh)));
+ $$('[data-v2]').forEach(b=>b.onclick=()=>go(b.dataset.v2));
+}
+$('#showSamples').onchange=renderBoard;
+
+/* ---------- mine ---------- */
+const ST={open:['Açık','st-open'],match:['Eşleşti','st-match'],cancel:['İptal','st-cancel']};
+function renderMine(){
+ $('#mine').innerHTML=MINE.length?MINE.map(r=>{const ex=expired(r)&&r.st==='open';const s=ex?['Süresi geçti','st-old']:ST[r.st];
+  return `<div class="req">${cardInner(r)}<div style="margin:-2px 0 10px"><span class="stat ${s[1]}">${s[0]}</span></div>
+  <div class="btns2">${r.st==='open'&&!ex?`<button class="btn g sm" data-msh="${r.id}">Paylaş</button><button class="btn n sm" data-mst="${r.id}:match">Eşleşti</button><button class="btn g sm" data-mst="${r.id}:cancel">İptal et</button>`:`<button class="btn g sm" data-again="${r.id}">Tekrar oluştur</button>`}<button class="btn g sm" data-del="${r.id}">Sil</button></div></div>`}).join('')
+  :`<div class="empty">Henüz talep oluşturmadın.<br><br><button class="btn p sm" id="mGo" style="max-width:220px;margin:0 auto">Talep oluştur</button></div>`;
+ const f=id=>MINE.find(r=>r.id===id);
+ $$('[data-msh]').forEach(b=>b.onclick=()=>share(f(b.dataset.msh)));
+ $$('[data-mst]').forEach(b=>b.onclick=()=>{const [id,st]=b.dataset.mst.split(':');f(id).st=st;saveAll();toast(st==='match'?'İyi yolculuklar! Canlı konumunu paylaşmayı unutma':'Talep iptal edildi')});
+ $$('[data-del]').forEach(b=>b.onclick=()=>{if(b.dataset.sure){MINE=MINE.filter(r=>r.id!==b.dataset.del);saveAll()}else{b.dataset.sure=1;b.textContent='Emin misin?';setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;b.textContent='Sil'}},2500)}});
+ $$('[data-again]').forEach(b=>b.onclick=()=>{const r=f(b.dataset.again);Object.assign(F,{f:r.f,t:r.t,m:r.m,p:r.p,b:r.b,q:r.q,w:r.w,offer:r.o});initTimes();syncForm();go('talep');toast('Bilgiler dolduruldu, saati kontrol et')});
+ if($('#mGo'))$('#mGo').onclick=()=>go('talep');
+}
+
+/* ---------- settings ---------- */
+const KMAP={kFuel:'fuel',kCons:'cons',kWear:'wear',kLabor:'labor',kOpen:'open',kMin:'min',kRet:'ret'};
+function loadK(){for(const [id,k] of Object.entries(KMAP))$('#'+id).value=K[k]}
+for(const [id,k] of Object.entries(KMAP))$('#'+id).oninput=e=>{const v=parseFloat(e.target.value);if(!isNaN(v)&&v>=0){K[k]=v;store.set('k',K);F.offer=null;syncForm()}};
+$('#kReset').onclick=()=>{K={...KDEF};store.set('k',K);loadK();F.offer=null;syncForm();toast('Varsayılan değerler geri yüklendi')};
+function loadDriver(){const d=store.get('driver',{});$('#dName').value=d.n||'';$('#dCar').value=d.car||'';$('#dPhone').value=d.ph||''}
+['dName','dCar','dPhone'].forEach(id=>$('#'+id).oninput=()=>store.set('driver',{n:$('#dName').value.trim(),car:$('#dCar').value.trim(),ph:$('#dPhone').value.trim()}));
+loadK();loadDriver();
+
+/* ---------- nav ---------- */
+function go(v,focus){$$('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));$$('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
+ if(v==='pano'){focusId=focus||null;renderBoard();if(focus){const el=document.getElementById('rq-'+focus);if(el)el.scrollIntoView({block:'center'});return}}
+ if(v==='mine')renderMine();scrollTo(0,0)}
+$$('.tabs button').forEach(b=>b.onclick=()=>go(b.dataset.v));
+$('#hBoard').onclick=()=>go('pano');
+
+/* ---------- incoming link ---------- */
+function readHash(){const m=location.hash.match(/#r=([\w-]+)/);if(!m)return;
+ try{const r=dec(m[1]);if(!PL[r.f]||!PL[r.t]||typeof r.o!=='number')throw 0;
+  r.id=String(r.id||'x').slice(0,12);r.n=String(r.n||'').slice(0,24);r.ph=waNum(r.ph);r.k=+r.k||km(r.f,r.t);r.sg=+r.sg||r.o;delete r.mine;
+  if(!SEEN.some(s=>s.id===r.id)&&!MINE.some(s=>s.id===r.id)){SEEN.unshift(r);SEEN=SEEN.slice(0,30);store.set('seen',SEEN)}
+  history.replaceState(null,'',location.pathname);go('pano',r.id);
+  if(expired(r))toast('Bu talebin süresi geçmiş');else setTimeout(()=>take(r),250);
+ }catch(e){toast('Talep linki okunamadı')}}
+window.addEventListener('hashchange',readHash);
+
+/* ---------- PWA ---------- */
+let deferred=null;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;$('#installCard').classList.add('on')});
+$('#installBtn').onclick=async()=>{if(!deferred)return;deferred.prompt();await deferred.userChoice;deferred=null;$('#installCard').classList.remove('on')};
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+
+SEEN=SEEN.filter(r=>!expired(r)||Date.now()-r.c<7*864e5);
+syncForm();renderBoard();renderMine();readHash();
+}
+</script>
+</body>
+</html>

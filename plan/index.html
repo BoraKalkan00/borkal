@@ -6,7 +6,7 @@
 <title>Borkal — Ekip toplantısı planı</title>
 <meta name="robots" content="noindex">
 <meta property="og:title" content="Borkal — Ekip toplantısı planı">
-<meta property="og:description" content="Karara bağlanması gereken 9 konu: fiyat, komisyon, sürücüler, maliyet, yasal izin, sigorta, ekip, uygulama, marka.">
+<meta property="og:description" content="Karara bağlanması gereken 10 konu: fiyat, komisyon, sürücüler, maliyet, yasal izin, sigorta, ekip, uygulama, marka.">
 <meta property="og:image" content="https://borakalkan00.github.io/borkal/og.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 2 4 7v8c0 7.5 5.1 13.4 12 15 6.9-1.6 12-7.5 12-15V7z' fill='%2314b8a6'/%3E%3Cpath d='M11 22 16 9l5 13' stroke='%23fff' stroke-width='2.4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -72,7 +72,7 @@ textarea{width:100%;min-height:70px;resize:vertical;border:1.5px solid var(--lin
 <header>
   <div class="wrap">
     <div class="logo"><svg viewBox="0 0 32 32"><path d="M16 2 4 7v8c0 7.5 5.1 13.4 12 15 6.9-1.6 12-7.5 12-15V7z" fill="#14b8a6"/><path d="M11 22 16 9l5 13" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>Borkal</div>
-    <h1>Ekip toplantısı: karara bağlanacak 9 konu</h1>
+    <h1>Ekip toplantısı: karara bağlanacak 10 konu</h1>
     <p>Borkal, ODTÜ KKK öğrencileri için güvenli paylaşımlı ulaşım platformu. Tanıtım sitesi ve prototip hazır; lansmandan önce aşağıdaki konuların ekipçe kararlaştırılması gerekiyor. Her konunun altına kararınızı yazın, bitince özeti kopyalayıp gruba atın.</p>
     <div class="meta">
       <a href="../">Siteyi aç →</a>
@@ -110,6 +110,8 @@ textarea{width:100%;min-height:70px;resize:vertical;border:1.5px solid var(--lin
 <script>
 {
 const T=[
+ {t:'Önce 2 haftalık talep testi',lvl:['r','İlk iş'],why:'Uygulamaya para harcamadan önce gerçekten talep var mı, ölçelim. Test uygulaması hazır: borakalkan00.github.io/borkal/app',
+  b:['Yolcular uygulamada talep oluşturur, “WhatsApp’a kopyala” ile kampüs gruplarına atar; sürücüler linkten “Alırım”a basıp yolcuya WhatsApp’tan yazar.','2 hafta boyunca komisyon alınmaz; sadece sayılır.','Ölçülecekler: haftalık talep sayısı, eşleşen yolculuk sayısı, düzenli gelen sürücü sayısı, önerilen fiyatın kabul edilme oranı.','Karar kuralı: haftada 20’den az eşleşme → dur. 50’den fazla ve “keşke uygulama olsa” diyenler varsa → mağaza uygulamasına geç.','Fiyat ayarları (benzin, tüketim, en düşük ücret) uygulamanın Ayarlar sekmesinden test sırasında değiştirilebilir.']},
  {t:'Fiyatlar gerçekçi mi?',lvl:['a','Talep'],why:'Borkal taksiden pahalı olursa öğrenci kullanmaz; çok ucuz olursa sürücü gelmez.',
   b:['Kalkanlı → Lefkoşa / Girne / Ercan arası taksi ve dolmuş kaç TL?','Sitedeki örnek tarife: açılış 120 TL + km başı 18 TL (Lefkoşa ≈ 1.110 TL). Gerçek fiyatlarla kıyaslayın.','Hedef: taksiden ne kadar ucuz olmalıyız?','Araç sınıfı çarpanları (Ekonomi ×1, Konfor ×1,25, XL ×1,5) uygun mu?']},
  {t:'Komisyon oranları',lvl:['a','Gelir'],why:'Standart %5 ve lansmanda ilk 2 hafta %0 kararlaştırıldı; kameralı sürücü oranı açık.',
