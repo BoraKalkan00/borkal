@@ -1,0 +1,20 @@
+name: Benzin fiyatı kontrolü
+on:
+  schedule:
+    - cron: "23 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 .github/scripts/fuel.py
+      - name: Değiştiyse kaydet
+        run: |
+          if git diff --quiet -- app/fuel.json; then echo "değişiklik yok"; exit 0; fi
+          # sadece 'kontrol' tarihi değiştiyse commit atma (gereksiz commit olmasın)
+          if [ "$(git diff -U0 -- app/fuel.json | grep -E '^[+-] ' | grep -v '"kontrol"' | wc -l)" = "0" ]; then echo "sadece kontrol tarihi"; git checkout -- app/fuel.json; exit 0; fi
+          git config user.name "borkal-bot"; git config user.email "actions@users.noreply.github.com"
+          git commit -am "Benzin fiyatı otomatik güncellendi" && git push

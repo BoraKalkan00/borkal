@@ -233,7 +233,7 @@ a.link{color:var(--teal2);font-weight:700}
   </div>
   <div class="card">
     <h2>Fiyat hesabı</h2>
-    <p style="font-size:13.5px;color:var(--muted);margin:-4px 0 12px">Önerilen ücret bu değerlerden hesaplanır. Varsayılan benzin fiyatı: KKTC 95 oktan, 26 Kasım 2026 tarifesi (71,12 TL). Fiyat değişince buradan güncelle.</p>
+    <p style="font-size:13.5px;color:var(--muted);margin:-4px 0 12px">Önerilen ücret bu değerlerden hesaplanır. Benzin fiyatı otomatik güncellenir; elle değiştirirsen senin değerin kullanılır.</p><p id="fuelInfo" style="font-size:13px;color:var(--teal2);margin:-6px 0 12px"></p>
     <div class="row2">
       <div class="field"><label class="l" for="kFuel">Benzin (TL/litre)</label><input type="number" id="kFuel" inputmode="decimal" min="1" step="0.5"></div>
       <div class="field"><label class="l" for="kCons">Tüketim (L/100 km)</label><input type="number" id="kCons" inputmode="decimal" min="1" step="0.5"></div>
@@ -300,6 +300,15 @@ const short=l=>String(l||'').split(',').slice(0,2).join(',').trim()||'Seçilen n
 /* ---------- pricing ---------- */
 const KDEF={fuel:71.12,cons:7,wear:2.5,labor:4,open:80,min:150,ret:50};
 let K={...KDEF,...store.get('k',{})};if(K.fuel===60){K.fuel=KDEF.fuel;store.set('k',K)}
+let FUEL=store.get('fuel',null);
+async function loadFuel(){try{const r=await fetch('fuel.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const j=await r.json();
+ if(!(j.benzin95>10&&j.benzin95<1000))return;FUEL=j;store.set('fuel',j);
+ if(!K.fuelManual&&K.fuel!==j.benzin95){K.fuel=j.benzin95;store.set('k',K);if($('#kFuel'))$('#kFuel').value=K.fuel;F.offer=null;syncForm();toast(`Benzin fiyatı güncellendi: ${String(j.benzin95).replace('.',',')} TL`)}
+ fuelInfo()}catch(e){}}
+function fuelInfo(){const el=$('#fuelInfo');if(!el)return;
+ el.innerHTML=K.fuelManual?`Benzin fiyatını elle girdin (${String(K.fuel).replace('.',',')} TL). <button class="link" id="fuelAuto" style="font-weight:700;color:var(--teal2)">Otomatiğe dön</button>`
+ :FUEL?`⛽ ${String(FUEL.benzin95).replace('.',',')} TL/L · ${esc(FUEL.kaynak)} · her dakika kontrol edilir`:'';
+ const b=$('#fuelAuto');if(b)b.onclick=()=>{K.fuelManual=false;store.set('k',K);loadFuel()}}
 function calc(d){const fuel=d*K.cons/100*K.fuel*(1+K.ret/100),wear=d*K.wear,labor=d*K.labor;const raw=K.open+fuel+wear+labor;return {fuel,wear,labor,open:K.open,raw,sug:Math.max(K.min,Math.ceil(raw/10)*10)}}
 
 /* ---------- form state ---------- */
@@ -329,7 +338,7 @@ function syncForm(){
  $('#offer').textContent=fmt(F.offer);$('#oMinus').disabled=F.offer<=c.sug;
  const extra=F.offer-c.sug;
  $('#oHint').innerHTML=(extra>0?`Önerilenin <b>+${fmt(extra)}</b> üstü — sürücü daha hızlı kabul eder. `:`En düşük ücret ${fmt(c.sug)}. Artırırsan sürücü daha hızlı bulunur. `)+(F.p>1?`Kişi başı ~${fmt(F.offer/F.p)}.`:'');
- $('#bd').innerHTML=[['Açılış',c.open],[`Yakıt (${K.cons} L/100 km × ${K.fuel} TL, %${K.ret} dönüş payı)`,c.fuel],[`Yıpranma (${K.wear} TL/km)`,c.wear],[`Sürücü emeği (${K.labor} TL/km)`,c.labor]].map(([a,b])=>`<div class="bdl"><span>${a}</span><span>${fmt(b)}</span></div>`).join('')+`<div class="bdl"><span>Toplam (10 TL'ye yuvarlı, en az ${fmt(K.min)})</span><b>${fmt(c.sug)}</b></div>`;
+ $('#bd').innerHTML=[['Açılış',c.open],[`Yakıt (${K.cons} L/100 km × ${K.fuel} TL, %${K.ret} dönüş payı)`,c.fuel],[`Yıpranma (${K.wear} TL/km)`,c.wear],[`Sürücü emeği (${K.labor} TL/km)`,c.labor]].map(([a,b])=>`<div class="bdl"><span>${a}</span><span>${fmt(b)}</span></div>`).join('')+`<div class="bdl"><span>Toplam (10 TL'ye yuvarlı, en az ${fmt(K.min)})</span><b>${fmt(c.sug)}</b></div>`+(FUEL&&!K.fuelManual?`<div style="margin-top:6px;color:#9fb1c9">⛽ Benzin: ${esc(FUEL.kaynak)}</div>`:'');
 }
 $('#swap').onclick=()=>{[F.f,F.t]=[F.t,F.f];updateDist()};
 $$('#mode button').forEach(b=>b.onclick=()=>{F.m=b.dataset.m;syncForm()});
@@ -537,8 +546,8 @@ function renderMine(){
 /* ---------- settings ---------- */
 const KMAP={kFuel:'fuel',kCons:'cons',kWear:'wear',kLabor:'labor',kOpen:'open',kMin:'min',kRet:'ret'};
 function loadK(){for(const [id,k] of Object.entries(KMAP))$('#'+id).value=K[k]}
-for(const [id,k] of Object.entries(KMAP))$('#'+id).oninput=e=>{const v=parseFloat(e.target.value);if(!isNaN(v)&&v>=0){K[k]=v;store.set('k',K);F.offer=null;syncForm()}};
-$('#kReset').onclick=()=>{K={...KDEF};store.set('k',K);loadK();F.offer=null;syncForm();toast('Varsayılan değerler geri yüklendi')};
+for(const [id,k] of Object.entries(KMAP))$('#'+id).oninput=e=>{const v=parseFloat(e.target.value);if(!isNaN(v)&&v>=0){K[k]=v;if(k==='fuel')K.fuelManual=true;store.set('k',K);F.offer=null;syncForm();fuelInfo()}};
+$('#kReset').onclick=()=>{K={...KDEF,fuel:FUEL?FUEL.benzin95:KDEF.fuel};store.set('k',K);loadK();F.offer=null;syncForm();fuelInfo();toast('Varsayılan değerler geri yüklendi')};
 function loadDriver(){const d=store.get('driver',{});$('#dName').value=d.n||'';$('#dCar').value=d.car||'';$('#dPhone').value=d.ph||''}
 ['dName','dCar','dPhone'].forEach(id=>$('#'+id).oninput=()=>store.set('driver',{n:$('#dName').value.trim(),car:$('#dCar').value.trim(),ph:$('#dPhone').value.trim()}));
 loadK();loadDriver();
@@ -567,7 +576,9 @@ $('#installBtn').onclick=async()=>{if(!deferred)return;deferred.prompt();await d
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 
 SEEN=SEEN.filter(r=>!expired(r)||Date.now()-r.c<7*864e5);
-syncForm();renderBoard();renderMine();readHash();
+syncForm();renderBoard();renderMine();readHash();fuelInfo();loadFuel();
+setInterval(()=>{if(document.visibilityState==='visible')loadFuel()},60000);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')loadFuel()});
 }
 
 </script>
