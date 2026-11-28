@@ -455,8 +455,14 @@ let ONLINE=null,REMOTE=[];
 const AUTH=(typeof supabase!=='undefined')?supabase.createClient(SB,SBK,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,flowType:'implicit',storageKey:'borkal-auth'}}):null;
 let SESSION=null;
 const isMetu=e=>/^[a-z0-9._%+-]+@metu\.edu\.tr$/i.test(e||'');
-async function tok(){if(!AUTH)return null;try{const {data}=await AUTH.auth.getSession();SESSION=data.session;return SESSION?SESSION.access_token:null}catch(e){return null}}
-async function sb(path,opt={}){const at=await tok();const r=await fetch(SB+'/rest/v1/'+path,{...opt,headers:{apikey:SBK,'Content-Type':'application/json',...(at?{Authorization:'Bearer '+at}:{}),...(opt.headers||{})}});
+let AUTH_READY=false;
+const withTimeout=(p,ms)=>Promise.race([p,new Promise(r=>setTimeout(()=>r(null),ms))]);
+async function authInit(){if(!AUTH||AUTH_READY)return;try{const res=await withTimeout(AUTH.auth.getSession(),6000);if(res&&res.data)SESSION=res.data.session}catch(e){}AUTH_READY=true}
+async function tok(){if(!AUTH)return null;if(!AUTH_READY)await authInit();
+ // Oturum, onAuthStateChange ile güncel tutulur; burada kütüphaneyi tekrar çağırmıyoruz (kilitlenmeyi önler)
+ if(SESSION&&SESSION.expires_at&&SESSION.expires_at*1000<Date.now()+60e3){try{const res=await withTimeout(AUTH.auth.refreshSession(),6000);if(res&&res.data&&res.data.session)SESSION=res.data.session}catch(e){}}
+ return SESSION?SESSION.access_token:null}
+async function sb(path,opt={}){const at=await tok();const ctl=new AbortController();const tmo=setTimeout(()=>ctl.abort(),15000);let r;try{r=await fetch(SB+'/rest/v1/'+path,{signal:ctl.signal,...opt,headers:{apikey:SBK,'Content-Type':'application/json',...(at?{Authorization:'Bearer '+at}:{}),...(opt.headers||{})}});}catch(e){throw new Error(e.name==='AbortError'?'zaman aşımı (internet yavaş)':'bağlantı hatası')}finally{clearTimeout(tmo)}
  if(!r.ok){const t=await r.text().catch(()=>'');throw new Error(r.status+' '+t.slice(0,120))}const t=await r.text();return t?JSON.parse(t):null}
 const rpc=(fn,args)=>sb('rpc/'+fn,{method:'POST',body:JSON.stringify(args)});
 function ev(kind,id){if(ONLINE===false)return;sb('events',{method:'POST',headers:{Prefer:'return=minimal'},body:JSON.stringify({kind,req_id:id||null})}).catch(()=>{})}
@@ -533,7 +539,8 @@ $('#create').onclick=async()=>{const fail=m=>{toast(m);cErr('⚠️ '+esc(m))};c
  if(!F.f||!F.t)return fail(!F.t?'Önce “Nereye” kısmından gideceğin yeri seç':'Alınış noktasını seç');if(!(F.k>0))return fail(F.k===0?'Alınış ve varış noktası aynı olamaz':'Mesafe hesaplanıyor, birkaç saniye sonra tekrar bas');
  const n=$('#name').value.trim(),ph=$('#phone').value.trim(),car=$('#car').value.trim();
  if(!$('#cKvkk').checked)return fail('Aydınlatma metnini onaylaman gerekiyor');
- if(!(await tok()))return login('İlan vermek için ODTÜ e-postanla giriş yapman gerekiyor. Form bilgilerin kaybolmaz.');
+ {const bt=$('#create');bt.textContent='Kontrol ediliyor…';const tk=await withTimeout(tok(),8000);bt.textContent=F.role==='offer'?'İlanı oluştur ve paylaş':'Talebi oluştur ve paylaş';
+  if(!tk)return SESSION?fail('Giriş bilgin doğrulanamadı. Uygulamayı kapatıp tekrar aç, olmazsa Ayarlar’dan çıkış yapıp yeniden giriş yap.'):login('İlan vermek için ODTÜ e-postanla giriş yapman gerekiyor. Form bilgilerin kaybolmaz.')}
  if(F.role==='offer'){if(!$('#cDrv').checked)return fail('“Zaten gidiyorum, kâr amacım yok” kutusunu onayla');if(!n||!car)return fail('Sürücü ilanı için adını ve araç/plakanı yaz');if(!waNum(ph))return fail('Yolcuların sana ulaşması için WhatsApp numaran gerekli')}
  if(F.m==='plan'){const d=$('#date').value,s=$('#ts').value,e=$('#te').value;
   if(!d||!s||!e)return fail('Gün ve saat aralığını seç');if(e<=s)return fail('“En geç” saati “en erken”den sonra olmalı');
@@ -704,8 +711,10 @@ if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceW
 SEEN=SEEN.filter(r=>!expired(r)||Date.now()-r.c<7*864e5);
 if(store.get('consent',0)===1)$('#cKvkk').checked=true;$('#cKvkk').onchange=e=>store.set('consent',e.target.checked?1:0);
 syncForm();renderBoard();renderMine();fuelInfo();loadFuel();renderAcct();
-(async()=>{await tok();renderAcct();
- if(AUTH)AUTH.auth.onAuthStateChange((ev2,ses)=>{const was=!!SESSION;SESSION=ses;renderAcct();if(ses&&!was){closeSheet();toast('Giriş yapıldı: '+ses.user.email);pull()}if(!ses){REMOTE=[];renderBoard();netNote()}});
+(async()=>{await authInit();renderAcct();
+ if(AUTH)AUTH.auth.onAuthStateChange((ev2,ses)=>{const was=!!SESSION;SESSION=ses;
+  // Supabase: bu callback içinde kütüphaneyi bekleyen çağrı yapılmamalı; işleri bir sonraki tura bırak
+  setTimeout(()=>{renderAcct();if(ses&&!was){closeSheet();toast('Giriş yapıldı: '+ses.user.email);pull()}if(!ses){REMOTE=[];renderBoard();netNote()}},0)});
  const pend=store.get('pending',null);
  if(SESSION&&pend){store.set('pending',null);location.hash='#t='+pend}else readHash();
  pull()})();
