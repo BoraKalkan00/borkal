@@ -217,7 +217,7 @@ a.link{color:var(--teal2);font-weight:700}
 <!-- PANO -->
 <section class="view" id="v-pano">
   <h1>Yol Panosu</h1>
-  <p class="sub">Aynı yöne gidenler. Sürücü ilanlarında “Yer iste”, o yöne zaten gidiyorsan yolcu taleplerinde “Alırım” de; WhatsApp'tan anlaşın.</p>
+  <p class="sub">🚗 Boş koltuğu olan sürücülerden “Yer iste”. Arabanla o yöne zaten gidiyorsan, 🙋 araç arayan yolculara “Alırım” de. Anlaşma WhatsApp'tan.</p>
   <div class="filters" id="fDest"></div>
   <div class="note" id="boardNote">Test sürümü: Pano bu cihazdaki taleplerini ve sana WhatsApp'tan gelen talep linklerini gösterir. Herkesin talebini tek bir panoda görmek için sunucu bağlantısı gerekir; o, bir sonraki adım.</div>
   <div id="board"></div>
@@ -610,7 +610,7 @@ function take(r){
 let fd='all',fk='all',focusId=null;
 function cardInner(r){
  const ex=expired(r),extra=r.o-r.sg;
- const pp=perP(r);return `${isOffer(r)?'<span class="kind offer">🚗 Sürücü ilanı</span>':'<span class="kind req">🙋 Yolcu arıyor</span>'}<div class="rt"><div style="min-width:0"><h3>${esc(short(r.f.l))} → ${esc(short(r.t.l))}</h3><div class="when">${esc(whenTxt(r))} · ~${r.k} km${r.nt?` · 📌 ${esc(r.nt)}`:''}</div></div>
+ const pp=perP(r);return `${isOffer(r)?'<span class="kind offer">🚗 Sürücü · boş koltuğu var</span>':'<span class="kind req">🙋 Yolcu · araç arıyor</span>'}<div class="rt"><div style="min-width:0"><h3>${esc(short(r.f.l))} → ${esc(short(r.t.l))}</h3><div class="when">${esc(whenTxt(r))} · ~${r.k} km${r.nt?` · 📌 ${esc(r.nt)}`:''}</div></div>
   <div class="pr"><b>${pp>0?fmt(pp):'Ücretsiz'}</b><small>${isOffer(r)?'koltuk başı':'kişi başı'}</small></div></div>
   <div class="tags">${r.m==='now'?'<span class="tag t">Şimdi</span>':'<span class="tag">Planlı</span>'}${!r.v&&extra>0?`<span class="tag a">+${fmt(extra)} teklif</span>`:''}${prefTxt(r).map(t=>`<span class="tag${t.includes('kadın')?' v':''}">${esc(t)}</span>`).join('')}${r.sample?'<span class="tag r">örnek</span>':''}${ex?'<span class="tag r">süresi geçti</span>':''}</div>
   ${r.n?`<div class="who"><span class="av">${esc(r.n[0].toUpperCase())}</span>${esc(r.n)}${isOffer(r)&&r.car?` · <span style="color:var(--muted)">${esc(r.car)}</span>`:''}</div>`:''}`;
@@ -621,7 +621,7 @@ function renderBoard(){
  all.forEach(r=>r._ar=area(r.t));
  const dests=[...new Set(all.map(r=>r._ar))];if(fd!=='all'&&!dests.includes(fd))fd='all';
  const nO=all.filter(isOffer).length;
- $('#fDest').innerHTML=`<button class="chip ${fk==='all'?'on':''}" data-fk="all">Tümü (${all.length})</button><button class="chip ${fk==='offer'?'on':''}" data-fk="offer">🚗 Sürücü ilanları (${nO})</button><button class="chip ${fk==='req'?'on':''}" data-fk="req">🙋 Yolcu talepleri (${all.length-nO})</button><span style="width:1px;background:var(--line);flex:none"></span><button class="chip ${fd==='all'?'on':''}" data-fd="all">Her yer</button>`+dests.map(k=>`<button class="chip ${fd===k?'on':''}" data-fd="${esc(k)}">→ ${esc(k)}</button>`).join('');
+ $('#fDest').innerHTML=`<button class="chip ${fk==='all'?'on':''}" data-fk="all">Tümü (${all.length})</button><button class="chip ${fk==='offer'?'on':''}" data-fk="offer">🚗 Boş koltuklar (${nO})</button><button class="chip ${fk==='req'?'on':''}" data-fk="req">🙋 Araç arayanlar (${all.length-nO})</button><span style="width:1px;background:var(--line);flex:none"></span><button class="chip ${fd==='all'?'on':''}" data-fd="all">Her yer</button>`+dests.map(k=>`<button class="chip ${fd===k?'on':''}" data-fd="${esc(k)}">→ ${esc(k)}</button>`).join('');
  $$('[data-fd]').forEach(b=>b.onclick=()=>{fd=b.dataset.fd;renderBoard()});$$('[data-fk]').forEach(b=>b.onclick=()=>{fk=b.dataset.fk;renderBoard()});
  const list=all.filter(r=>(fd==='all'||r._ar===fd)&&(fk==='all'||(fk==='offer')===isOffer(r))).sort((a,b)=>(b.id===focusId)-(a.id===focusId)||(a.m==='now'?-1:0)-(b.m==='now'?-1:0));
  $('#board').innerHTML=list.length?list.map(r=>`<div class="req ${r.id===focusId?'hl':''}" id="rq-${esc(r.id)}">${cardInner(r)}
